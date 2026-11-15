@@ -59,6 +59,24 @@
         }
         .tab.a { background: #102814; color: #9eff00; border-color: #9eff00; }
 
+        /* Search & Filter Bar */
+        .search-box { margin: 14px 18px 0; }
+        .search-input { 
+            width: 100%; background: #15151f; border: 1px solid #232333; 
+            padding: 12px 16px; border-radius: 14px; color: #fff; font-size: 11px; font-weight: 700; outline: none; 
+        }
+        .search-input:focus { border-color: #9eff00; }
+
+        /* Payment Methods Banner */
+        .pay-banner {
+            margin: 14px 18px 0; background: linear-gradient(135deg, #122014, #151525);
+            border: 1px solid #9eff0044; border-radius: 16px; padding: 12px 16px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .pay-title { font-size: 10px; font-weight: 800; color: #9eff00; font-family: 'Orbitron'; }
+        .pay-methods { font-size: 9px; opacity: 0.8; font-weight: 700; margin-top: 2px; }
+        .pay-badge { background: #9eff0022; border: 1px solid #9eff0066; color: #9eff00; padding: 4px 8px; border-radius: 8px; font-size: 9px; font-weight: 900; }
+
         /* Vendor Application Box */
         .vendorBox {
             margin: 14px 18px 0;
@@ -94,6 +112,9 @@
         .imgbox img { width: 100%; height: 100%; object-fit: cover; }
         .tag { position: absolute; top: 10px; left: 10px; background: #000c; padding: 5px 9px; border-radius: 8px; font-size: 9px; font-weight: 800; border: 1px solid #333; }
         .stock { position: absolute; top: 10px; right: 10px; background: #9eff00; color: #000; padding: 5px 8px; border-radius: 8px; font-size: 8px; font-weight: 900; }
+        .stock.low { background: #ff3b3b; color: #fff; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+        
         .body { padding: 12px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
         .tit { font-size: 11px; font-weight: 800; overflow: hidden; margin-bottom: 4px; }
         .meta { font-size: 8px; opacity: .5; margin-bottom: 6px; }
@@ -101,6 +122,21 @@
         .row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
         .price { color: #9eff00; font-family: 'Orbitron'; font-size: 13px; font-weight: 800; }
         .buy { background: #9eff00; color: #000; border: 0; padding: 8px 12px; border-radius: 10px; font-weight: 900; font-size: 10px; cursor: pointer; }
+
+        /* Testimonials Section */
+        .section-title { font-family: 'Orbitron'; font-size: 13px; color: #9eff00; margin: 24px 18px 10px; display: flex; align-items: center; gap: 6px; }
+        .reviews-container { padding: 0 18px; display: flex; flex-direction: column; gap: 10px; }
+        .review-card { background: #151522; border: 1px solid #222236; border-radius: 14px; padding: 12px; }
+        .rev-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .rev-name { font-size: 10px; font-weight: 800; color: #fff; }
+        .rev-stars { color: #f59e0b; font-size: 9px; }
+        .rev-text { font-size: 9px; opacity: 0.7; line-height: 1.3; }
+
+        /* FAQ Section */
+        .faq-container { padding: 0 18px; display: flex; flex-direction: column; gap: 8px; }
+        .faq-item { background: #151522; border: 1px solid #222236; border-radius: 14px; overflow: hidden; }
+        .faq-q { padding: 12px 14px; font-size: 10px; font-weight: 800; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-a { padding: 0 14px 12px; font-size: 9px; opacity: 0.6; line-height: 1.4; display: none; border-top: 1px solid #1e1e32; padding-top: 8px; }
 
         /* Modal */
         #modal { position: fixed; inset: 0; background: #000000e6; display: none; align-items: center; justify-content: center; z-index: 100; padding: 22px; }
@@ -141,6 +177,20 @@
         </div>
     </div>
 
+    <!-- Search & Filter Bar -->
+    <div class="search-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search accounts, game titles..." oninput="render()">
+    </div>
+
+    <!-- Payment Methods Banner -->
+    <div class="pay-banner">
+        <div>
+            <div class="pay-title">⚡ INSTANT PAYMENT ACCEPTED</div>
+            <div class="pay-methods">Moniepoint Bank • PalmPay • Direct Transfer</div>
+        </div>
+        <div class="pay-badge">SECURE</div>
+    </div>
+
     <!-- Vendor Application Section -->
     <div class="vendorBox">
         <h3>🚀 WANT TO BE A VENDOR?</h3>
@@ -163,6 +213,49 @@
 
     <!-- Product Grid -->
     <div class="grid" id="grid"></div>
+
+    <!-- Customer Reviews / Testimonials Section -->
+    <div class="section-title">💬 BUYER REVIEWS & TESTIMONIALS</div>
+    <div class="reviews-container">
+        <div class="review-card">
+            <div class="rev-header">
+                <span class="rev-name">Tunde M.</span>
+                <span class="rev-stars">★★★★★</span>
+            </div>
+            <div class="rev-text">"Bought a Free Fire account and got details instantly after paying via Moniepoint. Super trusted plug!"</div>
+        </div>
+        <div class="review-card">
+            <div class="rev-header">
+                <span class="rev-name">Emeka F.</span>
+                <span class="rev-stars">★★★★★</span>
+            </div>
+            <div class="rev-text">"The TikTok fresh accounts work perfectly. Fast delivery and zero issues. Recommended!"</div>
+        </div>
+        <div class="review-card">
+            <div class="rev-header">
+                <span class="rev-name">David O.</span>
+                <span class="rev-stars">★★★★★</span>
+            </div>
+            <div class="rev-text">"Smooth transaction for my CPM account. Merlin is 100% legit."</div>
+        </div>
+    </div>
+
+    <!-- FAQ / Quick Rules Section -->
+    <div class="section-title">❓ FREQUENTLY ASKED QUESTIONS</div>
+    <div class="faq-container">
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">How do I receive my account after payment? <span>▼</span></div>
+            <div class="faq-a">Once you click 'BUY', you'll be redirected to WhatsApp or Telegram with your order message. Send proof of payment (Moniepoint/PalmPay), and you'll receive your login credentials instantly!</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">Are these accounts 100% safe and secure? <span>▼</span></div>
+            <div class="faq-a">Yes! All accounts sold on Merlin Market are verified, clean, and secure with full access transfer upon purchase.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">Can I sell my own gaming or social accounts here? <span>▼</span></div>
+            <div class="faq-a">Absolutely! Click the WhatsApp/Telegram DM buttons in the 'Want to Sell' box or apply as a vendor to get started with fast payouts.</div>
+        </div>
+    </div>
 </div>
 
 <!-- Modal -->
@@ -171,6 +264,7 @@
         <h3 id="mTitle" style="font-family:'Orbitron'; font-size:15px; color:#fff;"></h3>
         <div id="mPrice" class="price" style="font-size:24px; margin:12px 0"></div>
         <div id="mMeta" style="font-size:10px; opacity:.6; margin-bottom:15px; line-height:1.4;"></div>
+        <div style="background:#122014; border:1px solid #9eff0044; padding:8px; border-radius:10px; font-size:9px; color:#9eff00; margin-bottom:10px; font-weight:800;">💡 Pay via Moniepoint Bank or PalmPay for instant delivery!</div>
         <a id="waLink" class="mbtn" style="background:#25D366; color:#fff" target="_blank">Buy via WhatsApp</a>
         <a id="tgLink" class="mbtn" style="background:#229ED9; color:#fff" target="_blank">Buy via Telegram</a>
         <button class="mbtn" style="background:#222236; color:#fff; border:1px solid #333;" onclick="closeM()">Cancel</button>
@@ -269,15 +363,33 @@ function switchTab(c) {
 }
 
 function render() {
-    let list = PRODUCTS.filter(p => p.t === current);
-    if (list.length === 0) list = PRODUCTS;
+    let query = document.getElementById('searchInput').value.toLowerCase();
+    let list = PRODUCTS.filter(p => {
+        let matchesTab = (p.t === current) || (current === '' && query !== '');
+        let matchesSearch = p.title.toLowerCase().includes(query) || p.meta.toLowerCase().includes(query) || p.badge.toLowerCase().includes(query);
+        return query ? matchesSearch : (p.t === current);
+    });
+
     document.getElementById('grid').innerHTML = list.map((p) => {
         let s = p.stock || 1;
-        let badge = s > 1 ? `<div class="stock">📦 ${s} PCS</div>` : "";
+        let stockClass = s <= 2 ? "stock low" : "stock";
+        let badge = `<div class="${stockClass}">📦 ${s} PCS</div>`;
         let clone = s > 1 ? `<div class="clone">Stock • ${s} available</div>` : "";
         let realIndex = PRODUCTS.indexOf(p);
         return `<div class="card"><div class="imgbox"><img src="${p.img}" onerror="this.src='https://via.placeholder.com/400'"><div class="tag">${p.badge}</div>${badge}</div><div class="body"><div><div class="tit">${p.title}</div><div class="meta">${p.meta}</div>${clone}</div><div class="row"><div class="price">₦${(p.price || 0).toLocaleString()}</div><button class="buy" onclick="openBuy(${realIndex})">BUY</button></div></div></div>`;
     }).join('');
+}
+
+function toggleFaq(el) {
+    let ans = el.nextElementSibling;
+    let arrow = el.querySelector('span');
+    if (ans.style.display === 'block') {
+        ans.style.display = 'none';
+        arrow.style.transform = 'rotate(0deg)';
+    } else {
+        ans.style.display = 'block';
+        arrow.style.transform = 'rotate(180deg)';
+    }
 }
 
 function openBuy(i) {
@@ -285,7 +397,7 @@ function openBuy(i) {
     document.getElementById('mTitle').innerText = p.title;
     document.getElementById('mPrice').innerText = "₦" + p.price.toLocaleString();
     document.getElementById('mMeta').innerText = p.meta + (p.stock > 1 ? " • Stock: " + p.stock + " pcs" : "");
-    let msg = encodeURIComponent("Hello Merlin, I want to buy:\n" + p.title + "\nPrice: ₦" + p.price.toLocaleString() + "\n" + p.meta);
+    let msg = encodeURIComponent("Hello Merlin, I want to buy:\n" + p.title + "\nPrice: ₦" + p.price.toLocaleString() + "\n" + p.meta + "\n(Payment via Moniepoint/PalmPay)");
     document.getElementById('waLink').href = "https://wa.me/" + SITE_CONFIG.waNum + "?text=" + msg;
     document.getElementById('tgLink').href = "https://t.me/" + SITE_CONFIG.tgUser + "?text=" + msg;
     document.getElementById('modal').style.display = 'flex';
