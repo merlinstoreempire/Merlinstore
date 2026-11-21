@@ -143,14 +143,6 @@
         .mbox { background: #1c1c2e; border: 1px solid #2a2a44; border-radius: 24px; padding: 24px; width: 100%; max-width: 340px; text-align: center; }
         .mbtn { width: 100%; padding: 15px; border-radius: 14px; border: 0; font-weight: 800; margin-top: 12px; display: block; text-decoration: none; font-size: 13px; cursor: pointer; }
 
-        /* Admin Panel */
-        #adminPanel { display: none !important; position: fixed; inset: 0; background: #07070e; z-index: 99999; overflow-y: auto; }
-        .a-head { position: sticky; top: 0; background: #0a0a14f2; border-bottom: 1px solid #222; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; }
-        .input { width: 100%; background: #12121f; border: 1px solid #2a2a44; padding: 13px; border-radius: 12px; color: #fff; margin-bottom: 10px; font-size: 13px; }
-        .section { background: #11111f; border: 1px solid #1e1e32; border-radius: 18px; padding: 16px; margin-bottom: 16px; }
-        .sec-title { font-family: 'Orbitron'; font-size: 11px; color: #9eff00; margin-bottom: 12px; }
-        .lab { font-size: 10px; opacity: .5; margin: 8px 0 4px; display: block; font-weight: 700; }
-        .preview { width: 100%; height: 130px; border-radius: 12px; object-fit: cover; margin-bottom: 10px; border: 1px solid #222; }
     </style>
 </head>
 <body>
@@ -196,7 +188,6 @@
         <h3>🚀 WANT TO BE A VENDOR?</h3>
         <p>Apply to sell your accounts & logs with Merlin. Fast approval & instant payouts!</p>
         <div class="vendorBtns">
-            <a id="vendorWa" class="v-btn vBtn wa" href="https://wa.me/2347048972368?text=Hello%20Merlin,%20I%20want%20to%20apply%20as%20a%20vendor" target="_blank">WhatsApp Apply</a>
             <a id="vendorTg" class="v-btn vBtn tg" href="https://t.me/merlin162010?text=Hello%20Merlin,%20I%20want%20to%20apply%20as%20a%20vendor" target="_blank">Telegram Apply</a>
         </div>
     </div>
@@ -206,7 +197,6 @@
         <h3 id="sellTitle">💰 WANT TO SELL YOUR ACCOUNT?</h3>
         <p id="sellDesc">Have accounts to sell? DM Merlin now, fast payment! We buy at high prices.</p>
         <div class="sellBtns">
-            <a id="sellWa" class="sellBtn wa" href="https://wa.me/2347048972368?text=Hello%20Merlin,%20I%20want%20to%20sell%20my%20account" target="_blank">WhatsApp DM</a>
             <a id="sellTg" class="sellBtn tg" href="https://t.me/merlin162010?text=Hello%20Merlin,%20I%20want%20to%20sell%20my%20account" target="_blank">Telegram DM</a>
         </div>
     </div>
@@ -245,7 +235,7 @@
     <div class="faq-container">
         <div class="faq-item">
             <div class="faq-q" onclick="toggleFaq(this)">How do I receive my account after payment? <span>▼</span></div>
-            <div class="faq-a">Once you click 'BUY', you'll be redirected to WhatsApp or Telegram with your order message. Send proof of payment (Moniepoint/PalmPay), and you'll receive your login credentials instantly!</div>
+            <div class="faq-a">Once you click 'BUY', you'll be redirected to Telegram with your order message. Send proof of payment (Moniepoint/PalmPay), and you'll receive your login credentials instantly!</div>
         </div>
         <div class="faq-item">
             <div class="faq-q" onclick="toggleFaq(this)">Are these accounts 100% safe and secure? <span>▼</span></div>
@@ -253,7 +243,7 @@
         </div>
         <div class="faq-item">
             <div class="faq-q" onclick="toggleFaq(this)">Can I sell my own gaming or social accounts here? <span>▼</span></div>
-            <div class="faq-a">Absolutely! Click the WhatsApp/Telegram DM buttons in the 'Want to Sell' box or apply as a vendor to get started with fast payouts.</div>
+            <div class="faq-a">Absolutely! Click the Telegram DM button in the 'Want to Sell' box or apply via Telegram as a vendor to get started with fast payouts.</div>
         </div>
     </div>
 </div>
@@ -265,61 +255,14 @@
         <div id="mPrice" class="price" style="font-size:24px; margin:12px 0"></div>
         <div id="mMeta" style="font-size:10px; opacity:.6; margin-bottom:15px; line-height:1.4;"></div>
         <div style="background:#122014; border:1px solid #9eff0044; padding:8px; border-radius:10px; font-size:9px; color:#9eff00; margin-bottom:10px; font-weight:800;">💡 Pay via Moniepoint Bank or PalmPay for instant delivery!</div>
-        <a id="waLink" class="mbtn" style="background:#25D366; color:#fff" target="_blank">Buy via WhatsApp</a>
         <a id="tgLink" class="mbtn" style="background:#229ED9; color:#fff" target="_blank">Buy via Telegram</a>
         <button class="mbtn" style="background:#222236; color:#fff; border:1px solid #333;" onclick="closeM()">Cancel</button>
-    </div>
-</div>
-
-<!-- Admin Panel -->
-<div id="adminPanel" style="display:none!important">
-    <div id="loginBox" style="max-width: 390px; margin: 70px auto; background: #151525; border: 1px solid #222242; padding: 28px; border-radius: 24px; text-align: center;">
-        <div style="font-family:'Orbitron'; color:#9eff00; font-size:22px; font-weight:900">MERLIN ADMIN</div>
-        <input id="admU" class="input" placeholder="Username" style="margin-top:18px">
-        <input id="admP" class="input" type="password" placeholder="Password">
-        <button onclick="doLogin()" style="width:100%; background:#9eff00; color:#000; padding:15px; border-radius:13px; border:0; font-weight:900; cursor:pointer;">LOGIN</button>
-        <p id="err" style="display:none; color:#ff3b3b; margin-top:10px; font-size:11px;">Wrong password</p>
-    </div>
-    
-    <div id="adminContent" style="display:none; max-width: 720px; margin: 0 auto; padding: 18px;">
-        <div class="a-head">
-            <div style="font-family:'Orbitron'; font-weight:800; color:#9eff00;">MERLIN EDITOR</div>
-            <button onclick="closeAdmin()" style="background:#1e1e32; color:#fff; border:1px solid #333; padding:9px 16px; border-radius:11px; cursor:pointer;">Close</button>
-        </div>
-        
-        <div class="section">
-            <div class="sec-title">SITE SETTINGS</div>
-            <span class="lab">Logo</span><input id="set_logo" class="input">
-            <span class="lab">WhatsApp Number</span><input id="set_waNum" class="input">
-            <span class="lab">Telegram Username</span><input id="set_tgUser" class="input">
-            <span class="lab">WA Channel URL</span><input id="set_waChan" class="input">
-            <span class="lab">TG Channel URL</span><input id="set_tgChan" class="input">
-        </div>
-        
-        <div class="section">
-            <div class="sec-title">INVENTORY ITEMS</div>
-            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:14px">
-                <button onclick="addNew('cpm')" style="background:#102814; color:#9eff00; border:1px solid #9eff0055; padding:12px; border-radius:11px; font-weight:800; cursor:pointer; font-size:10px;">+ CPM</button>
-                <button onclick="addNew('ff')" style="background:#1a1230; color:#a78bfa; border:1px solid #8b5cf655; padding:12px; border-radius:11px; font-weight:800; cursor:pointer; font-size:10px;">+ FF</button>
-                <button onclick="addNew('tiktok')" style="background:#14204a; color:#229ED9; border:1px solid #229ED955; padding:12px; border-radius:11px; font-weight:800; cursor:pointer; font-size:10px;">+ TikTok</button>
-            </div>
-            <div id="adminList"></div>
-        </div>
-        
-        <div class="section">
-            <div class="sec-title">GENERATE CODE</div>
-            <button onclick="saveAll()" style="width:100%; background:#1e1e32; color:#fff; padding:14px; border-radius:13px; border:1px solid #333; font-weight:800; cursor:pointer;">1. SAVE PREVIEW</button>
-            <button onclick="genCode()" style="width:100%; background:#9eff00; color:#000; padding:17px; border-radius:14px; border:0; font-weight:900; margin-top:12px; cursor:pointer;">2. GENERATE CODE</button>
-            <textarea id="codeOut" style="display:none; width:100%; height:250px; background:#000; color:#0f0; font-size:10px; margin-top:14px; padding:12px; border-radius:12px;"></textarea>
-            <button id="copyBtn" onclick="copyCode()" style="display:none; width:100%; background:#25D366; color:#fff; padding:15px; border-radius:13px; border:0; font-weight:900; margin-top:10px; cursor:pointer;">COPY CODE</button>
-        </div>
     </div>
 </div>
 
 <script>
 let SITE_CONFIG = {
     logo: "MERLIN STORE",
-    waNum: "2347048972368",
     tgUser: "merlin162010",
     waChan: "https://whatsapp.com/channel/0029Vb93h7H7T8bZmcyaXB0U",
     tgChan: "https://t.me/merlinroom"
@@ -341,15 +284,12 @@ let PRODUCTS = [
 ];
 
 let current = "cpm";
-let tapCount = 0;
 
 function applyConfig() {
     document.getElementById('siteLogo').innerHTML = SITE_CONFIG.logo;
     document.getElementById('waChannelBtn').href = SITE_CONFIG.waChan;
     document.getElementById('tgChannelBtn').href = SITE_CONFIG.tgChan;
-    document.getElementById('vendorWa').href = "https://wa.me/" + SITE_CONFIG.waNum + "?text=" + encodeURIComponent("Hello Merlin, I want to apply as a vendor");
     document.getElementById('vendorTg').href = "https://t.me/" + SITE_CONFIG.tgUser + "?text=" + encodeURIComponent("Hello Merlin, I want to apply as a vendor");
-    document.getElementById('sellWa').href = "https://wa.me/" + SITE_CONFIG.waNum + "?text=" + encodeURIComponent("Hello Merlin, I want to sell my account");
     document.getElementById('sellTg').href = "https://t.me/" + SITE_CONFIG.tgUser + "?text=" + encodeURIComponent("Hello Merlin, I want to sell my account");
 }
 
@@ -398,7 +338,6 @@ function openBuy(i) {
     document.getElementById('mPrice').innerText = "₦" + p.price.toLocaleString();
     document.getElementById('mMeta').innerText = p.meta + (p.stock > 1 ? " • Stock: " + p.stock + " pcs" : "");
     let msg = encodeURIComponent("Hello Merlin, I want to buy:\n" + p.title + "\nPrice: ₦" + p.price.toLocaleString() + "\n" + p.meta + "\n(Payment via Moniepoint/PalmPay)");
-    document.getElementById('waLink').href = "https://wa.me/" + SITE_CONFIG.waNum + "?text=" + msg;
     document.getElementById('tgLink').href = "https://t.me/" + SITE_CONFIG.tgUser + "?text=" + msg;
     document.getElementById('modal').style.display = 'flex';
 }
@@ -406,131 +345,6 @@ function openBuy(i) {
 function closeM() {
     document.getElementById('modal').style.display = 'none';
 }
-
-document.getElementById('siteLogo').addEventListener('click', () => {
-    tapCount++;
-    if (tapCount >= 7) { openAdmin(); tapCount = 0; }
-    setTimeout(() => { tapCount = 0; }, 3000);
-});
-
-window.addEventListener('hashchange', () => {
-    if (location.hash === "#merlinadmin") openAdmin();
-});
-
-function openAdmin() {
-    let a = document.getElementById('adminPanel');
-    a.style.setProperty('display', 'block', 'important');
-    document.getElementById('loginBox').style.display = 'block';
-    document.getElementById('adminContent').style.display = 'none';
-    document.getElementById('set_logo').value = SITE_CONFIG.logo;
-    document.getElementById('set_waNum').value = SITE_CONFIG.waNum;
-    document.getElementById('set_tgUser').value = SITE_CONFIG.tgUser;
-    document.getElementById('set_waChan').value = SITE_CONFIG.waChan;
-    document.getElementById('set_tgChan').value = SITE_CONFIG.tgChan;
-    loadAdmin();
-}
-
-function closeAdmin() {
-    let a = document.getElementById('adminPanel');
-    a.style.setProperty('display', 'none', 'important');
-    history.replaceState(null, '', location.pathname);
-}
-
-function doLogin() {
-    if (document.getElementById('admU').value === "Merlin" && document.getElementById('admP').value === "merlin1") {
-        document.getElementById('loginBox').style.display = 'none';
-        document.getElementById('adminContent').style.display = 'block';
-    } else {
-        document.getElementById('err').style.display = 'block';
-    }
-}
-
-function loadAdmin() {
-    let h = "";
-    PRODUCTS.forEach((p, i) => {
-        h += `<div class="section"><img class="preview" id="prev_${i}" src="${p.img}"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>#${i+1} ${p.t.toUpperCase()}</b><button onclick="delProd(${i})" style="background:#ff1a1a;color:#fff;border:0;padding:7px 13px;border-radius:9px;cursor:pointer;">Delete</button></div><span class="lab">Type</span><select class="input" id="t_${i}"><option value="cpm" ${p.t==='cpm'?'selected':''}>CPM</option><option value="ff" ${p.t==='ff'?'selected':''}>FF</option><option value="tiktok" ${p.t==='tiktok'?'selected':''}>TikTok</option></select><span class="lab">Title</span><input class="input" id="ti_${i}" value="${p.title}"><span class="lab">Meta</span><input class="input" id="me_${i}" value="${p.meta}"><span class="lab">Price</span><input class="input" type="number" id="pr_${i}" value="${p.price}"><span class="lab">Stock</span><input class="input" type="number" id="st_${i}" value="${p.stock||1}"><span class="lab">Image URL</span><input class="input" id="im_${i}" value="${p.img}" oninput="document.getElementById('prev_${i}').src=this.value"><span class="lab">Badge</span><input class="input" id="ba_${i}" value="${p.badge}"></div>`;
-    });
-    document.getElementById('adminList').innerHTML = h;
-}
-
-window.addNew = function(t) {
-    PRODUCTS.unshift({
-        t: t,
-        title: t === 'tiktok' ? "New TikTok Account" : "New Account Stock",
-        meta: "Clean Account • Ready",
-        price: 5000,
-        stock: 3,
-        img: "https://images.unsplash.com/photo-1611605698335-8b1569810432?w=600",
-        badge: t.toUpperCase()
-    });
-    loadAdmin();
-    render();
-};
-
-window.delProd = function(i) {
-    if (confirm("Delete product?")) {
-        PRODUCTS.splice(i, 1);
-        loadAdmin();
-        render();
-    }
-};
-
-window.saveAll = function() {
-    SITE_CONFIG = {
-        logo: document.getElementById('set_logo').value,
-        waNum: document.getElementById('set_waNum').value,
-        tgUser: document.getElementById('set_tgUser').value,
-        waChan: document.getElementById('set_waChan').value,
-        tgChan: document.getElementById('set_tgChan').value
-    };
-    let a = [];
-    for (let i = 0; i < PRODUCTS.length; i++) {
-        let el = document.getElementById('t_' + i);
-        if (!el) continue;
-        a.push({
-            t: el.value,
-            title: document.getElementById('ti_' + i).value,
-            meta: document.getElementById('me_' + i).value,
-            price: parseInt(document.getElementById('pr_' + i).value) || 0,
-            stock: parseInt(document.getElementById('st_' + i).value) || 1,
-            img: document.getElementById('im_' + i).value,
-            badge: document.getElementById('ba_' + i).value
-        });
-    }
-    PRODUCTS = a;
-    applyConfig();
-    render();
-    alert("Saved!");
-};
-
-window.genCode = function() {
-    saveAll();
-    let c = `let SITE_CONFIG=${JSON.stringify(SITE_CONFIG)};\nlet PRODUCTS=${JSON.stringify(PRODUCTS)};`;
-    let ap = document.getElementById('adminPanel');
-    ap.style.setProperty('display', 'none', 'important');
-    let h = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    h = h.replace(/let SITE_CONFIG=\{[\s\S]*?\};\s*let PRODUCTS=\[[\s\S]*?\];/s, c);
-    h = h.replace(/<div id="adminPanel"[^>]*>/, '<div id="adminPanel" style="display:none!important">');
-    document.getElementById('codeOut').style.display = 'block';
-    document.getElementById('codeOut').value = h;
-    document.getElementById('copyBtn').style.display = 'block';
-    ap.style.setProperty('display', 'block', 'important');
-};
-
-window.copyCode = function() {
-    let t = document.getElementById('codeOut');
-    t.select();
-    navigator.clipboard.writeText(t.value).then(() => {
-        alert("COPIED! Paste in GitHub index.html");
-    });
-};
-
-(function() {
-    let ap = document.getElementById('adminPanel');
-    if (location.hash !== "#merlinadmin") {
-        ap.style.setProperty('display', 'none', 'important');
-    }
-})();
 
 applyConfig();
 render();
