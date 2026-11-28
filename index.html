@@ -1510,16 +1510,7 @@ function openBuy(i) {
     document.getElementById('mTitle').innerText = p.title;
     document.getElementById('mPrice').innerText = "₦" + p.price.toLocaleString();
     document.getElementById('mMeta').innerText = p.meta + (p.stock > 1 ? " • Stock: " + p.stock + " pcs" : "");
-    const msg = encodeURIComponent(
-        "Hello Merlin, I want to buy:
-" +
-        p.title + "
-" +
-        "Price: ₦" + p.price.toLocaleString() + "
-" +
-        p.meta + "
-(Payment via Moniepoint/PalmPay)"
-    );
+    const msg = encodeURIComponent("Hello Merlin, I want to buy:\n" + p.title + "\nPrice: ₦" + p.price.toLocaleString() + "\n" + p.meta + "\n(Payment via Moniepoint/PalmPay)");
     document.getElementById('tgLink').href = `https://t.me/${SITE_CONFIG.tgUser}?text=${msg}`;
     document.getElementById('modal').style.display = 'flex';
 }
