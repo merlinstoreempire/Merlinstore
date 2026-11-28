@@ -917,6 +917,28 @@
             padding-top: 12px;
         }
 
+
+        @media (max-width: 360px) {
+            .hero-title { font-size: 30px; }
+            .cat-switcher { gap: 7px; }
+            .cat-btn { padding: 11px 6px; }
+            .cat-avatar { width: 42px; height: 42px; }
+            .service-chips { grid-template-columns: 1fr; }
+            .service-chip.full-span { grid-column: span 1; }
+        }
+
+        @media (min-width: 640px) {
+            body { padding: 24px 16px; }
+            .app-shell {
+                max-width: 540px;
+                min-height: auto;
+                border-radius: 28px;
+                border: 1px solid var(--border-subtle);
+                box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+            }
+            .topbar { border-top-left-radius: 28px; border-top-right-radius: 28px; }
+        }
+
         /* Checkout Modal */
         .modal-backdrop {
             position: fixed;
