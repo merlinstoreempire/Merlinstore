@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MERLIN MARKET — Official Storefront</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +25,13 @@
             --radius-xl: 24px;
             --radius-lg: 18px;
             --radius-md: 14px;
+        }
+
+
+        button, .cat-btn, .service-chip, .buy-btn, .modal-btn, .faq-trigger {
+            touch-action: manipulation;
+            -webkit-appearance: none;
+            appearance: none;
         }
 
         * {
@@ -1499,8 +1506,21 @@ function closeM() {
     document.getElementById('modal').style.display = 'none';
 }
 
-applyConfig();
-render();
+window.switchTab = switchTab;
+window.toggleFaq = toggleFaq;
+window.openBuy = openBuy;
+window.closeM = closeM;
+window.render = render;
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+        applyConfig();
+        render();
+    });
+} else {
+    applyConfig();
+    render();
+}
 </script>
 
 </body>
