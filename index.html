@@ -289,7 +289,7 @@
 
         .cat-switcher {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 10px;
         }
 
@@ -318,6 +318,9 @@
             border: 2px solid rgba(255, 255, 255, 0.1);
             background: #000;
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .cat-avatar img {
@@ -325,6 +328,12 @@
             height: 100%;
             object-fit: cover;
             display: block;
+        }
+
+        .cat-avatar.mystery-avatar {
+            background: linear-gradient(135deg, rgba(255, 183, 3, 0.22), rgba(155, 93, 229, 0.25));
+            border-color: rgba(255, 183, 3, 0.4);
+            font-size: 24px;
         }
 
         .cat-title {
@@ -432,6 +441,19 @@
             border: 1px solid var(--border-glow);
         }
 
+        .panel-logo-emoji {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255, 183, 3, 0.2), rgba(155, 93, 229, 0.25));
+            border: 1px solid rgba(255, 183, 3, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
         .panel-title {
             font-family: 'Syne', sans-serif;
             font-size: 17px;
@@ -444,16 +466,21 @@
             color: var(--text-secondary);
         }
 
-        /* CPM Restock Notice Banner */
+        /* CPM Live Bulk Stock Banner */
         .restock-banner {
-            background: linear-gradient(135deg, rgba(255, 183, 3, 0.12), rgba(18, 20, 31, 0.9));
-            border: 1px solid rgba(255, 183, 3, 0.3);
+            background: linear-gradient(135deg, rgba(0, 245, 212, 0.14), rgba(18, 20, 31, 0.92));
+            border: 1px solid rgba(0, 245, 212, 0.32);
             border-radius: var(--radius-lg);
             padding: 16px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             display: flex;
             align-items: flex-start;
             gap: 12px;
+        }
+
+        .restock-banner.mystery-banner {
+            background: linear-gradient(135deg, rgba(255, 183, 3, 0.14), rgba(155, 93, 229, 0.14));
+            border: 1px solid rgba(255, 183, 3, 0.35);
         }
 
         .restock-icon {
@@ -465,14 +492,45 @@
         .restock-title {
             font-size: 12px;
             font-weight: 800;
-            color: var(--accent-amber);
+            color: var(--accent-cyan);
             margin-bottom: 4px;
+        }
+
+        .restock-banner.mystery-banner .restock-title {
+            color: var(--accent-amber);
         }
 
         .restock-text {
             font-size: 11.5px;
             color: var(--text-secondary);
             line-height: 1.45;
+        }
+
+        /* Sub-section Heading inside CPM */
+        .sub-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 22px 0 14px;
+        }
+
+        .sub-section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: 0.3px;
+        }
+
+        .sub-section-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(0, 245, 212, 0.1);
+            border: 1px solid rgba(0, 245, 212, 0.25);
+            padding: 4px 9px;
+            border-radius: 7px;
         }
 
         /* CPM Service Groups */
@@ -592,7 +650,7 @@
 
         .acc-media {
             position: relative;
-            height: 190px;
+            height: 210px;
             background: #08090e;
             overflow: hidden;
         }
@@ -604,6 +662,39 @@
             transition: transform 0.4s ease;
         }
 
+        .acc-media.mystery-cover {
+            background: radial-gradient(circle at 20% 20%, rgba(255, 183, 3, 0.28), transparent 55%),
+                        radial-gradient(circle at 80% 80%, rgba(155, 93, 229, 0.35), transparent 55%),
+                        linear-gradient(135deg, #0c0d18 0%, #19122c 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .mystery-center-icon {
+            font-size: 46px;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 0 16px rgba(255, 183, 3, 0.55));
+        }
+
+        .mystery-center-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: var(--accent-amber);
+        }
+
+        .mystery-center-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
         .acc-card.sold-out .acc-media img {
             filter: grayscale(85%) brightness(0.45);
         }
@@ -612,7 +703,7 @@
             position: absolute;
             top: 14px;
             left: 14px;
-            background: rgba(5, 5, 8, 0.8);
+            background: rgba(5, 5, 8, 0.85);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.14);
             padding: 6px 11px;
@@ -690,7 +781,25 @@
             font-size: 12.5px;
             color: var(--text-secondary);
             line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .acc-tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
             margin-bottom: 14px;
+        }
+
+        .spec-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px 8px;
+            border-radius: 7px;
         }
 
         .acc-stock-note {
@@ -748,6 +857,11 @@
         }
 
         .buy-btn:active { transform: scale(0.95); }
+
+        .buy-btn.mystery-btn {
+            background: linear-gradient(135deg, var(--accent-amber), #fb8500);
+            color: #050508;
+        }
 
         .buy-btn.disabled {
             background: rgba(255, 255, 255, 0.06);
@@ -920,7 +1034,7 @@
 
         @media (max-width: 360px) {
             .hero-title { font-size: 30px; }
-            .cat-switcher { gap: 7px; }
+            .cat-switcher { gap: 8px; }
             .cat-btn { padding: 11px 6px; }
             .cat-avatar { width: 42px; height: 42px; }
             .service-chips { grid-template-columns: 1fr; }
@@ -1050,7 +1164,7 @@
     <section class="hero-section">
         <div class="hero-kicker">⚡ Verified Digital Marketplace</div>
         <h1 class="hero-title">MERLIN<br><span class="gradient-text">MARKET</span></h1>
-        <p class="hero-sub">Buy & Sell • CPM Services, Free Fire & TikTok Accounts • Trusted & Instant</p>
+        <p class="hero-sub">Buy & Sell • CPM Accounts, Free Logs, Free Fire & TikTok • Trusted & Instant</p>
 
         <div class="community-bar">
             <a class="comm-btn wa" id="waChannelBtn" href="https://whatsapp.com/channel/0029Vb93h7H7T8bZmcyaXB0U" target="_blank">
@@ -1082,7 +1196,13 @@
                     <img src="https://i.postimg.cc/xc3J94Ln/cpm-logo.png" onerror="this.src='https://postimg.cc/xc3J94Ln'" alt="CPM Logo">
                 </div>
                 <div class="cat-title">Car Parking Multiplayer</div>
-                <div class="cat-badge-mini">Unlocks & Mods</div>
+                <div class="cat-badge-mini">Accounts & Mods</div>
+            </button>
+
+            <button class="cat-btn" id="logsTab" onclick="switchTab('logs')">
+                <div class="cat-avatar mystery-avatar">🎲</div>
+                <div class="cat-title">Free Logs</div>
+                <div class="cat-badge-mini">₦1k Lucky CPM</div>
             </button>
 
             <button class="cat-btn" id="ffTab" onclick="switchTab('ff')">
@@ -1107,7 +1227,7 @@
     <div class="search-wrap" id="searchWrap">
         <div class="search-field">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" class="search-input" placeholder="Search services, accounts, or features..." oninput="render()">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search accounts, packages, or features..." oninput="render()">
         </div>
     </div>
 
@@ -1163,7 +1283,16 @@
                     <span class="faq-chevron">▼</span>
                 </div>
                 <div class="faq-content">
-                    Once you click 'BUY' or tap any CPM service, you'll be redirected to Telegram with your order message. Send proof of payment (Moniepoint/PalmPay), and you'll receive your login credentials or unlock service instantly!
+                    Once you click 'BUY NOW' or tap any CPM service, you'll be redirected to Telegram with your order message. Send proof of payment (Moniepoint/PalmPay), and you'll receive your login credentials or unlock service instantly!
+                </div>
+            </div>
+            <div class="faq-box">
+                <div class="faq-trigger" onclick="toggleFaq(this)">
+                    <span>What is inside the ₦1,000 Free Logs / Lucky CPM section?</span>
+                    <span class="faq-chevron">▼</span>
+                </div>
+                <div class="faq-content">
+                    Free Logs are 5 random Car Parking Multiplayer accounts priced at just ₦1,000 each! Every account is a surprise — lucky buyers can pull rare cars, high coins, W16 unlocks, or stacked cash.
                 </div>
             </div>
             <div class="faq-box">
@@ -1258,6 +1387,50 @@ const CPM_SERVICES = [
 
 const PRODUCTS = [
     {
+        t: "cpm",
+        title: "CPM Package 1 • 185+ Premium Cars",
+        meta: "$50,000,000 Cash • 500,000 Coins • W16 Engine • No Dmg • Custom Smoke & Wheels • Horns • Unlimited Fuel • All Houses & Rank",
+        tags: ["185+ Cars", "$50M Cash", "500K Coins", "W16 & All Houses", "Instant Delivery"],
+        price: 2000,
+        stock: 20,
+        soldOut: false,
+        img: "https://i.postimg.cc/0Q2z9QbC/IMG-1350.jpg",
+        badge: "CPM PACKAGE 1"
+    },
+    {
+        t: "cpm",
+        title: "CPM Package 2 • 238+ Premium Cars",
+        meta: "$50,000,000 Cash • 27,545 Coins • 109 Levels Done • 149 Wheels • 301 Animations • W16 • No Dmg • Fuel • Houses & Rank",
+        tags: ["238+ Cars", "$50M Cash", "149 Wheels", "301 Anims", "109 Levels"],
+        price: 5000,
+        stock: 6,
+        soldOut: false,
+        img: "https://i.postimg.cc/RVfKsWfn/IMG-1352.jpg",
+        badge: "CPM PACKAGE 2"
+    },
+    {
+        t: "cpm",
+        title: "CPM Package 3 • 236+ Premium Cars",
+        meta: "$50,000,000 Cash • 500,000 Coins • 109 Levels Done • 112 Wheels • 63 Animations • W16 • No Dmg • Fuel • Houses & Rank",
+        tags: ["236+ Cars", "$50M Cash", "500K Coins", "112 Wheels", "109 Levels"],
+        price: 4000,
+        stock: 20,
+        soldOut: false,
+        img: "https://i.postimg.cc/63yGdqtQ/IMG-1354.jpg",
+        badge: "CPM PACKAGE 3"
+    },
+    {
+        t: "logs",
+        title: "Random CPM Mystery Log (Lucky Drop)",
+        meta: "1x Random Car Parking Multiplayer Account • Could contain rare cars, high coins, W16, or stacked cash for the lucky ones!",
+        tags: ["Random Stats", "Mystery Cars & Coins", "5 Logs Only", "Instant Handover"],
+        price: 1000,
+        stock: 5,
+        soldOut: false,
+        isMystery: true,
+        badge: "FREE LOGS • ₦1K"
+    },
+    {
         t: "ff",
         title: "Almost Prime 3 Free Fire Account",
         meta: "Almost Prime 3 • 1 Evo Weapon • Clean & Ready",
@@ -1341,6 +1514,7 @@ function applyConfig() {
 function switchTab(tab) {
     current = tab;
     document.getElementById('cpmTab').className = tab === 'cpm' ? 'cat-btn active' : 'cat-btn';
+    document.getElementById('logsTab').className = tab === 'logs' ? 'cat-btn active' : 'cat-btn';
     document.getElementById('ffTab').className = tab === 'ff' ? 'cat-btn active' : 'cat-btn';
     document.getElementById('tiktokTab').className = tab === 'tiktok' ? 'cat-btn active' : 'cat-btn';
     document.getElementById('searchInput').value = '';
@@ -1352,7 +1526,71 @@ function getTgServiceLink(serviceName) {
     return `https://t.me/${SITE_CONFIG.tgUser}?text=${encodeURIComponent(msg)}`;
 }
 
+function buildProductCardHtml(p) {
+    const realIndex = PRODUCTS.indexOf(p);
+    const isSold = p.soldOut === true || p.stock <= 0;
+    const stockBadge = isSold
+        ? `<div class="acc-pill-right sold-badge">SOLD OUT</div>`
+        : `<div class="acc-pill-right ${p.stock <= 6 ? 'low-stock' : 'in-stock'}">📦 ${p.stock} PCS</div>`;
+
+    const stockNote = (!isSold && p.stock > 1)
+        ? `<div class="acc-stock-note">Bulk Stock • ${p.stock} accounts ready</div>`
+        : '';
+
+    const tagsHtml = (p.tags && p.tags.length)
+        ? `<div class="acc-tags-row">${p.tags.map(tag => `<span class="spec-chip">${tag}</span>`).join('')}</div>`
+        : '';
+
+    const actionBtn = isSold
+        ? `<button class="buy-btn disabled" disabled>SOLD OUT</button>`
+        : `<button class="buy-btn ${p.isMystery ? 'mystery-btn' : ''}" onclick="openBuy(${realIndex})">${p.isMystery ? 'TRY LUCK • BUY' : 'BUY NOW'}</button>`;
+
+    const mediaContent = p.isMystery
+        ? `<div class="acc-media mystery-cover">
+                <div class="mystery-center-icon">🎲</div>
+                <div class="mystery-center-title">LUCKY CPM DROP</div>
+                <div class="mystery-center-sub">RANDOM CARS • COINS • CASH • W16</div>
+                <div class="acc-pill-left">${p.badge}</div>
+                ${stockBadge}
+           </div>`
+        : `<div class="acc-media">
+                <img src="${p.img}" onerror="this.src='https://via.placeholder.com/500x300?text=MERLIN+MARKET'" alt="${p.title}">
+                <div class="acc-pill-left">${p.badge}</div>
+                ${stockBadge}
+                ${isSold ? `<div class="sold-ribbon"><span>SOLD OUT</span></div>` : ''}
+           </div>`;
+
+    return `
+        <article class="acc-card ${isSold ? 'sold-out' : ''}">
+            ${mediaContent}
+            <div class="acc-body">
+                <h3 class="acc-title">${p.title}</h3>
+                <p class="acc-meta">${p.meta}</p>
+                ${tagsHtml}
+                ${stockNote}
+                <div class="acc-footer">
+                    <div>
+                        <div class="acc-price-label">Price</div>
+                        <div class="acc-price">₦${(p.price || 0).toLocaleString()}</div>
+                    </div>
+                    ${actionBtn}
+                </div>
+            </div>
+        </article>
+    `;
+}
+
 function renderCPM(query) {
+    const cpmAccounts = PRODUCTS.filter(p => {
+        if (p.t !== 'cpm') return false;
+        if (!query) return true;
+        return p.title.toLowerCase().includes(query) || p.meta.toLowerCase().includes(query);
+    });
+
+    const accountsHtml = cpmAccounts.length
+        ? `<div class="accounts-stack">${cpmAccounts.map(p => buildProductCardHtml(p)).join('')}</div>`
+        : '';
+
     const filteredGroups = CPM_SERVICES.map(g => {
         const items = query
             ? g.items.filter(it => it.name.toLowerCase().includes(query) || g.group.toLowerCase().includes(query))
@@ -1377,7 +1615,11 @@ function renderCPM(query) {
                 </div>
             </div>
         `).join('')
-        : `<div class="empty-state">No CPM unlock service matched "${query}".</div>`;
+        : '';
+
+    const noResults = (!accountsHtml && !groupsHtml)
+        ? `<div class="empty-state">No CPM package or unlock service matched "${query}".</div>`
+        : '';
 
     const directDm = `https://t.me/${SITE_CONFIG.tgUser}?text=${encodeURIComponent("Hello Merlin, I want to unlock something on my Car Parking Multiplayer account")}`;
 
@@ -1387,24 +1629,74 @@ function renderCPM(query) {
                 <img class="panel-logo" src="${SITE_CONFIG.logos.cpm}" onerror="this.src='${SITE_CONFIG.logos.cpmFallback}'" alt="CPM">
                 <div>
                     <div class="panel-title">Car Parking Multiplayer</div>
-                    <div class="panel-desc">Tap any feature below to DM Merlin privately</div>
+                    <div class="panel-desc">Bulk Ready Accounts & Custom Unlocks</div>
                 </div>
             </div>
         </div>
 
         <div class="restock-banner">
-            <div class="restock-icon">🔜</div>
+            <div class="restock-icon">🔥</div>
             <div>
-                <div class="restock-title">CPM Accounts Restocking Soon</div>
-                <div class="restock-text">All ready-made CPM accounts are currently cleared out and restocking soon. All custom unlocks, coins, ranks & account repairs below are 100% active!</div>
+                <div class="restock-title">Bulk CPM Accounts Now In Stock!</div>
+                <div class="restock-text">46 cloned & stacked CPM accounts are live and ready for instant handover. Want to test your luck for ₦1,000? Check the <b>Free Logs</b> tab!</div>
             </div>
         </div>
 
-        ${groupsHtml}
+        ${accountsHtml ? `
+            <div class="sub-section-head">
+                <div class="sub-section-title">🏎️ Ready-Made CPM Packages</div>
+                <div class="sub-section-pill">INSTANT DELIVERY</div>
+            </div>
+            ${accountsHtml}
+        ` : ''}
+
+        ${groupsHtml ? `
+            <div class="sub-section-head">
+                <div class="sub-section-title">🛠️ Custom Account Unlocks & Mods</div>
+                <div class="sub-section-pill">TAP TO ORDER</div>
+            </div>
+            ${groupsHtml}
+        ` : ''}
+
+        ${noResults}
 
         <a class="cpm-dm-cta" href="${directDm}" target="_blank">
             <span>✈️</span> Message Merlin Privately on Telegram
         </a>
+    `;
+}
+
+function renderLogs(query) {
+    const list = PRODUCTS.filter(p => {
+        if (p.t !== 'logs') return false;
+        if (!query) return true;
+        return p.title.toLowerCase().includes(query) || p.meta.toLowerCase().includes(query);
+    });
+
+    const cardsHtml = list.length
+        ? `<div class="accounts-stack">${list.map(p => buildProductCardHtml(p)).join('')}</div>`
+        : `<div class="empty-state">No Free Logs matched "${query}".</div>`;
+
+    return `
+        <div class="panel-header">
+            <div class="panel-header-left">
+                <div class="panel-logo-emoji">🎲</div>
+                <div>
+                    <div class="panel-title">Free Logs • Lucky CPM Drops</div>
+                    <div class="panel-desc">5 Random CPM Accounts • Just ₦1,000 Each</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="restock-banner mystery-banner">
+            <div class="restock-icon">🍀</div>
+            <div>
+                <div class="restock-title">Mystery Box Rules • Anything Can Drop!</div>
+                <div class="restock-text">Only 5 random Car Parking Multiplayer logs available at ₦1,000 each. Every log is picked at random — lucky buyers can hit rare cars, huge coins, W16 engines, or stacked cash!</div>
+            </div>
+        </div>
+
+        ${cardsHtml}
     `;
 }
 
@@ -1421,44 +1713,7 @@ function renderProducts(tab, query) {
     });
 
     const cardsHtml = list.length
-        ? `<div class="accounts-stack">` + list.map(p => {
-            const realIndex = PRODUCTS.indexOf(p);
-            const isSold = p.soldOut === true || p.stock <= 0;
-            const stockBadge = isSold
-                ? `<div class="acc-pill-right sold-badge">SOLD OUT</div>`
-                : `<div class="acc-pill-right ${p.stock <= 2 ? 'low-stock' : 'in-stock'}">📦 ${p.stock} PCS</div>`;
-
-            const stockNote = (!isSold && p.stock > 1)
-                ? `<div class="acc-stock-note">Stock • ${p.stock} available</div>`
-                : '';
-
-            const actionBtn = isSold
-                ? `<button class="buy-btn disabled" disabled>SOLD OUT</button>`
-                : `<button class="buy-btn" onclick="openBuy(${realIndex})">BUY NOW</button>`;
-
-            return `
-                <article class="acc-card ${isSold ? 'sold-out' : ''}">
-                    <div class="acc-media">
-                        <img src="${p.img}" onerror="this.src='https://via.placeholder.com/500x300?text=MERLIN+MARKET'" alt="${p.title}">
-                        <div class="acc-pill-left">${p.badge}</div>
-                        ${stockBadge}
-                        ${isSold ? `<div class="sold-ribbon"><span>SOLD OUT</span></div>` : ''}
-                    </div>
-                    <div class="acc-body">
-                        <h3 class="acc-title">${p.title}</h3>
-                        <p class="acc-meta">${p.meta}</p>
-                        ${stockNote}
-                        <div class="acc-footer">
-                            <div>
-                                <div class="acc-price-label">Price</div>
-                                <div class="acc-price">₦${(p.price || 0).toLocaleString()}</div>
-                            </div>
-                            ${actionBtn}
-                        </div>
-                    </div>
-                </article>
-            `;
-        }).join('') + `</div>`
+        ? `<div class="accounts-stack">${list.map(p => buildProductCardHtml(p)).join('')}</div>`
         : `<div class="empty-state">No accounts matched "${query}" in ${title}.</div>`;
 
     const sellMsg = encodeURIComponent(`Hello Merlin, I want to sell my ${isFF ? 'Free Fire' : 'TikTok'} account`);
@@ -1491,6 +1746,8 @@ function render() {
     const view = document.getElementById('mainView');
     if (current === 'cpm') {
         view.innerHTML = renderCPM(query);
+    } else if (current === 'logs') {
+        view.innerHTML = renderLogs(query);
     } else {
         view.innerHTML = renderProducts(current, query);
     }
@@ -1510,7 +1767,11 @@ function openBuy(i) {
     document.getElementById('mTitle').innerText = p.title;
     document.getElementById('mPrice').innerText = "₦" + p.price.toLocaleString();
     document.getElementById('mMeta').innerText = p.meta + (p.stock > 1 ? " • Stock: " + p.stock + " pcs" : "");
-    const msg = encodeURIComponent("Hello Merlin, I want to buy:\n" + p.title + "\nPrice: ₦" + p.price.toLocaleString() + "\n" + p.meta + "\n(Payment via Moniepoint/PalmPay)");
+    const msg = encodeURIComponent("Hello Merlin, I want to buy:
+" + p.title + "
+Price: ₦" + p.price.toLocaleString() + "
+" + p.meta + "
+(Payment via Moniepoint/PalmPay)");
     document.getElementById('tgLink').href = `https://t.me/${SITE_CONFIG.tgUser}?text=${msg}`;
     document.getElementById('modal').style.display = 'flex';
 }
