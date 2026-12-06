@@ -1660,225 +1660,351 @@
    MERLIN MARKET DATA CONFIG (Managed via Admin Panel)
    ========================================================= */
 const SITE_CONFIG = {
-    logo: "MERLIN STORE",
-    kicker: "⚡ Verified Digital Marketplace",
-    subtitle: "Buy & Sell • CPM Accounts, Lucky Logs, Free Fire & TikTok • Trusted & Instant",
-    paymentMethods: "Moniepoint Bank • PalmPay • Direct Transfer",
-    tgUser: "merlin162010",
-    waChan: "https://whatsapp.com/channel/0029Vb93h7H7T8bZmcyaXB0U",
-    tgChan: "https://t.me/merlin16098",
-    tiktokProfile: "https://www.tiktok.com/",
-    cpmBannerTitle: "Bulk CPM Accounts Now In Stock!",
-    cpmBannerText: "46 cloned & stacked CPM accounts are live and ready for instant handover. Want to test your luck for ₦1,000? Check the Free Logs tab!",
-    logsBannerTitle: "Mystery Box Rules • Anything Can Drop!",
-    logsBannerText: "Only 5 random Car Parking Multiplayer logs available at ₦1,000 each. Every log is picked at random — lucky buyers can hit rare cars, huge coins, W16 engines, or stacked cash!",
-    logos: {
-        cpm: "https://i.postimg.cc/xc3J94Ln/cpm-logo.png",
-        cpmFallback: "https://postimg.cc/xc3J94Ln",
-        ff: "https://i.postimg.cc/0jzw7Zqx/IMG-0068.jpg",
-        tiktok: "https://i.postimg.cc/wBzLnhDR/IMG-1317.jpg"
+    "logo": "MERLIN STORE",
+    "kicker": "⚡ Verified Digital Marketplace",
+    "subtitle": "Buy & Sell • CPM Accounts, Lucky Logs, Free Fire & TikTok • Trusted & Instant",
+    "paymentMethods": "Moniepoint Bank • PalmPay • Direct Transfer",
+    "tgUser": "merlin162010",
+    "waChan": "https://whatsapp.com/channel/0029Vb93h7H7T8bZmcyaXB0U",
+    "tgChan": "https://t.me/merlin16098",
+    "tiktokProfile": "https://www.tiktok.com/",
+    "cpmBannerTitle": "Bulk CPM Accounts Now In Stock!",
+    "cpmBannerText": "46 cloned & stacked CPM accounts are live and ready for instant handover. Want to test your luck for ₦1,000? Check the Free Logs tab!",
+    "logsBannerTitle": "Mystery Box Rules • Anything Can Drop!",
+    "logsBannerText": "Only 5 random Car Parking Multiplayer logs available at ₦1,000 each. Every log is picked at random — lucky buyers can hit rare cars, huge coins, W16 engines, or stacked cash!",
+    "logos": {
+        "cpm": "https://i.postimg.cc/xc3J94Ln/cpm-logo.png",
+        "cpmFallback": "https://postimg.cc/xc3J94Ln",
+        "ff": "https://i.postimg.cc/0jzw7Zqx/IMG-0068.jpg",
+        "tiktok": "https://i.postimg.cc/wBzLnhDR/IMG-1317.jpg"
     }
 };
 
 const CPM_SERVICES = [
     {
-        group: "Car & Performance Unlocks",
-        tag: "IN-GAME MODS",
-        items: [
-            { icon: "📯", name: "All horns" },
-            { icon: "🚀", name: "W16 engine" },
-            { icon: "💨", name: "All smoke" },
-            { icon: "🛡️", name: "No damage" },
-            { icon: "⛽", name: "Infinite fuel" },
-            { icon: "😎", name: "All emotes" }
+        "group": "Car & Performance Unlocks",
+        "tag": "IN-GAME MODS",
+        "items": [
+            {
+                "icon": "📯",
+                "name": "All horns"
+            },
+            {
+                "icon": "🚀",
+                "name": "W16 engine"
+            },
+            {
+                "icon": "💨",
+                "name": "All smoke"
+            },
+            {
+                "icon": "🛡️",
+                "name": "No damage"
+            },
+            {
+                "icon": "⛽",
+                "name": "Infinite fuel"
+            },
+            {
+                "icon": "😎",
+                "name": "All emotes"
+            }
         ]
     },
     {
-        group: "Account Management & Repairs",
-        tag: "ACCOUNT SERVICES",
-        items: [
-            { icon: "📧", name: "Changing of email" },
-            { icon: "🔒", name: "Changing of passwords" },
-            { icon: "✏️", name: "Changing of name" },
-            { icon: "🆔", name: "Changing of ID" },
-            { icon: "🛠️", name: "Fixing of bug accounts" },
-            { icon: "👤", name: "Creating of new account" }
+        "group": "Account Management & Repairs",
+        "tag": "ACCOUNT SERVICES",
+        "items": [
+            {
+                "icon": "📧",
+                "name": "Changing of email"
+            },
+            {
+                "icon": "🔒",
+                "name": "Changing of passwords"
+            },
+            {
+                "icon": "✏️",
+                "name": "Changing of name"
+            },
+            {
+                "icon": "🆔",
+                "name": "Changing of ID"
+            },
+            {
+                "icon": "🛠️",
+                "name": "Fixing of bug accounts"
+            },
+            {
+                "icon": "👤",
+                "name": "Creating of new account"
+            }
         ]
     },
     {
-        group: "Currency, Levels & Ranks",
-        tag: "BOOST PACKAGES",
-        items: [
-            { icon: "💵", name: "50M Cash" },
-            { icon: "💎", name: "500K Coins" },
-            { icon: "💵", name: "Custom money" },
-            { icon: "💎", name: "Custom coins" },
-            { icon: "💎", name: "100 coins", full: true },
-            { icon: "🚗", name: "Unlock levels" },
-            { icon: "🚗", name: "Reset levels" },
-            { icon: "👑", name: "King rank" },
-            { icon: "👑", name: "Max rank" }
+        "group": "Currency, Levels & Ranks",
+        "tag": "BOOST PACKAGES",
+        "items": [
+            {
+                "icon": "💵",
+                "name": "50M Cash"
+            },
+            {
+                "icon": "💎",
+                "name": "500K Coins"
+            },
+            {
+                "icon": "💵",
+                "name": "Custom money"
+            },
+            {
+                "icon": "💎",
+                "name": "Custom coins"
+            },
+            {
+                "icon": "💎",
+                "name": "100 coins",
+                "full": true
+            },
+            {
+                "icon": "🚗",
+                "name": "Unlock levels"
+            },
+            {
+                "icon": "🚗",
+                "name": "Reset levels"
+            },
+            {
+                "icon": "👑",
+                "name": "King rank"
+            },
+            {
+                "icon": "👑",
+                "name": "Max rank"
+            }
         ]
     }
 ];
 
 const PRODUCTS = [
     {
-        t: "cpm",
-        title: "CPM Package 1 • 185+ Premium Cars",
-        meta: "$50,000,000 Cash • 500,000 Coins • W16 Engine • No Dmg • Custom Smoke & Wheels • Horns • Unlimited Fuel • All Houses & Rank",
-        tags: ["185+ Cars", "$50M Cash", "500K Coins", "W16 & All Houses", "Instant Delivery"],
-        price: 2000,
-        stock: 20,
-        soldOut: false,
-        img: "https://i.postimg.cc/0Q2z9QbC/IMG-1350.jpg",
-        badge: "CPM PACKAGE 1",
-        tiktokUrl: ""
+        "t": "cpm",
+        "title": "CPM Package 1 • 185+ Premium Cars",
+        "meta": "$50,000,000 Cash • 500,000 Coins • W16 Engine • No Dmg • Custom Smoke & Wheels • Horns • Unlimited Fuel • All Houses & Rank",
+        "tags": [
+            "185+ Cars",
+            "$50M Cash",
+            "500K Coins",
+            "W16 & All Houses",
+            "Instant Delivery"
+        ],
+        "price": 2000,
+        "stock": 20,
+        "soldOut": false,
+        "img": "https://i.postimg.cc/0Q2z9QbC/IMG-1350.jpg",
+        "badge": "CPM PACKAGE 1",
+        "tiktokUrl": ""
     },
     {
-        t: "cpm",
-        title: "CPM Package 2 • 238+ Premium Cars",
-        meta: "$50,000,000 Cash • 27,545 Coins • 109 Levels Done • 149 Wheels • 301 Animations • W16 • No Dmg • Fuel • Houses & Rank",
-        tags: ["238+ Cars", "$50M Cash", "149 Wheels", "301 Anims", "109 Levels"],
-        price: 5000,
-        stock: 6,
-        soldOut: false,
-        img: "https://i.postimg.cc/RVfKsWfn/IMG-1352.jpg",
-        badge: "CPM PACKAGE 2",
-        tiktokUrl: ""
+        "t": "cpm",
+        "title": "CPM Package 2 • 238+ Premium Cars",
+        "meta": "$50,000,000 Cash • 27,545 Coins • 109 Levels Done • 149 Wheels • 301 Animations • W16 • No Dmg • Fuel • Houses & Rank",
+        "tags": [
+            "238+ Cars",
+            "$50M Cash",
+            "149 Wheels",
+            "301 Anims",
+            "109 Levels"
+        ],
+        "price": 5000,
+        "stock": 6,
+        "soldOut": false,
+        "img": "https://i.postimg.cc/RVfKsWfn/IMG-1352.jpg",
+        "badge": "CPM PACKAGE 2",
+        "tiktokUrl": ""
     },
     {
-        t: "cpm",
-        title: "CPM Package 3 • 236+ Premium Cars",
-        meta: "$50,000,000 Cash • 500,000 Coins • 109 Levels Done • 112 Wheels • 63 Animations • W16 • No Dmg • Fuel • Houses & Rank",
-        tags: ["236+ Cars", "$50M Cash", "500K Coins", "112 Wheels", "109 Levels"],
-        price: 4000,
-        stock: 20,
-        soldOut: false,
-        img: "https://i.postimg.cc/63yGdqtQ/IMG-1354.jpg",
-        badge: "CPM PACKAGE 3",
-        tiktokUrl: ""
+        "t": "cpm",
+        "title": "CPM Package 3 • 236+ Premium Cars",
+        "meta": "$50,000,000 Cash • 500,000 Coins • 109 Levels Done • 112 Wheels • 63 Animations • W16 • No Dmg • Fuel • Houses & Rank",
+        "tags": [
+            "236+ Cars",
+            "$50M Cash",
+            "500K Coins",
+            "112 Wheels",
+            "109 Levels"
+        ],
+        "price": 4000,
+        "stock": 20,
+        "soldOut": false,
+        "img": "https://i.postimg.cc/63yGdqtQ/IMG-1354.jpg",
+        "badge": "CPM PACKAGE 3",
+        "tiktokUrl": ""
     },
     {
-        t: "logs",
-        title: "Random CPM Mystery Log (Lucky Drop)",
-        meta: "1x Random Car Parking Multiplayer Account • Could contain rare cars, high coins, W16, or stacked cash for the lucky ones!",
-        tags: ["Random Stats", "Mystery Cars & Coins", "5 Logs Only", "Instant Handover"],
-        price: 1000,
-        stock: 5,
-        soldOut: false,
-        isMystery: true,
-        badge: "FREE LOGS • ₦1K",
-        tiktokUrl: ""
+        "t": "logs",
+        "title": "Random CPM Mystery Log (Lucky Drop)",
+        "meta": "1x Random Car Parking Multiplayer Account • Could contain rare cars, high coins, W16, or stacked cash for the lucky ones!",
+        "tags": [
+            "Random Stats",
+            "Mystery Cars & Coins",
+            "5 Logs Only",
+            "Instant Handover"
+        ],
+        "price": 1000,
+        "stock": 5,
+        "soldOut": false,
+        "isMystery": true,
+        "badge": "FREE LOGS • ₦1K",
+        "tiktokUrl": ""
     },
     {
-        t: "ff",
-        title: "Almost Prime 3 Free Fire Account",
-        meta: "Almost Prime 3 • 1 Evo Weapon • Clean & Ready",
-        tags: ["Almost Prime 3", "1 Evo Weapon", "Clean Login"],
-        price: 3000,
-        stock: 1,
-        soldOut: false,
-        img: "https://i.postimg.cc/ncVtpdn7/IMG-1046.jpg",
-        badge: "FREE FIRE",
-        tiktokUrl: ""
+        "t": "ff",
+        "title": "Almost Prime 3 Free Fire Account",
+        "meta": "Almost Prime 3 • 1 Evo Weapon • Clean & Ready",
+        "tags": [
+            "Almost Prime 3",
+            "1 Evo Weapon",
+            "Clean Login"
+        ],
+        "price": 3000,
+        "stock": 1,
+        "soldOut": false,
+        "img": "https://i.postimg.cc/ncVtpdn7/IMG-1046.jpg",
+        "badge": "FREE FIRE",
+        "tiktokUrl": ""
     },
     {
-        t: "ff",
-        title: "Dope Prime 4 Account",
-        meta: "1 Evo AK47 Lvl 4 • Sharp Vaults • Sharp Gun Skins • ₦15-10k Negotiable",
-        tags: ["Prime 4", "Evo AK47 Lvl 4", "Sharp Vaults"],
-        price: 15000,
-        stock: 1,
-        soldOut: false,
-        img: "https://i.postimg.cc/RhSBYHzK/IMG-0736.jpg",
-        badge: "FREE FIRE",
-        tiktokUrl: ""
+        "t": "ff",
+        "title": "Dope Prime 4 Account",
+        "meta": "1 Evo AK47 Lvl 4 • Sharp Vaults • Sharp Gun Skins • ₦15-10k Negotiable",
+        "tags": [
+            "Prime 4",
+            "Evo AK47 Lvl 4",
+            "Sharp Vaults"
+        ],
+        "price": 15000,
+        "stock": 1,
+        "soldOut": false,
+        "img": "https://i.postimg.cc/RhSBYHzK/IMG-0736.jpg",
+        "badge": "FREE FIRE",
+        "tiktokUrl": ""
     },
     {
-        t: "ff",
-        title: "Prime 2 Free Fire Account",
-        meta: "Prime 2 (Dropped to Prime 1) • Sharp Gun Skins & Emotes",
-        tags: ["Prime 2", "Gun Skins & Emotes"],
-        price: 2000,
-        stock: 0,
-        soldOut: true,
-        img: "https://i.postimg.cc/2SVRBVbb/IMG-1043.jpg",
-        badge: "FREE FIRE",
-        tiktokUrl: ""
+        "t": "ff",
+        "title": "Prime 2 Free Fire Account",
+        "meta": "Prime 2 (Dropped to Prime 1) • Sharp Gun Skins & Emotes",
+        "tags": [
+            "Prime 2",
+            "Gun Skins & Emotes"
+        ],
+        "price": 2000,
+        "stock": 0,
+        "soldOut": true,
+        "img": "https://i.postimg.cc/2SVRBVbb/IMG-1043.jpg",
+        "badge": "FREE FIRE",
+        "tiktokUrl": ""
     },
     {
-        t: "ff",
-        title: "Old 2 Years Badge Account",
-        meta: "No evo guns • 1 entrance emote • Old gun skins • Prime 3 (Top up once)",
-        tags: ["2 Years Badge", "Entrance Emote", "Prime 3"],
-        price: 2000,
-        stock: 0,
-        soldOut: true,
-        img: "https://i.postimg.cc/DZKFqNjd/IMG-0806.jpg",
-        badge: "FREE FIRE",
-        tiktokUrl: ""
+        "t": "ff",
+        "title": "Old 2 Years Badge Account",
+        "meta": "No evo guns • 1 entrance emote • Old gun skins • Prime 3 (Top up once)",
+        "tags": [
+            "2 Years Badge",
+            "Entrance Emote",
+            "Prime 3"
+        ],
+        "price": 2000,
+        "stock": 0,
+        "soldOut": true,
+        "img": "https://i.postimg.cc/DZKFqNjd/IMG-0806.jpg",
+        "badge": "FREE FIRE",
+        "tiktokUrl": ""
     },
     {
-        t: "tiktok",
-        title: "Fresh TikTok Account (Any Country)",
-        meta: "0 Followers • 0 Likes • 0 Following • Cloned & Bulk Available",
-        tags: ["Any Country", "0 Followers", "Bulk Ready"],
-        price: 1000,
-        stock: 25,
-        soldOut: false,
-        img: "https://i.postimg.cc/wBzLnhDR/IMG-1317.jpg",
-        badge: "TIKTOK",
-        tiktokUrl: ""
+        "t": "tiktok",
+        "title": "Fresh TikTok Account (Any Country)",
+        "meta": "0 Followers • 0 Likes • 0 Following • Cloned & Bulk Available",
+        "tags": [
+            "Any Country",
+            "0 Followers",
+            "Bulk Ready"
+        ],
+        "price": 1000,
+        "stock": 25,
+        "soldOut": false,
+        "img": "https://i.postimg.cc/wBzLnhDR/IMG-1317.jpg",
+        "badge": "TIKTOK",
+        "tiktokUrl": "https://vt.tiktok.com/ZSs74W3RU/"
     },
     {
-        t: "tiktok",
-        title: "Foreign TikTok Account",
-        meta: "Foreign acct • No outstanding issues • Benefits unlocked",
-        tags: ["Foreign Region", "Clean Status", "Benefits Unlocked"],
-        price: 15000,
-        stock: 0,
-        soldOut: true,
-        img: "https://i.postimg.cc/15zScwHk/IMG-0742.jpg",
-        badge: "TIKTOK",
-        tiktokUrl: ""
+        "t": "tiktok",
+        "title": "Foreign TikTok Account",
+        "meta": "Foreign acct • No outstanding issues • Benefits unlocked",
+        "tags": [
+            "Foreign Region",
+            "Clean Status",
+            "Benefits Unlocked"
+        ],
+        "price": 15000,
+        "stock": 0,
+        "soldOut": true,
+        "img": "https://i.postimg.cc/15zScwHk/IMG-0742.jpg",
+        "badge": "TIKTOK",
+        "tiktokUrl": ""
     },
     {
-        t: "tiktok",
-        title: "Nigerian Gaming TikTok Account",
-        meta: "High quality gaming acct • All benefits unlocked • Live access unlocked",
-        tags: ["NG Gaming", "Live Unlocked", "All Benefits"],
-        price: 10000,
-        stock: 0,
-        soldOut: true,
-        img: "https://i.postimg.cc/zGs1rM12/IMG-0747.jpg",
-        badge: "TIKTOK",
-        tiktokUrl: ""
+        "t": "tiktok",
+        "title": "Nigerian Gaming TikTok Account",
+        "meta": "High quality gaming acct • All benefits unlocked • Live access unlocked",
+        "tags": [
+            "NG Gaming",
+            "Live Unlocked",
+            "All Benefits"
+        ],
+        "price": 10000,
+        "stock": 0,
+        "soldOut": true,
+        "img": "https://i.postimg.cc/zGs1rM12/IMG-0747.jpg",
+        "badge": "TIKTOK",
+        "tiktokUrl": ""
     }
 ];
 
 const REVIEWS = [
-    { user: "Tunde M.", stars: "★★★★★", quote: "Bought a Free Fire account and got details instantly after paying via Moniepoint. Super trusted plug!" },
-    { user: "Emeka F.", stars: "★★★★★", quote: "The TikTok fresh accounts work perfectly. Fast delivery and zero issues. Recommended!" },
-    { user: "David O.", stars: "★★★★★", quote: "Smooth transaction for my CPM account. Merlin is 100% legit." }
+    {
+        "user": "Tunde M.",
+        "stars": "★★★★★",
+        "quote": "Bought a Free Fire account and got details instantly after paying via Moniepoint. Super trusted plug!"
+    },
+    {
+        "user": "Emeka F.",
+        "stars": "★★★★★",
+        "quote": "The TikTok fresh accounts work perfectly. Fast delivery and zero issues. Recommended!"
+    },
+    {
+        "user": "David O.",
+        "stars": "★★★★★",
+        "quote": "Smooth transaction for my CPM account. Merlin is 100% legit."
+    }
 ];
 
 const FAQS = [
     {
-        q: "How do I receive my account or unlock after payment?",
-        a: "Once you tap BUY NOW or select any CPM unlock service, you can open Telegram directly with your pre-filled order message (or copy the order summary). Send proof of payment via Moniepoint or PalmPay, and your login credentials or unlock service will be delivered immediately."
+        "q": "How do I receive my account or unlock after payment?",
+        "a": "Once you tap BUY NOW or select any CPM unlock service, you can open Telegram directly with your pre-filled order message (or copy the order summary). Send proof of payment via Moniepoint or PalmPay, and your login credentials or unlock service will be delivered immediately."
     },
     {
-        q: "How do I preview an account video before buying?",
-        a: "Tap the 'View on TikTok' box inside any package card to watch the video showcase of that account directly on TikTok before placing your order."
+        "q": "How do I preview an account video before buying?",
+        "a": "Tap the 'View on TikTok' box inside any package card to watch the video showcase of that account directly on TikTok before placing your order."
     },
     {
-        q: "What is inside the ₦1,000 Free Logs / Lucky CPM section?",
-        a: "Free Logs are 5 random Car Parking Multiplayer accounts priced at just ₦1,000 each. Every account is picked at random — lucky buyers can pull rare cars, high coins, W16 unlocks, or stacked cash."
+        "q": "What is inside the ₦1,000 Free Logs / Lucky CPM section?",
+        "a": "Free Logs are 5 random Car Parking Multiplayer accounts priced at just ₦1,000 each. Every account is picked at random — lucky buyers can pull rare cars, high coins, W16 unlocks, or stacked cash."
     },
     {
-        q: "Can I sell my own gaming or social accounts here?",
-        a: "Yes! Use the Telegram DM button inside the Free Fire or TikTok sections, or apply as a vendor above to list your accounts with fast payouts."
+        "q": "Can I sell my own gaming or social accounts here?",
+        "a": "Yes! Use the Telegram DM button inside the Free Fire or TikTok sections, or apply as a vendor above to list your accounts with fast payouts."
     }
 ];
 
@@ -2379,7 +2505,7 @@ if (document.readyState === 'loading') {
     applyConfig();
     render();
 }
-</script>
+<\/script>
 
 </body>
 </html>
