@@ -3,35 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MERLIN MARKET — Official Storefront</title>
+    <title>MERLIN MARKET — Official Digital Storefront</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-void: #050508;
-            --bg-surface: #0c0d14;
-            --bg-card: #12141f;
-            --bg-card-hover: #181b2a;
+            --bg-surface: #0c0e16;
+            --bg-card: #121521;
+            --bg-card-hover: #181c2c;
             --border-subtle: rgba(255, 255, 255, 0.08);
             --border-glow: rgba(0, 245, 212, 0.35);
             --accent-cyan: #00f5d4;
             --accent-amber: #ffb703;
             --accent-violet: #9b5de5;
             --accent-crimson: #ff3366;
+            --accent-tiktok: #fe2c55;
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
-            --radius-xl: 24px;
-            --radius-lg: 18px;
-            --radius-md: 14px;
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
         }
 
-
-        button, .cat-btn, .service-chip, .buy-btn, .modal-btn, .faq-trigger {
+        button, .cat-btn, .service-chip, .buy-btn, .tiktok-view-btn, .modal-btn, .faq-trigger, .sub-filter-btn, .copy-btn, .back-top-btn {
             touch-action: manipulation;
             -webkit-appearance: none;
             appearance: none;
+            font-family: inherit;
         }
 
         * {
@@ -41,11 +43,16 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: #020204;
             background-image: 
-                radial-gradient(circle at 15% 10%, rgba(0, 245, 212, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 85% 30%, rgba(155, 93, 229, 0.08) 0%, transparent 45%);
+                radial-gradient(circle at 12% 8%, rgba(0, 245, 212, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 88% 28%, rgba(155, 93, 229, 0.09) 0%, transparent 46%),
+                radial-gradient(circle at 50% 90%, rgba(0, 245, 212, 0.04) 0%, transparent 50%);
             color: var(--text-primary);
             font-family: 'Plus Jakarta Sans', sans-serif;
             min-height: 100vh;
@@ -53,13 +60,13 @@
         }
 
         .app-shell {
-            max-width: 480px;
+            max-width: 520px;
             margin: 0 auto;
             background: var(--bg-void);
             min-height: 100vh;
             border-left: 1px solid var(--border-subtle);
             border-right: 1px solid var(--border-subtle);
-            padding-bottom: 60px;
+            padding-bottom: 48px;
             position: relative;
             overflow-x: hidden;
         }
@@ -68,15 +75,16 @@
         .topbar {
             position: sticky;
             top: 0;
-            z-index: 50;
-            background: rgba(5, 5, 8, 0.82);
+            z-index: 60;
+            background: rgba(5, 5, 8, 0.86);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 16px 20px;
+            padding: 14px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
         }
 
         .brand-wrap {
@@ -98,15 +106,39 @@
             font-weight: 800;
             font-size: 16px;
             color: #050508;
-            box-shadow: 0 0 20px rgba(0, 245, 212, 0.3);
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.28);
+            flex-shrink: 0;
         }
 
         .brand-name {
             font-family: 'Syne', sans-serif;
             font-weight: 800;
-            font-size: 18px;
-            letter-spacing: 0.5px;
+            font-size: 17px;
+            letter-spacing: 0.4px;
             color: var(--text-primary);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-jump {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .quick-jump:hover {
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
         }
 
         .status-pill {
@@ -115,7 +147,7 @@
             gap: 6px;
             background: rgba(0, 245, 212, 0.1);
             border: 1px solid rgba(0, 245, 212, 0.25);
-            padding: 6px 12px;
+            padding: 6px 11px;
             border-radius: 999px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 10px;
@@ -139,7 +171,7 @@
 
         /* Hero Showcase */
         .hero-section {
-            padding: 28px 20px 20px;
+            padding: 24px 20px 18px;
             position: relative;
         }
 
@@ -151,13 +183,13 @@
             font-size: 10px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.1px;
             color: var(--accent-amber);
             background: rgba(255, 183, 3, 0.1);
             border: 1px solid rgba(255, 183, 3, 0.25);
             padding: 5px 11px;
-            border-radius: 8px;
-            margin-bottom: 14px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
         }
 
         .hero-title {
@@ -179,7 +211,37 @@
             font-size: 13px;
             color: var(--text-secondary);
             font-weight: 500;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+        }
+
+        /* Trust Metrics Bar */
+        .trust-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .metric-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .metric-lbl {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
         /* Social Channels Row */
@@ -187,7 +249,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
         }
 
         .comm-btn {
@@ -200,15 +262,19 @@
             text-decoration: none;
             font-size: 12px;
             font-weight: 700;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
 
         .comm-btn:active { transform: scale(0.97); }
 
         .comm-btn.wa {
-            background: linear-gradient(145deg, rgba(37, 211, 102, 0.14), rgba(37, 211, 102, 0.04));
-            border: 1px solid rgba(37, 211, 102, 0.3);
+            background: linear-gradient(145deg, rgba(37, 211, 102, 0.15), rgba(37, 211, 102, 0.04));
+            border: 1px solid rgba(37, 211, 102, 0.32);
             color: #4ade80;
+        }
+
+        .comm-btn.wa:hover {
+            border-color: rgba(37, 211, 102, 0.6);
         }
 
         .comm-btn.tg {
@@ -217,12 +283,16 @@
             color: #38bdf8;
         }
 
+        .comm-btn.tg:hover {
+            border-color: rgba(34, 158, 217, 0.65);
+        }
+
         /* Payment Strip */
         .payment-strip {
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 14px 16px;
+            padding: 13px 15px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -232,19 +302,19 @@
         .pay-left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
         }
 
         .pay-icon-box {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             background: rgba(0, 245, 212, 0.1);
-            border: 1px solid rgba(0, 245, 212, 0.2);
+            border: 1px solid rgba(0, 245, 212, 0.22);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 17px;
             flex-shrink: 0;
         }
 
@@ -257,7 +327,7 @@
         .pay-sub {
             font-size: 11px;
             color: var(--text-secondary);
-            margin-top: 2px;
+            margin-top: 1px;
         }
 
         .verified-tag {
@@ -268,13 +338,20 @@
             background: rgba(0, 245, 212, 0.08);
             border: 1px solid rgba(0, 245, 212, 0.25);
             padding: 5px 9px;
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             white-space: nowrap;
         }
 
-        /* Category Navigation Hub (Dedicated Views) */
+        /* Category Navigation Hub */
         .category-hub {
-            padding: 6px 20px 18px;
+            padding: 6px 20px 16px;
+        }
+
+        .hub-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
         }
 
         .hub-label {
@@ -284,7 +361,12 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             color: var(--text-muted);
-            margin-bottom: 12px;
+        }
+
+        .hub-hint {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 600;
         }
 
         .cat-switcher {
@@ -297,30 +379,35 @@
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 14px 8px;
+            padding: 13px 12px;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            text-align: center;
-            gap: 9px;
+            text-align: left;
+            gap: 11px;
             cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
             position: relative;
         }
 
-        .cat-btn:active { transform: scale(0.96); }
+        .cat-btn:hover {
+            border-color: rgba(255, 255, 255, 0.18);
+            background: var(--bg-card);
+        }
+
+        .cat-btn:active { transform: scale(0.97); }
 
         .cat-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
             overflow: hidden;
-            border: 2px solid rgba(255, 255, 255, 0.1);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
             background: #000;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
         .cat-avatar img {
@@ -332,27 +419,34 @@
 
         .cat-avatar.mystery-avatar {
             background: linear-gradient(135deg, rgba(255, 183, 3, 0.22), rgba(155, 93, 229, 0.25));
-            border-color: rgba(255, 183, 3, 0.4);
-            font-size: 24px;
+            border-color: rgba(255, 183, 3, 0.45);
+            font-size: 21px;
+        }
+
+        .cat-info {
+            min-width: 0;
+            flex: 1;
         }
 
         .cat-title {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 800;
             color: var(--text-secondary);
-            line-height: 1.2;
+            line-height: 1.25;
+            margin-bottom: 3px;
         }
 
         .cat-badge-mini {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 9px;
+            font-size: 9.5px;
             color: var(--text-muted);
+            display: inline-block;
         }
 
         .cat-btn.active {
-            background: linear-gradient(180deg, rgba(0, 245, 212, 0.14) 0%, rgba(18, 20, 31, 0.95) 100%);
+            background: linear-gradient(145deg, rgba(0, 245, 212, 0.14) 0%, rgba(18, 21, 33, 0.96) 100%);
             border-color: var(--accent-cyan);
-            box-shadow: 0 10px 25px -8px rgba(0, 245, 212, 0.35);
+            box-shadow: 0 8px 22px -8px rgba(0, 245, 212, 0.35);
         }
 
         .cat-btn.active .cat-avatar {
@@ -367,9 +461,9 @@
             color: var(--accent-cyan);
         }
 
-        /* Search Bar */
+        /* Search & Filter Bar */
         .search-wrap {
-            padding: 0 20px 20px;
+            padding: 0 20px 18px;
         }
 
         .search-field {
@@ -380,9 +474,9 @@
 
         .search-icon {
             position: absolute;
-            left: 16px;
+            left: 15px;
             font-size: 14px;
-            opacity: 0.6;
+            opacity: 0.65;
             pointer-events: none;
         }
 
@@ -391,7 +485,7 @@
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
-            padding: 14px 16px 14px 42px;
+            padding: 13px 40px 13px 40px;
             color: var(--text-primary);
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 13px;
@@ -407,14 +501,67 @@
             box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.12);
         }
 
-        /* Section Containers (Spacious & Uncluttered) */
+        .search-clear {
+            position: absolute;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: var(--text-secondary);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 11px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-clear.visible {
+            display: flex;
+        }
+
+        /* Sub-filter Bar inside CPM & Account Tabs */
+        .sub-filter-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            margin-bottom: 16px;
+            scrollbar-width: none;
+        }
+
+        .sub-filter-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sub-filter-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sub-filter-btn.active {
+            background: rgba(0, 245, 212, 0.14);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* Section Containers */
         .view-panel {
             padding: 0 20px;
-            animation: fadeSlide 0.3s ease;
+            animation: fadeSlide 0.25s ease;
         }
 
         @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(8px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -422,7 +569,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             padding-bottom: 12px;
             border-bottom: 1px solid var(--border-subtle);
         }
@@ -462,17 +609,17 @@
         }
 
         .panel-desc {
-            font-size: 11px;
+            font-size: 11.5px;
             color: var(--text-secondary);
         }
 
-        /* CPM Live Bulk Stock Banner */
+        /* Live Stock Banner */
         .restock-banner {
-            background: linear-gradient(135deg, rgba(0, 245, 212, 0.14), rgba(18, 20, 31, 0.92));
-            border: 1px solid rgba(0, 245, 212, 0.32);
+            background: linear-gradient(135deg, rgba(0, 245, 212, 0.13), rgba(18, 21, 33, 0.94));
+            border: 1px solid rgba(0, 245, 212, 0.3);
             border-radius: var(--radius-lg);
-            padding: 16px;
-            margin-bottom: 20px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
             display: flex;
             align-items: flex-start;
             gap: 12px;
@@ -490,10 +637,10 @@
         }
 
         .restock-title {
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 800;
             color: var(--accent-cyan);
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .restock-banner.mystery-banner .restock-title {
@@ -506,20 +653,31 @@
             line-height: 1.45;
         }
 
-        /* Sub-section Heading inside CPM */
+        .inline-link-btn {
+            background: none;
+            border: none;
+            color: var(--accent-amber);
+            font-weight: 800;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 11.5px;
+            padding: 0;
+        }
+
+        /* Sub-section Heading */
         .sub-section-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin: 22px 0 14px;
+            margin: 20px 0 12px;
         }
 
         .sub-section-title {
             font-family: 'Syne', sans-serif;
-            font-size: 14px;
+            font-size: 14.5px;
             font-weight: 800;
             color: var(--text-primary);
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
         }
 
         .sub-section-pill {
@@ -538,23 +696,23 @@
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-xl);
-            padding: 18px;
-            margin-bottom: 18px;
+            padding: 16px;
+            margin-bottom: 14px;
         }
 
         .group-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .group-title {
             font-family: 'Syne', sans-serif;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
             color: var(--accent-cyan);
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
         }
 
         .group-tag {
@@ -570,20 +728,22 @@
         .service-chips {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 9px;
         }
 
         .service-chip {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
-            padding: 13px 12px;
+            padding: 12px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             text-decoration: none;
             color: var(--text-primary);
             transition: all 0.2s ease;
+            cursor: pointer;
+            text-align: left;
         }
 
         .service-chip.full-span {
@@ -594,11 +754,11 @@
         .service-chip:hover, .service-chip:active {
             background: var(--bg-card-hover);
             border-color: var(--accent-cyan);
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
         .chip-emoji {
-            font-size: 18px;
+            font-size: 17px;
             flex-shrink: 0;
         }
 
@@ -614,8 +774,8 @@
             justify-content: center;
             gap: 10px;
             width: 100%;
-            padding: 16px;
-            margin-top: 8px;
+            padding: 15px;
+            margin-top: 6px;
             border-radius: var(--radius-lg);
             background: linear-gradient(135deg, #229ED9, #0077b6);
             color: #fff;
@@ -628,11 +788,11 @@
 
         .cpm-dm-cta:active { transform: scale(0.98); }
 
-        /* Account Cards Grid (Spacious 1-Column Showcase for Clarity) */
+        /* Account Cards Grid */
         .accounts-stack {
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
         }
 
         .acc-card {
@@ -640,7 +800,7 @@
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-xl);
             overflow: hidden;
-            transition: transform 0.25s ease, border-color 0.25s ease;
+            transition: transform 0.22s ease, border-color 0.22s ease;
         }
 
         .acc-card:not(.sold-out):hover {
@@ -650,7 +810,7 @@
 
         .acc-media {
             position: relative;
-            height: 210px;
+            height: 205px;
             background: #08090e;
             overflow: hidden;
         }
@@ -675,7 +835,7 @@
         }
 
         .mystery-center-icon {
-            font-size: 46px;
+            font-size: 44px;
             margin-bottom: 6px;
             filter: drop-shadow(0 0 16px rgba(255, 183, 3, 0.55));
         }
@@ -701,13 +861,13 @@
 
         .acc-pill-left {
             position: absolute;
-            top: 14px;
-            left: 14px;
-            background: rgba(5, 5, 8, 0.85);
+            top: 12px;
+            left: 12px;
+            background: rgba(5, 5, 8, 0.86);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            padding: 6px 11px;
-            border-radius: 10px;
+            padding: 5px 10px;
+            border-radius: 9px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 10px;
             font-weight: 700;
@@ -716,10 +876,10 @@
 
         .acc-pill-right {
             position: absolute;
-            top: 14px;
-            right: 14px;
-            padding: 6px 11px;
-            border-radius: 10px;
+            top: 12px;
+            right: 12px;
+            padding: 5px 10px;
+            border-radius: 9px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 10px;
             font-weight: 700;
@@ -754,11 +914,11 @@
         .sold-ribbon span {
             font-family: 'Syne', sans-serif;
             font-weight: 800;
-            font-size: 18px;
+            font-size: 17px;
             letter-spacing: 2px;
             color: #fff;
             background: rgba(255, 51, 102, 0.92);
-            padding: 8px 20px;
+            padding: 8px 18px;
             border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.25);
             transform: rotate(-4deg);
@@ -766,7 +926,7 @@
         }
 
         .acc-body {
-            padding: 18px;
+            padding: 16px 18px 18px;
         }
 
         .acc-title {
@@ -788,7 +948,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .spec-chip {
@@ -811,15 +971,97 @@
             background: rgba(0, 245, 212, 0.08);
             border: 1px solid rgba(0, 245, 212, 0.2);
             padding: 4px 10px;
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             margin-bottom: 14px;
+        }
+
+        /* View on TikTok Box inside each package */
+        .tiktok-preview-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(254, 44, 85, 0.12), rgba(37, 244, 238, 0.08));
+            border: 1px solid rgba(254, 44, 85, 0.32);
+            border-radius: var(--radius-md);
+            padding: 10px 13px;
+            margin-bottom: 14px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .tiktok-preview-box:hover {
+            border-color: #fe2c55;
+            background: linear-gradient(135deg, rgba(254, 44, 85, 0.2), rgba(37, 244, 238, 0.12));
+            transform: translateY(-1px);
+        }
+
+        .tiktok-preview-box.no-video {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            color: var(--text-secondary);
+        }
+
+        .tiktok-preview-box.no-video:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tt-box-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .tt-icon-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #000;
+            border: 1px solid rgba(254, 44, 85, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+            box-shadow: -1.5px -1.5px 0 #25f4ee, 1.5px 1.5px 0 #fe2c55;
+        }
+
+        .tt-box-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .tt-box-sub {
+            font-size: 10.5px;
+            color: var(--text-secondary);
+            margin-top: 1px;
+        }
+
+        .tt-box-arrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            color: #ff6b8b;
+            background: rgba(254, 44, 85, 0.15);
+            padding: 4px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .tiktok-preview-box.no-video .tt-box-arrow {
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.06);
         }
 
         .acc-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-top: 14px;
+            padding-top: 13px;
             border-top: 1px solid var(--border-subtle);
         }
 
@@ -849,11 +1091,14 @@
             border: none;
             border-radius: 12px;
             padding: 12px 22px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 12px;
             font-weight: 800;
             cursor: pointer;
             transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .buy-btn:hover {
+            box-shadow: 0 6px 18px rgba(0, 245, 212, 0.35);
         }
 
         .buy-btn:active { transform: scale(0.95); }
@@ -868,15 +1113,16 @@
             color: var(--text-muted);
             border: 1px solid var(--border-subtle);
             cursor: not-allowed;
+            box-shadow: none;
         }
 
-        /* Sell Your Account Banner (Inside FF & TikTok Views) */
+        /* Sell Your Account Banner */
         .sell-banner {
-            margin-top: 22px;
-            background: linear-gradient(135deg, rgba(155, 93, 229, 0.16), rgba(18, 20, 31, 0.95));
+            margin-top: 20px;
+            background: linear-gradient(135deg, rgba(155, 93, 229, 0.16), rgba(18, 21, 33, 0.95));
             border: 1px solid rgba(155, 93, 229, 0.35);
             border-radius: var(--radius-xl);
-            padding: 20px;
+            padding: 18px;
         }
 
         .sell-banner h3 {
@@ -884,7 +1130,7 @@
             font-size: 15px;
             font-weight: 800;
             color: #d8b4fe;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .sell-banner p {
@@ -893,23 +1139,23 @@
             margin-bottom: 14px;
         }
 
-        /* Vendor Hub Section */
+        /* Vendor Hub & Community Sections */
         .section-block {
-            padding: 28px 20px 0;
+            padding: 26px 20px 0;
         }
 
         .vendor-card {
             background: linear-gradient(145deg, #131126 0%, #0d0f18 100%);
             border: 1px solid rgba(155, 93, 229, 0.35);
             border-radius: var(--radius-xl);
-            padding: 22px;
+            padding: 20px;
             position: relative;
             overflow: hidden;
         }
 
         .vendor-card h3 {
             font-family: 'Syne', sans-serif;
-            font-size: 17px;
+            font-size: 16.5px;
             font-weight: 800;
             color: var(--text-primary);
             margin-bottom: 6px;
@@ -927,9 +1173,9 @@
             justify-content: center;
             gap: 8px;
             width: 100%;
-            padding: 14px 18px;
+            padding: 13px 18px;
             border-radius: var(--radius-md);
-            background: rgba(155, 93, 229, 0.2);
+            background: rgba(155, 93, 229, 0.22);
             border: 1px solid rgba(155, 93, 229, 0.45);
             color: #e9d5ff;
             font-size: 12.5px;
@@ -938,7 +1184,7 @@
             transition: background 0.2s ease;
         }
 
-        .action-pill-btn:hover { background: rgba(155, 93, 229, 0.3); }
+        .action-pill-btn:hover { background: rgba(155, 93, 229, 0.32); }
 
         /* Reviews & FAQ */
         .block-heading {
@@ -955,27 +1201,42 @@
         .reviews-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 11px;
         }
 
         .rev-item {
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 16px;
+            padding: 15px;
         }
 
         .rev-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+        }
+
+        .rev-user-wrap {
+            display: flex;
+            align-items: center;
+            gap: 7px;
         }
 
         .rev-user {
             font-size: 13px;
             font-weight: 800;
             color: var(--text-primary);
+        }
+
+        .rev-verified {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            color: var(--accent-cyan);
+            background: rgba(0, 245, 212, 0.08);
+            padding: 2px 6px;
+            border-radius: 4px;
         }
 
         .rev-stars {
@@ -1004,7 +1265,7 @@
         }
 
         .faq-trigger {
-            padding: 16px;
+            padding: 15px 16px;
             font-size: 12.5px;
             font-weight: 700;
             color: var(--text-primary);
@@ -1019,32 +1280,74 @@
             color: var(--accent-cyan);
             font-size: 11px;
             transition: transform 0.25s ease;
+            flex-shrink: 0;
         }
 
         .faq-content {
             display: none;
-            padding: 0 16px 16px;
+            padding: 12px 16px 15px;
             font-size: 12px;
             color: var(--text-secondary);
             line-height: 1.55;
             border-top: 1px solid var(--border-subtle);
-            padding-top: 12px;
         }
 
+        /* Footer */
+        .store-footer {
+            margin: 30px 20px 0;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+        }
 
-        @media (max-width: 360px) {
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .footer-link {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-cyan);
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .back-top-btn {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 380px) {
             .hero-title { font-size: 30px; }
-            .cat-switcher { gap: 8px; }
-            .cat-btn { padding: 11px 6px; }
-            .cat-avatar { width: 42px; height: 42px; }
+            .cat-switcher { grid-template-columns: 1fr; }
             .service-chips { grid-template-columns: 1fr; }
             .service-chip.full-span { grid-column: span 1; }
+            .quick-jump { display: none; }
         }
 
         @media (min-width: 640px) {
             body { padding: 24px 16px; }
             .app-shell {
-                max-width: 540px;
+                max-width: 560px;
                 min-height: auto;
                 border-radius: 28px;
                 border: 1px solid var(--border-subtle);
@@ -1053,7 +1356,7 @@
             .topbar { border-top-left-radius: 28px; border-top-right-radius: 28px; }
         }
 
-        /* Checkout Modal */
+        /* Checkout & Service Order Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1068,13 +1371,26 @@
 
         .modal-card {
             background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: var(--radius-xl);
-            padding: 26px 22px;
+            padding: 24px 20px;
             width: 100%;
-            max-width: 380px;
+            max-width: 400px;
             text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+        }
+
+        .modal-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(0, 245, 212, 0.1);
+            border: 1px solid rgba(0, 245, 212, 0.25);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
         }
 
         .modal-title {
@@ -1082,51 +1398,70 @@
             font-size: 18px;
             font-weight: 800;
             color: var(--text-primary);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .modal-price {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 700;
             color: var(--accent-cyan);
-            margin: 12px 0;
+            margin: 10px 0;
         }
 
         .modal-meta {
             font-size: 12px;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             line-height: 1.45;
         }
 
-        .modal-tip {
-            background: rgba(0, 245, 212, 0.08);
-            border: 1px solid rgba(0, 245, 212, 0.25);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--accent-cyan);
-            margin-bottom: 16px;
+        .modal-steps {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 11px 12px;
+            text-align: left;
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .modal-steps strong {
+            color: var(--text-primary);
         }
 
         .modal-btn {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             width: 100%;
-            padding: 15px;
-            border-radius: 14px;
+            padding: 14px;
+            border-radius: 13px;
             font-size: 13px;
             font-weight: 800;
             text-decoration: none;
             border: none;
             cursor: pointer;
-            margin-top: 10px;
+            margin-top: 9px;
         }
 
         .modal-btn.tg {
             background: #229ED9;
             color: #fff;
+        }
+
+        .modal-btn.tiktok {
+            background: linear-gradient(135deg, #fe2c55, #d91b42);
+            color: #fff;
+        }
+
+        .modal-btn.copy {
+            background: rgba(0, 245, 212, 0.12);
+            border: 1px solid rgba(0, 245, 212, 0.3);
+            color: var(--accent-cyan);
         }
 
         .modal-btn.close {
@@ -1136,7 +1471,7 @@
 
         .empty-state {
             text-align: center;
-            padding: 36px 20px;
+            padding: 34px 20px;
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-xl);
@@ -1147,30 +1482,49 @@
 </head>
 <body>
 
-<div class="app-shell">
+<div class="app-shell" id="top">
     <!-- Top Header -->
     <header class="topbar">
         <div class="brand-wrap" onclick="switchTab('cpm')">
             <div class="brand-mark">M</div>
             <div class="brand-name" id="siteLogo">MERLIN STORE</div>
         </div>
-        <div class="status-pill">
-            <span class="status-dot"></span>
-            <span>LIVE STORE</span>
+        <div class="topbar-actions">
+            <a href="#reviewsSection" class="quick-jump">Reviews</a>
+            <a href="#faqSection" class="quick-jump">FAQ</a>
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>LIVE</span>
+            </div>
         </div>
     </header>
 
     <!-- Hero Section -->
     <section class="hero-section">
-        <div class="hero-kicker">⚡ Verified Digital Marketplace</div>
-        <h1 class="hero-title">MERLIN<br><span class="gradient-text">MARKET</span></h1>
-        <p class="hero-sub">Buy & Sell • CPM Accounts, Free Logs, Free Fire & TikTok • Trusted & Instant</p>
+        <div class="hero-kicker" id="heroKicker">⚡ Verified Digital Marketplace</div>
+        <h1 class="hero-title" id="heroTitleHtml">MERLIN<br><span class="gradient-text">MARKET</span></h1>
+        <p class="hero-sub" id="heroSubText">Buy & Sell • CPM Accounts, Lucky Logs, Free Fire & TikTok • Trusted & Instant</p>
+
+        <div class="trust-metrics">
+            <div class="metric-box">
+                <div class="metric-val" id="liveStockCount">78+</div>
+                <div class="metric-lbl">Accounts Ready</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-val">&lt; 5 MIN</div>
+                <div class="metric-lbl">Avg. Delivery</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-val">100%</div>
+                <div class="metric-lbl">Verified Handover</div>
+            </div>
+        </div>
 
         <div class="community-bar">
-            <a class="comm-btn wa" id="waChannelBtn" href="https://whatsapp.com/channel/0029Vb93h7H7T8bZmcyaXB0U" target="_blank">
+            <a class="comm-btn wa" id="waChannelBtn" href="https://whatsapp.com/channel/0029Vb93h7H7T8bZmcyaXB0U" target="_blank" rel="noopener noreferrer">
                 <span>💬</span> WhatsApp Channel
             </a>
-            <a class="comm-btn tg" id="tgChannelBtn" href="https://t.me/merlinroom" target="_blank">
+            <a class="comm-btn tg" id="tgChannelBtn" href="https://t.me/merlin16098" target="_blank" rel="noopener noreferrer">
                 <span>✈️</span> Telegram Channel
             </a>
         </div>
@@ -1180,7 +1534,7 @@
                 <div class="pay-icon-box">💳</div>
                 <div>
                     <div class="pay-heading">Instant Payment Accepted</div>
-                    <div class="pay-sub">Moniepoint Bank • PalmPay • Direct Transfer</div>
+                    <div class="pay-sub" id="paymentSubText">Moniepoint Bank • PalmPay • Direct Transfer</div>
                 </div>
             </div>
             <div class="verified-tag">SECURE</div>
@@ -1189,36 +1543,47 @@
 
     <!-- Dedicated Category Navigation -->
     <section class="category-hub">
-        <div class="hub-label">Select a Package / Category</div>
+        <div class="hub-header">
+            <div class="hub-label">Select a Category</div>
+            <div class="hub-hint" id="activeCategoryHint">Viewing Car Parking</div>
+        </div>
         <div class="cat-switcher">
             <button class="cat-btn active" id="cpmTab" onclick="switchTab('cpm')">
                 <div class="cat-avatar">
-                    <img src="https://i.postimg.cc/xc3J94Ln/cpm-logo.png" onerror="this.src='https://postimg.cc/xc3J94Ln'" alt="CPM Logo">
+                    <img id="cpmTabImg" src="https://i.postimg.cc/xc3J94Ln/cpm-logo.png" onerror="this.src='https://postimg.cc/xc3J94Ln'" alt="CPM Logo">
                 </div>
-                <div class="cat-title">Car Parking Multiplayer</div>
-                <div class="cat-badge-mini">Accounts & Mods</div>
+                <div class="cat-info">
+                    <div class="cat-title">Car Parking</div>
+                    <div class="cat-badge-mini" id="cpmCountBadge">Accounts & Mods</div>
+                </div>
             </button>
 
             <button class="cat-btn" id="logsTab" onclick="switchTab('logs')">
                 <div class="cat-avatar mystery-avatar">🎲</div>
-                <div class="cat-title">Free Logs</div>
-                <div class="cat-badge-mini">₦1k Lucky CPM</div>
+                <div class="cat-info">
+                    <div class="cat-title">Free Logs</div>
+                    <div class="cat-badge-mini" id="logsCountBadge">₦1k Lucky CPM</div>
+                </div>
             </button>
 
             <button class="cat-btn" id="ffTab" onclick="switchTab('ff')">
                 <div class="cat-avatar">
-                    <img src="https://i.postimg.cc/0jzw7Zqx/IMG-0068.jpg" alt="Free Fire Logo">
+                    <img id="ffTabImg" src="https://i.postimg.cc/0jzw7Zqx/IMG-0068.jpg" alt="Free Fire Logo">
                 </div>
-                <div class="cat-title">Free Fire</div>
-                <div class="cat-badge-mini">Accounts</div>
+                <div class="cat-info">
+                    <div class="cat-title">Free Fire</div>
+                    <div class="cat-badge-mini" id="ffCountBadge">Accounts</div>
+                </div>
             </button>
 
             <button class="cat-btn" id="tiktokTab" onclick="switchTab('tiktok')">
                 <div class="cat-avatar">
-                    <img src="https://i.postimg.cc/wBzLnhDR/IMG-1317.jpg" alt="TikTok Logo">
+                    <img id="tiktokTabImg" src="https://i.postimg.cc/wBzLnhDR/IMG-1317.jpg" alt="TikTok Logo">
                 </div>
-                <div class="cat-title">TikTok Shop</div>
-                <div class="cat-badge-mini">Accounts</div>
+                <div class="cat-info">
+                    <div class="cat-title">TikTok Shop</div>
+                    <div class="cat-badge-mini" id="tiktokCountBadge">Accounts</div>
+                </div>
             </button>
         </div>
     </section>
@@ -1227,7 +1592,8 @@
     <div class="search-wrap" id="searchWrap">
         <div class="search-field">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" class="search-input" placeholder="Search accounts, packages, or features..." oninput="render()">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search accounts, packages, or mods..." oninput="handleSearch()">
+            <button class="search-clear" id="searchClearBtn" onclick="clearSearch()" title="Clear search">✕</button>
         </div>
     </div>
 
@@ -1235,106 +1601,77 @@
     <main class="view-panel" id="mainView"></main>
 
     <!-- Vendor Application Section -->
-    <section class="section-block">
+    <section class="section-block" id="vendorSection">
         <div class="vendor-card">
             <h3>🚀 Want to Be a Vendor?</h3>
-            <p>Apply to sell your accounts & logs with Merlin. Fast approval & instant payouts!</p>
-            <a id="vendorTg" class="action-pill-btn" href="https://t.me/merlin162010?text=Hello%20Merlin,%20I%20want%20to%20apply%20as%20a%20vendor" target="_blank">
+            <p>Apply to sell your verified gaming or social accounts with Merlin. Fast approval & instant payouts!</p>
+            <a id="vendorTg" class="action-pill-btn" href="https://t.me/merlin162010?text=Hello%20Merlin,%20I%20want%20to%20apply%20as%20a%20vendor" target="_blank" rel="noopener noreferrer">
                 ✈️ Apply via Telegram
             </a>
         </div>
     </section>
 
     <!-- Buyer Reviews / Testimonials -->
-    <section class="section-block">
+    <section class="section-block" id="reviewsSection">
         <h2 class="block-heading">💬 Buyer Reviews & Testimonials</h2>
-        <div class="reviews-list">
-            <div class="rev-item">
-                <div class="rev-top">
-                    <span class="rev-user">Tunde M.</span>
-                    <span class="rev-stars">★★★★★</span>
-                </div>
-                <p class="rev-quote">"Bought a Free Fire account and got details instantly after paying via Moniepoint. Super trusted plug!"</p>
-            </div>
-            <div class="rev-item">
-                <div class="rev-top">
-                    <span class="rev-user">Emeka F.</span>
-                    <span class="rev-stars">★★★★★</span>
-                </div>
-                <p class="rev-quote">"The TikTok fresh accounts work perfectly. Fast delivery and zero issues. Recommended!"</p>
-            </div>
-            <div class="rev-item">
-                <div class="rev-top">
-                    <span class="rev-user">David O.</span>
-                    <span class="rev-stars">★★★★★</span>
-                </div>
-                <p class="rev-quote">"Smooth transaction for my CPM account. Merlin is 100% legit."</p>
-            </div>
-        </div>
+        <div class="reviews-list" id="reviewsList"></div>
     </section>
 
     <!-- FAQ Section -->
-    <section class="section-block">
+    <section class="section-block" id="faqSection">
         <h2 class="block-heading">❓ Frequently Asked Questions</h2>
-        <div class="faq-list">
-            <div class="faq-box">
-                <div class="faq-trigger" onclick="toggleFaq(this)">
-                    <span>How do I receive my account or unlock after payment?</span>
-                    <span class="faq-chevron">▼</span>
-                </div>
-                <div class="faq-content">
-                    Once you click 'BUY NOW' or tap any CPM service, you'll be redirected to Telegram with your order message. Send proof of payment (Moniepoint/PalmPay), and you'll receive your login credentials or unlock service instantly!
-                </div>
-            </div>
-            <div class="faq-box">
-                <div class="faq-trigger" onclick="toggleFaq(this)">
-                    <span>What is inside the ₦1,000 Free Logs / Lucky CPM section?</span>
-                    <span class="faq-chevron">▼</span>
-                </div>
-                <div class="faq-content">
-                    Free Logs are 5 random Car Parking Multiplayer accounts priced at just ₦1,000 each! Every account is a surprise — lucky buyers can pull rare cars, high coins, W16 unlocks, or stacked cash.
-                </div>
-            </div>
-            <div class="faq-box">
-                <div class="faq-trigger" onclick="toggleFaq(this)">
-                    <span>Are these accounts and services 100% safe and secure?</span>
-                    <span class="faq-chevron">▼</span>
-                </div>
-                <div class="faq-content">
-                    Yes! All accounts and CPM unlocks on Merlin Market are verified, clean, and secure with full access transfer upon purchase.
-                </div>
-            </div>
-            <div class="faq-box">
-                <div class="faq-trigger" onclick="toggleFaq(this)">
-                    <span>Can I sell my own gaming or social accounts here?</span>
-                    <span class="faq-chevron">▼</span>
-                </div>
-                <div class="faq-content">
-                    Absolutely! Click the Telegram DM button in the 'Want to Sell' box or apply via Telegram as a vendor to get started with fast payouts.
-                </div>
-            </div>
-        </div>
+        <div class="faq-list" id="faqList"></div>
     </section>
+
+    <!-- Footer (Notice: No Admin link exposed here) -->
+    <footer class="store-footer">
+        <div class="footer-links">
+            <a class="footer-link" id="footerTgChan" href="https://t.me/merlin16098" target="_blank" rel="noopener noreferrer">Telegram Channel</a>
+            <a class="footer-link" id="footerWaChan" href="https://whatsapp.com/channel/0029Vb93h7H7T8bZmcyaXB0U" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+            <a class="footer-link" id="footerDm" href="https://t.me/merlin162010" target="_blank" rel="noopener noreferrer">Direct Support</a>
+        </div>
+        <div class="footer-copy">© 2026 MERLIN MARKET • Verified Digital Storefront</div>
+        <button class="back-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑ Back to Top</button>
+    </footer>
 </div>
 
-<!-- Purchase Modal -->
+<!-- Purchase & Service Order Modal -->
 <div class="modal-backdrop" id="modal" onclick="if(event.target.id==='modal')closeM()">
     <div class="modal-card">
+        <div class="modal-badge" id="mBadge">INSTANT ORDER</div>
         <div class="modal-title" id="mTitle"></div>
         <div class="modal-price" id="mPrice"></div>
         <div class="modal-meta" id="mMeta"></div>
-        <div class="modal-tip">💡 Pay via Moniepoint Bank or PalmPay for instant delivery!</div>
-        <a id="tgLink" class="modal-btn tg" target="_blank">Buy via Telegram</a>
+        <div class="modal-steps">
+            <strong>How to Complete Order:</strong><br>
+            1. Tap <strong>Continue on Telegram</strong> below.<br>
+            2. Request Moniepoint / PalmPay account details.<br>
+            3. Send payment receipt for instant handover.
+        </div>
+        <a id="tgLink" class="modal-btn tg" target="_blank" rel="noopener noreferrer">✈️ Continue on Telegram</a>
+        <a id="modalTikTokBtn" class="modal-btn tiktok" target="_blank" rel="noopener noreferrer" style="display:none;">🎵 View Account on TikTok</a>
+        <button id="copyOrderBtn" class="modal-btn copy" onclick="copyOrderText()">📋 Copy Order Summary</button>
         <button class="modal-btn close" onclick="closeM()">Cancel</button>
     </div>
 </div>
 
 <script>
+/* =========================================================
+   MERLIN MARKET DATA CONFIG (Managed via Admin Panel)
+   ========================================================= */
 const SITE_CONFIG = {
     logo: "MERLIN STORE",
+    kicker: "⚡ Verified Digital Marketplace",
+    subtitle: "Buy & Sell • CPM Accounts, Lucky Logs, Free Fire & TikTok • Trusted & Instant",
+    paymentMethods: "Moniepoint Bank • PalmPay • Direct Transfer",
     tgUser: "merlin162010",
     waChan: "https://whatsapp.com/channel/0029Vb93h7H7T8bZmcyaXB0U",
-    tgChan: "https://t.me/merlinroom",
+    tgChan: "https://t.me/merlin16098",
+    tiktokProfile: "https://www.tiktok.com/",
+    cpmBannerTitle: "Bulk CPM Accounts Now In Stock!",
+    cpmBannerText: "46 cloned & stacked CPM accounts are live and ready for instant handover. Want to test your luck for ₦1,000? Check the Free Logs tab!",
+    logsBannerTitle: "Mystery Box Rules • Anything Can Drop!",
+    logsBannerText: "Only 5 random Car Parking Multiplayer logs available at ₦1,000 each. Every log is picked at random — lucky buyers can hit rare cars, huge coins, W16 engines, or stacked cash!",
     logos: {
         cpm: "https://i.postimg.cc/xc3J94Ln/cpm-logo.png",
         cpmFallback: "https://postimg.cc/xc3J94Ln",
@@ -1372,8 +1709,8 @@ const CPM_SERVICES = [
         group: "Currency, Levels & Ranks",
         tag: "BOOST PACKAGES",
         items: [
-            { icon: "💵", name: "50M" },
-            { icon: "💎", name: "500K" },
+            { icon: "💵", name: "50M Cash" },
+            { icon: "💎", name: "500K Coins" },
             { icon: "💵", name: "Custom money" },
             { icon: "💎", name: "Custom coins" },
             { icon: "💎", name: "100 coins", full: true },
@@ -1395,7 +1732,8 @@ const PRODUCTS = [
         stock: 20,
         soldOut: false,
         img: "https://i.postimg.cc/0Q2z9QbC/IMG-1350.jpg",
-        badge: "CPM PACKAGE 1"
+        badge: "CPM PACKAGE 1",
+        tiktokUrl: ""
     },
     {
         t: "cpm",
@@ -1406,7 +1744,8 @@ const PRODUCTS = [
         stock: 6,
         soldOut: false,
         img: "https://i.postimg.cc/RVfKsWfn/IMG-1352.jpg",
-        badge: "CPM PACKAGE 2"
+        badge: "CPM PACKAGE 2",
+        tiktokUrl: ""
     },
     {
         t: "cpm",
@@ -1417,7 +1756,8 @@ const PRODUCTS = [
         stock: 20,
         soldOut: false,
         img: "https://i.postimg.cc/63yGdqtQ/IMG-1354.jpg",
-        badge: "CPM PACKAGE 3"
+        badge: "CPM PACKAGE 3",
+        tiktokUrl: ""
     },
     {
         t: "logs",
@@ -1428,102 +1768,277 @@ const PRODUCTS = [
         stock: 5,
         soldOut: false,
         isMystery: true,
-        badge: "FREE LOGS • ₦1K"
+        badge: "FREE LOGS • ₦1K",
+        tiktokUrl: ""
     },
     {
         t: "ff",
         title: "Almost Prime 3 Free Fire Account",
         meta: "Almost Prime 3 • 1 Evo Weapon • Clean & Ready",
+        tags: ["Almost Prime 3", "1 Evo Weapon", "Clean Login"],
         price: 3000,
         stock: 1,
         soldOut: false,
         img: "https://i.postimg.cc/ncVtpdn7/IMG-1046.jpg",
-        badge: "FREE FIRE"
+        badge: "FREE FIRE",
+        tiktokUrl: ""
+    },
+    {
+        t: "ff",
+        title: "Dope Prime 4 Account",
+        meta: "1 Evo AK47 Lvl 4 • Sharp Vaults • Sharp Gun Skins • ₦15-10k Negotiable",
+        tags: ["Prime 4", "Evo AK47 Lvl 4", "Sharp Vaults"],
+        price: 15000,
+        stock: 1,
+        soldOut: false,
+        img: "https://i.postimg.cc/RhSBYHzK/IMG-0736.jpg",
+        badge: "FREE FIRE",
+        tiktokUrl: ""
     },
     {
         t: "ff",
         title: "Prime 2 Free Fire Account",
         meta: "Prime 2 (Dropped to Prime 1) • Sharp Gun Skins & Emotes",
+        tags: ["Prime 2", "Gun Skins & Emotes"],
         price: 2000,
         stock: 0,
         soldOut: true,
         img: "https://i.postimg.cc/2SVRBVbb/IMG-1043.jpg",
-        badge: "FREE FIRE"
+        badge: "FREE FIRE",
+        tiktokUrl: ""
     },
     {
         t: "ff",
         title: "Old 2 Years Badge Account",
         meta: "No evo guns • 1 entrance emote • Old gun skins • Prime 3 (Top up once)",
+        tags: ["2 Years Badge", "Entrance Emote", "Prime 3"],
         price: 2000,
         stock: 0,
         soldOut: true,
         img: "https://i.postimg.cc/DZKFqNjd/IMG-0806.jpg",
-        badge: "FREE FIRE"
-    },
-    {
-        t: "ff",
-        title: "Dope Prime 4 Account",
-        meta: "1 Evo AK47 Lvl 4 • Sharp Vaults • Sharp Gun Skins • ₦15-10k Neg",
-        price: 15000,
-        stock: 1,
-        soldOut: false,
-        img: "https://i.postimg.cc/RhSBYHzK/IMG-0736.jpg",
-        badge: "FREE FIRE"
+        badge: "FREE FIRE",
+        tiktokUrl: ""
     },
     {
         t: "tiktok",
         title: "Fresh TikTok Account (Any Country)",
         meta: "0 Followers • 0 Likes • 0 Following • Cloned & Bulk Available",
+        tags: ["Any Country", "0 Followers", "Bulk Ready"],
         price: 1000,
         stock: 25,
         soldOut: false,
         img: "https://i.postimg.cc/wBzLnhDR/IMG-1317.jpg",
-        badge: "TIKTOK"
+        badge: "TIKTOK",
+        tiktokUrl: ""
     },
     {
         t: "tiktok",
         title: "Foreign TikTok Account",
         meta: "Foreign acct • No outstanding issues • Benefits unlocked",
+        tags: ["Foreign Region", "Clean Status", "Benefits Unlocked"],
         price: 15000,
         stock: 0,
         soldOut: true,
         img: "https://i.postimg.cc/15zScwHk/IMG-0742.jpg",
-        badge: "TIKTOK"
+        badge: "TIKTOK",
+        tiktokUrl: ""
     },
     {
         t: "tiktok",
         title: "Nigerian Gaming TikTok Account",
         meta: "High quality gaming acct • All benefits unlocked • Live access unlocked",
+        tags: ["NG Gaming", "Live Unlocked", "All Benefits"],
         price: 10000,
         stock: 0,
         soldOut: true,
         img: "https://i.postimg.cc/zGs1rM12/IMG-0747.jpg",
-        badge: "TIKTOK"
+        badge: "TIKTOK",
+        tiktokUrl: ""
+    }
+];
+
+const REVIEWS = [
+    { user: "Tunde M.", stars: "★★★★★", quote: "Bought a Free Fire account and got details instantly after paying via Moniepoint. Super trusted plug!" },
+    { user: "Emeka F.", stars: "★★★★★", quote: "The TikTok fresh accounts work perfectly. Fast delivery and zero issues. Recommended!" },
+    { user: "David O.", stars: "★★★★★", quote: "Smooth transaction for my CPM account. Merlin is 100% legit." }
+];
+
+const FAQS = [
+    {
+        q: "How do I receive my account or unlock after payment?",
+        a: "Once you tap BUY NOW or select any CPM unlock service, you can open Telegram directly with your pre-filled order message (or copy the order summary). Send proof of payment via Moniepoint or PalmPay, and your login credentials or unlock service will be delivered immediately."
+    },
+    {
+        q: "How do I preview an account video before buying?",
+        a: "Tap the 'View on TikTok' box inside any package card to watch the video showcase of that account directly on TikTok before placing your order."
+    },
+    {
+        q: "What is inside the ₦1,000 Free Logs / Lucky CPM section?",
+        a: "Free Logs are 5 random Car Parking Multiplayer accounts priced at just ₦1,000 each. Every account is picked at random — lucky buyers can pull rare cars, high coins, W16 unlocks, or stacked cash."
+    },
+    {
+        q: "Can I sell my own gaming or social accounts here?",
+        a: "Yes! Use the Telegram DM button inside the Free Fire or TikTok sections, or apply as a vendor above to list your accounts with fast payouts."
     }
 ];
 
 let current = "cpm";
+let cpmSubFilter = "all";
+let stockFilter = "all";
+let currentOrderPlainText = "";
+
+function getCategoryStats(cat) {
+    const items = PRODUCTS.filter(p => p.t === cat);
+    const activeStock = items.reduce((sum, p) => sum + (!p.soldOut && p.stock > 0 ? p.stock : 0), 0);
+    return { count: items.length, activeStock };
+}
 
 function applyConfig() {
     document.getElementById('siteLogo').innerText = SITE_CONFIG.logo;
+    document.getElementById('heroKicker').innerText = SITE_CONFIG.kicker;
+    document.getElementById('heroSubText').innerText = SITE_CONFIG.subtitle;
+    document.getElementById('paymentSubText').innerText = SITE_CONFIG.paymentMethods;
+
     document.getElementById('waChannelBtn').href = SITE_CONFIG.waChan;
     document.getElementById('tgChannelBtn').href = SITE_CONFIG.tgChan;
+    document.getElementById('footerTgChan').href = SITE_CONFIG.tgChan;
+    document.getElementById('footerWaChan').href = SITE_CONFIG.waChan;
+    document.getElementById('footerDm').href = `https://t.me/${SITE_CONFIG.tgUser}`;
     document.getElementById('vendorTg').href = `https://t.me/${SITE_CONFIG.tgUser}?text=${encodeURIComponent("Hello Merlin, I want to apply as a vendor")}`;
+
+    if (SITE_CONFIG.logos) {
+        document.getElementById('cpmTabImg').src = SITE_CONFIG.logos.cpm;
+        document.getElementById('ffTabImg').src = SITE_CONFIG.logos.ff;
+        document.getElementById('tiktokTabImg').src = SITE_CONFIG.logos.tiktok;
+    }
+
+    const cpmStats = getCategoryStats('cpm');
+    const logsStats = getCategoryStats('logs');
+    const ffStats = getCategoryStats('ff');
+    const tkStats = getCategoryStats('tiktok');
+    const totalAvailable = cpmStats.activeStock + logsStats.activeStock + ffStats.activeStock + tkStats.activeStock;
+
+    document.getElementById('liveStockCount').innerText = totalAvailable + " PCS";
+    document.getElementById('cpmCountBadge').innerText = `${cpmStats.activeStock} in stock + Mods`;
+    document.getElementById('logsCountBadge').innerText = `${logsStats.activeStock} left • ₦1k`;
+    document.getElementById('ffCountBadge').innerText = `${ffStats.activeStock} available`;
+    document.getElementById('tiktokCountBadge').innerText = `${tkStats.activeStock} available`;
+
+    document.getElementById('reviewsList').innerHTML = REVIEWS.map(r => `
+        <div class="rev-item">
+            <div class="rev-top">
+                <div class="rev-user-wrap">
+                    <span class="rev-user">${r.user}</span>
+                    <span class="rev-verified">VERIFIED</span>
+                </div>
+                <span class="rev-stars">${r.stars}</span>
+            </div>
+            <p class="rev-quote">"${r.quote}"</p>
+        </div>
+    `).join('');
+
+    document.getElementById('faqList').innerHTML = FAQS.map(f => `
+        <div class="faq-box">
+            <div class="faq-trigger" onclick="toggleFaq(this)">
+                <span>${f.q}</span>
+                <span class="faq-chevron">▼</span>
+            </div>
+            <div class="faq-content">${f.a}</div>
+        </div>
+    `).join('');
 }
 
 function switchTab(tab) {
     current = tab;
+    cpmSubFilter = "all";
+    stockFilter = "all";
+
     document.getElementById('cpmTab').className = tab === 'cpm' ? 'cat-btn active' : 'cat-btn';
     document.getElementById('logsTab').className = tab === 'logs' ? 'cat-btn active' : 'cat-btn';
     document.getElementById('ffTab').className = tab === 'ff' ? 'cat-btn active' : 'cat-btn';
     document.getElementById('tiktokTab').className = tab === 'tiktok' ? 'cat-btn active' : 'cat-btn';
+
+    const labels = {
+        cpm: "Car Parking",
+        logs: "Free Logs",
+        ff: "Free Fire",
+        tiktok: "TikTok Shop"
+    };
+    document.getElementById('activeCategoryHint').innerText = "Viewing " + labels[tab];
+
     document.getElementById('searchInput').value = '';
+    document.getElementById('searchClearBtn').classList.remove('visible');
     render();
 }
 
-function getTgServiceLink(serviceName) {
-    const msg = `Hello Merlin, I want to unlock/request CPM service: ${serviceName}`;
-    return `https://t.me/${SITE_CONFIG.tgUser}?text=${encodeURIComponent(msg)}`;
+function handleSearch() {
+    const val = document.getElementById('searchInput').value.trim();
+    const clearBtn = document.getElementById('searchClearBtn');
+    if (val.length > 0) {
+        clearBtn.classList.add('visible');
+    } else {
+        clearBtn.classList.remove('visible');
+    }
+    render();
+}
+
+function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchClearBtn').classList.remove('visible');
+    render();
+}
+
+function setCpmSubFilter(filter) {
+    cpmSubFilter = filter;
+    render();
+}
+
+function setStockFilter(filter) {
+    stockFilter = filter;
+    render();
+}
+
+function sortProductsAvailableFirst(list) {
+    return [...list].sort((a, b) => {
+        const aSold = a.soldOut || a.stock <= 0 ? 1 : 0;
+        const bSold = b.soldOut || b.stock <= 0 ? 1 : 0;
+        return aSold - bSold;
+    });
+}
+
+function buildTikTokBoxHtml(p) {
+    const hasCustomLink = p.tiktokUrl && p.tiktokUrl.trim().length > 0;
+    const targetUrl = hasCustomLink
+        ? p.tiktokUrl.trim()
+        : `https://t.me/${SITE_CONFIG.tgUser}?text=${encodeURIComponent("Hello Merlin, please send me the TikTok showcase video for: " + p.title)}`;
+
+    if (hasCustomLink) {
+        return `
+            <a class="tiktok-preview-box" href="${targetUrl}" target="_blank" rel="noopener noreferrer">
+                <div class="tt-box-left">
+                    <div class="tt-icon-badge">🎵</div>
+                    <div>
+                        <div class="tt-box-title">View on TikTok</div>
+                        <div class="tt-box-sub">Watch account video showcase</div>
+                    </div>
+                </div>
+                <div class="tt-box-arrow">WATCH ↗</div>
+            </a>
+        `;
+    }
+
+    return `
+        <a class="tiktok-preview-box no-video" href="${targetUrl}" target="_blank" rel="noopener noreferrer">
+            <div class="tt-box-left">
+                <div class="tt-icon-badge">🎵</div>
+                <div>
+                    <div class="tt-box-title">View on TikTok</div>
+                    <div class="tt-box-sub">Tap to request TikTok video preview</div>
+                </div>
+            </div>
+            <div class="tt-box-arrow">REQUEST ↗</div>
+        </a>
+    `;
 }
 
 function buildProductCardHtml(p) {
@@ -1540,6 +2055,8 @@ function buildProductCardHtml(p) {
     const tagsHtml = (p.tags && p.tags.length)
         ? `<div class="acc-tags-row">${p.tags.map(tag => `<span class="spec-chip">${tag}</span>`).join('')}</div>`
         : '';
+
+    const tiktokBoxHtml = buildTikTokBoxHtml(p);
 
     const actionBtn = isSold
         ? `<button class="buy-btn disabled" disabled>SOLD OUT</button>`
@@ -1568,6 +2085,7 @@ function buildProductCardHtml(p) {
                 <p class="acc-meta">${p.meta}</p>
                 ${tagsHtml}
                 ${stockNote}
+                ${tiktokBoxHtml}
                 <div class="acc-footer">
                     <div>
                         <div class="acc-price-label">Price</div>
@@ -1581,13 +2099,16 @@ function buildProductCardHtml(p) {
 }
 
 function renderCPM(query) {
-    const cpmAccounts = PRODUCTS.filter(p => {
+    const cpmAccounts = sortProductsAvailableFirst(PRODUCTS.filter(p => {
         if (p.t !== 'cpm') return false;
         if (!query) return true;
-        return p.title.toLowerCase().includes(query) || p.meta.toLowerCase().includes(query);
-    });
+        return p.title.toLowerCase().includes(query) || p.meta.toLowerCase().includes(query) || (p.tags && p.tags.some(t => t.toLowerCase().includes(query)));
+    }));
 
-    const accountsHtml = cpmAccounts.length
+    const showAccounts = cpmSubFilter === 'all' || cpmSubFilter === 'accounts';
+    const showMods = cpmSubFilter === 'all' || cpmSubFilter === 'mods';
+
+    const accountsHtml = (showAccounts && cpmAccounts.length)
         ? `<div class="accounts-stack">${cpmAccounts.map(p => buildProductCardHtml(p)).join('')}</div>`
         : '';
 
@@ -1598,7 +2119,7 @@ function renderCPM(query) {
         return { ...g, items };
     }).filter(g => g.items.length > 0);
 
-    const groupsHtml = filteredGroups.length
+    const groupsHtml = (showMods && filteredGroups.length)
         ? filteredGroups.map(g => `
             <div class="service-group">
                 <div class="group-head">
@@ -1607,10 +2128,10 @@ function renderCPM(query) {
                 </div>
                 <div class="service-chips">
                     ${g.items.map(item => `
-                        <a class="service-chip ${item.full ? 'full-span' : ''}" href="${getTgServiceLink(item.name)}" target="_blank">
+                        <button type="button" class="service-chip ${item.full ? 'full-span' : ''}" onclick="openServiceOrder('${item.name.replace(/'/g, "\\'")}', '${g.group.replace(/'/g, "\\'")}')">
                             <span class="chip-emoji">${item.icon}</span>
                             <span class="chip-text">${item.name}</span>
-                        </a>
+                        </button>
                     `).join('')}
                 </div>
             </div>
@@ -1622,6 +2143,7 @@ function renderCPM(query) {
         : '';
 
     const directDm = `https://t.me/${SITE_CONFIG.tgUser}?text=${encodeURIComponent("Hello Merlin, I want to unlock something on my Car Parking Multiplayer account")}`;
+    const totalMods = CPM_SERVICES.reduce((acc, g) => acc + g.items.length, 0);
 
     return `
         <div class="panel-header">
@@ -1634,11 +2156,17 @@ function renderCPM(query) {
             </div>
         </div>
 
+        <div class="sub-filter-row">
+            <button class="sub-filter-btn ${cpmSubFilter === 'all' ? 'active' : ''}" onclick="setCpmSubFilter('all')">All CPM (Accounts + Mods)</button>
+            <button class="sub-filter-btn ${cpmSubFilter === 'accounts' ? 'active' : ''}" onclick="setCpmSubFilter('accounts')">Ready Accounts (${cpmAccounts.length})</button>
+            <button class="sub-filter-btn ${cpmSubFilter === 'mods' ? 'active' : ''}" onclick="setCpmSubFilter('mods')">Custom Unlocks (${totalMods})</button>
+        </div>
+
         <div class="restock-banner">
             <div class="restock-icon">🔥</div>
             <div>
-                <div class="restock-title">Bulk CPM Accounts Now In Stock!</div>
-                <div class="restock-text">46 cloned & stacked CPM accounts are live and ready for instant handover. Want to test your luck for ₦1,000? Check the <b>Free Logs</b> tab!</div>
+                <div class="restock-title">${SITE_CONFIG.cpmBannerTitle}</div>
+                <div class="restock-text">${SITE_CONFIG.cpmBannerText} <button class="inline-link-btn" onclick="switchTab('logs')">Open Free Logs →</button></div>
             </div>
         </div>
 
@@ -1660,7 +2188,7 @@ function renderCPM(query) {
 
         ${noResults}
 
-        <a class="cpm-dm-cta" href="${directDm}" target="_blank">
+        <a class="cpm-dm-cta" href="${directDm}" target="_blank" rel="noopener noreferrer">
             <span>✈️</span> Message Merlin Privately on Telegram
         </a>
     `;
@@ -1683,7 +2211,7 @@ function renderLogs(query) {
                 <div class="panel-logo-emoji">🎲</div>
                 <div>
                     <div class="panel-title">Free Logs • Lucky CPM Drops</div>
-                    <div class="panel-desc">5 Random CPM Accounts • Just ₦1,000 Each</div>
+                    <div class="panel-desc">Random CPM Accounts • Surprise Rewards</div>
                 </div>
             </div>
         </div>
@@ -1691,8 +2219,8 @@ function renderLogs(query) {
         <div class="restock-banner mystery-banner">
             <div class="restock-icon">🍀</div>
             <div>
-                <div class="restock-title">Mystery Box Rules • Anything Can Drop!</div>
-                <div class="restock-text">Only 5 random Car Parking Multiplayer logs available at ₦1,000 each. Every log is picked at random — lucky buyers can hit rare cars, huge coins, W16 engines, or stacked cash!</div>
+                <div class="restock-title">${SITE_CONFIG.logsBannerTitle}</div>
+                <div class="restock-text">${SITE_CONFIG.logsBannerText}</div>
             </div>
         </div>
 
@@ -1706,15 +2234,18 @@ function renderProducts(tab, query) {
     const desc = isFF ? 'Verified Free Fire IDs with instant handover' : 'Fresh, Foreign & Gaming TikTok accounts';
     const logo = isFF ? SITE_CONFIG.logos.ff : SITE_CONFIG.logos.tiktok;
 
-    const list = PRODUCTS.filter(p => {
+    let list = PRODUCTS.filter(p => {
         if (p.t !== tab) return false;
+        if (stockFilter === 'available' && (p.soldOut || p.stock <= 0)) return false;
         if (!query) return true;
-        return p.title.toLowerCase().includes(query) || p.meta.toLowerCase().includes(query);
+        return p.title.toLowerCase().includes(query) || p.meta.toLowerCase().includes(query) || (p.tags && p.tags.some(t => t.toLowerCase().includes(query)));
     });
+
+    list = sortProductsAvailableFirst(list);
 
     const cardsHtml = list.length
         ? `<div class="accounts-stack">${list.map(p => buildProductCardHtml(p)).join('')}</div>`
-        : `<div class="empty-state">No accounts matched "${query}" in ${title}.</div>`;
+        : `<div class="empty-state">No matching accounts found in ${title}.</div>`;
 
     const sellMsg = encodeURIComponent(`Hello Merlin, I want to sell my ${isFF ? 'Free Fire' : 'TikTok'} account`);
 
@@ -1729,12 +2260,17 @@ function renderProducts(tab, query) {
             </div>
         </div>
 
+        <div class="sub-filter-row">
+            <button class="sub-filter-btn ${stockFilter === 'all' ? 'active' : ''}" onclick="setStockFilter('all')">All Listings</button>
+            <button class="sub-filter-btn ${stockFilter === 'available' ? 'active' : ''}" onclick="setStockFilter('available')">In Stock Only</button>
+        </div>
+
         ${cardsHtml}
 
         <div class="sell-banner">
             <h3>💰 Want to Sell Your Account?</h3>
-            <p>Have accounts to sell? DM Merlin now, fast payment! We buy at high prices.</p>
-            <a class="action-pill-btn" href="https://t.me/${SITE_CONFIG.tgUser}?text=${sellMsg}" target="_blank">
+            <p>Have accounts to sell? DM Merlin now for fast payment! We buy clean accounts at high rates.</p>
+            <a class="action-pill-btn" href="https://t.me/${SITE_CONFIG.tgUser}?text=${sellMsg}" target="_blank" rel="noopener noreferrer">
                 ✈️ Telegram DM to Sell
             </a>
         </div>
@@ -1764,12 +2300,58 @@ function toggleFaq(el) {
 function openBuy(i) {
     const p = PRODUCTS[i];
     if (!p || p.soldOut) return;
+    document.getElementById('mBadge').innerText = p.badge || "INSTANT ACCOUNT ORDER";
     document.getElementById('mTitle').innerText = p.title;
     document.getElementById('mPrice').innerText = "₦" + p.price.toLocaleString();
     document.getElementById('mMeta').innerText = p.meta + (p.stock > 1 ? " • Stock: " + p.stock + " pcs" : "");
-    const msg = encodeURIComponent("Hello Merlin, I want to buy:\n" + p.title + "\nPrice: ₦" + p.price.toLocaleString() + "\n" + p.meta + "\n(Payment via Moniepoint/PalmPay)");
-    document.getElementById('tgLink').href = `https://t.me/${SITE_CONFIG.tgUser}?text=${msg}`;
+
+    const rawMsg = `Hello Merlin, I want to buy:\n• Item: ${p.title}\n• Price: ₦${p.price.toLocaleString()}\n• Details: ${p.meta}\n• Payment: Moniepoint / PalmPay`;
+    currentOrderPlainText = rawMsg;
+
+    document.getElementById('tgLink').href = `https://t.me/${SITE_CONFIG.tgUser}?text=${encodeURIComponent(rawMsg)}`;
+
+    const modalTikTokBtn = document.getElementById('modalTikTokBtn');
+    if (p.tiktokUrl && p.tiktokUrl.trim().length > 0) {
+        modalTikTokBtn.href = p.tiktokUrl.trim();
+        modalTikTokBtn.style.display = 'flex';
+    } else {
+        modalTikTokBtn.style.display = 'none';
+    }
+
+    document.getElementById('copyOrderBtn').innerText = "📋 Copy Order Summary";
     document.getElementById('modal').style.display = 'flex';
+}
+
+function openServiceOrder(serviceName, groupName) {
+    document.getElementById('mBadge').innerText = "CPM UNLOCK SERVICE";
+    document.getElementById('mTitle').innerText = serviceName;
+    document.getElementById('mPrice').innerText = "CUSTOM / DM RATE";
+    document.getElementById('mMeta').innerText = `Category: ${groupName} • Fast account unlock & boost on your Car Parking Multiplayer ID.`;
+
+    const rawMsg = `Hello Merlin, I want to request a CPM Service:\n• Service: ${serviceName}\n• Category: ${groupName}\n• Payment: Moniepoint / PalmPay`;
+    currentOrderPlainText = rawMsg;
+
+    document.getElementById('tgLink').href = `https://t.me/${SITE_CONFIG.tgUser}?text=${encodeURIComponent(rawMsg)}`;
+    document.getElementById('modalTikTokBtn').style.display = 'none';
+    document.getElementById('copyOrderBtn').innerText = "📋 Copy Order Summary";
+    document.getElementById('modal').style.display = 'flex';
+}
+
+function copyOrderText() {
+    if (!currentOrderPlainText) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentOrderPlainText).then(() => {
+            document.getElementById('copyOrderBtn').innerText = "✅ Copied to Clipboard!";
+        });
+    } else {
+        const ta = document.createElement('textarea');
+        ta.value = currentOrderPlainText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        document.getElementById('copyOrderBtn').innerText = "✅ Copied to Clipboard!";
+    }
 }
 
 function closeM() {
@@ -1779,8 +2361,14 @@ function closeM() {
 window.switchTab = switchTab;
 window.toggleFaq = toggleFaq;
 window.openBuy = openBuy;
+window.openServiceOrder = openServiceOrder;
+window.copyOrderText = copyOrderText;
 window.closeM = closeM;
 window.render = render;
+window.handleSearch = handleSearch;
+window.clearSearch = clearSearch;
+window.setCpmSubFilter = setCpmSubFilter;
+window.setStockFilter = setStockFilter;
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
