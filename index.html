@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#050508">
     <title>MERLIN MARKET — Official Storefront</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +32,15 @@
             touch-action: manipulation;
             -webkit-appearance: none;
             appearance: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        button, .cat-btn, .service-chip, .buy-btn, .tiktok-btn, .modal-btn, .faq-trigger {
+            touch-action: manipulation;
         }
 
         * {
@@ -69,8 +79,8 @@
             top: 0;
             z-index: 50;
             background: rgba(5, 5, 8, 0.82);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border-subtle);
             padding: 16px 20px;
             display: flex;
@@ -1113,7 +1123,8 @@
             position: fixed;
             inset: 0;
             background: rgba(2, 2, 5, 0.88);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -1638,6 +1649,18 @@ function showToast(text) {
     }, 2800);
 }
 
+function openExternalUrl(url) {
+    if (!url || url === '#') return;
+    if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === 'function' && /^https:\/\/t\.me\//i.test(url)) {
+        window.Telegram.WebApp.openTelegramLink(url);
+        return;
+    }
+    const w = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!w) {
+        window.location.href = url;
+    }
+}
+
 function normalizeUrl(url) {
     const raw = String(url || "").trim();
     if (!raw) return "";
@@ -1713,7 +1736,7 @@ function buildProductCardHtml(p) {
                 ${stockBadge}
            </div>`
         : `<div class="acc-media">
-                <img src="${escHtml(p.img)}" onerror="this.src='https://via.placeholder.com/500x300?text=MERLIN+MARKET'" alt="${escHtml(p.title)}">
+                <img loading="lazy" decoding="async" src="${escHtml(p.img)}" onerror="this.src='https://via.placeholder.com/500x300?text=MERLIN+MARKET'" alt="${escHtml(p.title)}">
                 <div class="acc-pill-left">${escHtml(p.badge || p.t.toUpperCase())}</div>
                 ${stockBadge}
                 ${isSold ? `<div class="sold-ribbon"><span>SOLD OUT</span></div>` : ''}
@@ -1939,11 +1962,7 @@ function openBuy(i) {
         mTiktokBtn.style.display = 'none';
     }
 
-    const msg = encodeURIComponent("Hello Merlin, I want to buy:
-" + p.title + "
-Price: ₦" + priceNum.toLocaleString() + "
-" + p.meta + "
-(Payment via Moniepoint/PalmPay)");
+    const msg = encodeURIComponent("Hello Merlin, I want to buy:\n" + p.title + "\nPrice: ₦" + priceNum.toLocaleString() + "\n" + p.meta + "\n(Payment via Moniepoint/PalmPay)");
     document.getElementById('tgLink').href = `https://t.me/${SITE_CONFIG.tgUser}?text=${msg}`;
     document.getElementById('modal').style.display = 'flex';
 }
