@@ -3,511 +3,1087 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MERLIN STUDIO — Safe Store Admin & Generator</title>
+    <title>MERLIN ADMIN — Store Control Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            background: #07080f;
-            color: #f8fafc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding: 16px;
-            line-height: 1.45;
+        :root {
+            --bg-void: #050508;
+            --bg-surface: #0c0d14;
+            --bg-card: #12141f;
+            --bg-input: #090a10;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --border-glow: rgba(0, 245, 212, 0.4);
+            --accent-cyan: #00f5d4;
+            --accent-amber: #ffb703;
+            --accent-violet: #9b5de5;
+            --accent-crimson: #ff3366;
+            --accent-green: #22c55e;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
         }
-        .wrap { max-width: 780px; margin: 0 auto; }
-        h1 { font-size: 1.35rem; margin-bottom: 4px; }
-        .sub { color: #94a3b8; font-size: 0.85rem; margin-bottom: 16px; }
-        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-        .tab-btn {
-            padding: 10px 14px;
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #020204;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(0, 245, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(155, 93, 229, 0.08) 0%, transparent 45%);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            line-height: 1.5;
+            padding-bottom: 80px;
+        }
+
+        .shell {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--bg-void);
+            min-height: 100vh;
+            border-left: 1px solid var(--border-subtle);
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: rgba(5, 5, 8, 0.88);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            width: 34px;
+            height: 34px;
             border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.12);
-            background: #121524;
-            color: #cbd5e1;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+            color: #050508;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .brand-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--accent-cyan);
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 11px;
+            padding: 10px 14px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn:active { transform: scale(0.96); }
+
+        .btn-cyan {
+            background: var(--accent-cyan);
+            color: #050508;
+        }
+
+        .btn-violet {
+            background: linear-gradient(135deg, var(--accent-violet), #7c3aed);
+            color: #fff;
+        }
+
+        .btn-amber {
+            background: var(--accent-amber);
+            color: #050508;
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        .btn-danger {
+            background: rgba(255, 51, 102, 0.15);
+            border: 1px solid rgba(255, 51, 102, 0.4);
+            color: #ff6b8b;
+        }
+
+        .btn-sm {
+            padding: 7px 11px;
+            font-size: 11px;
+            border-radius: 9px;
+        }
+
+        .content {
+            padding: 18px;
+        }
+
+        /* Nav Tabs */
+        .admin-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .tab-pill {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 11px 6px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 800;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .tab-pill.active {
+            background: rgba(0, 245, 212, 0.14);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* Cards & Forms */
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .field-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 420px) {
+            .field-row-2 { grid-template-columns: 1fr; }
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        .input, .select, .textarea {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 11px;
+            padding: 11px 13px;
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .input:focus, .select:focus, .textarea:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .textarea {
+            min-height: 74px;
+            resize: vertical;
+        }
+
+        .tiktok-field-box {
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.08), rgba(0, 242, 234, 0.08));
+            border: 1px solid rgba(0, 242, 234, 0.3);
+            border-radius: 13px;
+            padding: 11px;
+        }
+
+        .tiktok-field-box label {
+            color: #00f2ea;
+        }
+
+        .tiktok-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        /* Filter Bar */
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+
+        .filter-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 11px;
             font-weight: 700;
             cursor: pointer;
         }
-        .tab-btn.active { background: #7c3aed; border-color: #8b5cf6; color: #fff; }
-        .panel { display: none; }
-        .panel.active { display: block; }
-        .card {
-            background: #111422;
-            border: 1px solid rgba(255,255,255,0.1);
+
+        .filter-chip.active {
+            background: var(--accent-cyan);
+            color: #050508;
+            border-color: var(--accent-cyan);
+        }
+
+        /* Product Item Card */
+        .prod-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 15px;
+            margin-bottom: 14px;
+        }
+
+        .prod-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .prod-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(0, 245, 212, 0.1);
+            padding: 4px 9px;
+            border-radius: 7px;
+        }
+
+        .prod-controls {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .toggle-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            padding: 9px 12px;
+            border-radius: 11px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .toggle-wrap input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent-cyan);
+        }
+
+        /* Output Box */
+        .code-output {
+            width: 100%;
+            min-height: 220px;
+            background: #040508;
+            border: 1px solid var(--border-glow);
             border-radius: 14px;
             padding: 14px;
-            margin-bottom: 12px;
+            color: #a5f3fc;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            line-height: 1.45;
+            margin-top: 12px;
         }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
-        label { display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 4px; font-weight: 600; }
-        input, select, textarea {
-            width: 100%;
-            padding: 10px;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.14);
-            background: #090b13;
-            color: #fff;
-            font-size: 0.88rem;
-            margin-bottom: 10px;
-        }
-        textarea.code-out {
-            min-height: 260px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 0.78rem;
-        }
-        .btn {
-            padding: 10px 14px;
-            border-radius: 10px;
-            border: none;
+
+        .status-banner {
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            color: #86efac;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 12px;
             font-weight: 700;
-            cursor: pointer;
-            background: #2563eb;
-            color: #fff;
-            margin-right: 8px;
-            margin-bottom: 8px;
+            margin-bottom: 14px;
         }
-        .btn.green { background: #059669; }
-        .btn.red { background: #dc2626; }
-        .btn.purple { background: #7c3aed; }
-        .status {
-            position: fixed;
-            bottom: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #10b981;
-            color: #052e16;
+
+        .status-banner.warn {
+            background: rgba(255, 183, 3, 0.12);
+            border-color: rgba(255, 183, 3, 0.35);
+            color: #fde047;
+        }
+
+        /* Lock Screen */
+        .lock-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lock-box {
+            width: 100%;
+            max-width: 380px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 26px 22px;
+            text-align: center;
+        }
+
+        .lock-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
             font-weight: 800;
-            padding: 10px 16px;
-            border-radius: 999px;
-            display: none;
-            z-index: 99;
+            margin: 10px 0 6px;
+        }
+
+        .lock-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--bg-card);
+            border: 1px solid var(--accent-cyan);
+            color: var(--text-primary);
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 300;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
 <body>
-<div class="wrap">
-    <h1>MERLIN STUDIO — Order TikTok Link & Safe Code Generator</h1>
-    <p class="sub">Set each order's TikTok link, edit packages safely, and export a clean <code>index.html</code> with zero broken script lines.</p>
 
-    <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('orders', this)">Orders & TikTok Links</button>
-        <button class="tab-btn" onclick="showTab('add', this)">+ Add Order / Package</button>
-        <button class="tab-btn" onclick="showTab('config', this)">Store Config</button>
-        <button class="tab-btn" onclick="showTab('export', this)">Generate Source Code</button>
+<!-- Admin Lock Gate -->
+<div class="lock-screen" id="lockScreen">
+    <div class="lock-box">
+        <div class="brand-badge" style="margin:0 auto; width:46px; height:46px; font-size:20px;">M</div>
+        <div class="lock-title">MERLIN ADMIN</div>
+        <div class="lock-sub">Enter your admin passcode to manage packages, TikTok links & store settings.</div>
+        <div class="field" style="text-align:left; margin-bottom:14px;">
+            <label>Admin Passcode</label>
+            <input type="password" id="passInput" class="input" placeholder="Enter passcode (default: merlin16098)" onkeydown="if(event.key==='Enter')unlockAdmin()">
+        </div>
+        <button class="btn btn-cyan" style="width:100%; padding:13px;" onclick="unlockAdmin()">🔓 Unlock Admin Panel</button>
     </div>
+</div>
 
-    <div id="orders" class="panel active"></div>
+<!-- Main Admin Shell -->
+<div class="shell" id="adminApp" style="display:none;">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-badge">M</div>
+            <div>
+                <div class="brand-title">MERLIN ADMIN</div>
+                <div class="brand-sub" id="syncStatus">READY • AUTO-SAVED</div>
+            </div>
+        </div>
+        <div class="top-actions">
+            <a class="btn btn-ghost btn-sm" href="index.html" target="_blank">🌐 Live Site</a>
+            <button class="btn btn-cyan btn-sm" onclick="switchAdminTab('export')">⚡ Export</button>
+        </div>
+    </header>
 
-    <div id="add" class="panel">
-        <div class="card">
-            <div class="grid-2">
-                <div>
-                    <label>Category</label>
-                    <select id="newCat">
-                        <option value="cpm">Car Parking (cpm)</option>
-                        <option value="logs">Free Logs (logs)</option>
-                        <option value="ff">Free Fire (ff)</option>
-                        <option value="tiktok">TikTok Shop (tiktok)</option>
-                    </select>
+    <div class="content">
+        <div class="admin-tabs">
+            <div class="tab-pill active" id="tabBtn-products" onclick="switchAdminTab('products')">📦 Packages</div>
+            <div class="tab-pill" id="tabBtn-settings" onclick="switchAdminTab('settings')">⚙️ Links & Info</div>
+            <div class="tab-pill" id="tabBtn-services" onclick="switchAdminTab('services')">🛠️ CPM Mods</div>
+            <div class="tab-pill" id="tabBtn-export" onclick="switchAdminTab('export')">🚀 Generate</div>
+        </div>
+
+        <!-- TAB 1: PACKAGES & TIKTOK LINKS -->
+        <div id="panel-products">
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="card-title">Manage Packages & TikTok Links</div>
+                        <div style="font-size:11px; color:var(--text-secondary);">Paste your TikTok video link in each package box below.</div>
+                    </div>
+                    <button class="btn btn-cyan btn-sm" onclick="addNewProduct()">+ Add Package</button>
                 </div>
-                <div>
-                    <label>Price (₦)</label>
-                    <input type="number" id="newPrice" value="2000" min="0">
+
+                <div class="filter-row" id="catFilterRow">
+                    <button class="filter-chip active" onclick="setCatFilter('all', this)">All (<span id="cnt-all">0</span>)</button>
+                    <button class="filter-chip" onclick="setCatFilter('cpm', this)">CPM (<span id="cnt-cpm">0</span>)</button>
+                    <button class="filter-chip" onclick="setCatFilter('logs', this)">Free Logs (<span id="cnt-logs">0</span>)</button>
+                    <button class="filter-chip" onclick="setCatFilter('ff', this)">Free Fire (<span id="cnt-ff">0</span>)</button>
+                    <button class="filter-chip" onclick="setCatFilter('tiktok', this)">TikTok (<span id="cnt-tiktok">0</span>)</button>
+                </div>
+
+                <div id="productsList"></div>
+
+                <button class="btn btn-cyan" style="width:100%; padding:14px; margin-top:6px;" onclick="addNewProduct()">
+                    ➕ Add Another New Account / Package
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 2: STORE SETTINGS & LINKS -->
+        <div id="panel-settings" style="display:none;">
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-title">Store Links & Branding</div>
+                    <button class="btn btn-ghost btn-sm" onclick="syncFromLiveSite()">🔄 Sync Live Site</button>
+                </div>
+                <div class="field-grid">
+                    <div class="field-row-2">
+                        <div class="field">
+                            <label>Store Header Name</label>
+                            <input type="text" class="input" id="cfg-logo" oninput="updateConfig('logo', this.value)">
+                        </div>
+                        <div class="field">
+                            <label>Telegram DM Username (no @)</label>
+                            <input type="text" class="input" id="cfg-tgUser" oninput="updateConfig('tgUser', this.value)">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Telegram Channel Link</label>
+                        <input type="url" class="input" id="cfg-tgChan" oninput="updateConfig('tgChan', this.value)">
+                    </div>
+                    <div class="field">
+                        <label>WhatsApp Channel Link</label>
+                        <input type="url" class="input" id="cfg-waChan" oninput="updateConfig('waChan', this.value)">
+                    </div>
+                    <div class="field">
+                        <label>CPM Banner Title</label>
+                        <input type="text" class="input" id="cfg-cpmBannerTitle" oninput="updateConfig('cpmBannerTitle', this.value)">
+                    </div>
+                    <div class="field">
+                        <label>CPM Banner Message</label>
+                        <textarea class="textarea" id="cfg-cpmBannerText" oninput="updateConfig('cpmBannerText', this.value)"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Free Logs Banner Title</label>
+                        <input type="text" class="input" id="cfg-logsBannerTitle" oninput="updateConfig('logsBannerTitle', this.value)">
+                    </div>
+                    <div class="field">
+                        <label>Free Logs Banner Message</label>
+                        <textarea class="textarea" id="cfg-logsBannerText" oninput="updateConfig('logsBannerText', this.value)"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>CPM Category Logo URL</label>
+                        <input type="url" class="input" id="cfg-logo-cpm" oninput="updateLogo('cpm', this.value)">
+                    </div>
+                    <div class="field">
+                        <label>Free Fire Category Logo URL</label>
+                        <input type="url" class="input" id="cfg-logo-ff" oninput="updateLogo('ff', this.value)">
+                    </div>
+                    <div class="field">
+                        <label>TikTok Category Logo URL</label>
+                        <input type="url" class="input" id="cfg-logo-tiktok" oninput="updateLogo('tiktok', this.value)">
+                    </div>
                 </div>
             </div>
-            <label>Order / Package Title</label>
-            <input type="text" id="newTitle" placeholder="e.g. CPM Package 4 • Custom Account">
-            <label>Details / Specs</label>
-            <input type="text" id="newMeta" placeholder="e.g. Stacked cash, coins & W16">
-            <div class="grid-2">
-                <div>
-                    <label>Stock Count</label>
-                    <input type="number" id="newStock" value="5" min="0">
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-title">Admin Security & Reset</div>
                 </div>
-                <div>
-                    <label>Badge Label</label>
-                    <input type="text" id="newBadge" value="CPM PACKAGE">
+                <div class="field-grid">
+                    <div class="field">
+                        <label>Change Admin Passcode</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="text" class="input" id="newPassInput" placeholder="New passcode...">
+                            <button class="btn btn-amber" onclick="saveNewPasscode()">Save</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" onclick="resetToDefault()">⚠️ Reset Draft to Default Template</button>
                 </div>
             </div>
-            <label>Image URL</label>
-            <input type="url" id="newImg" placeholder="https://...">
-            <label>TikTok Video Link for This Order (opens when user taps "Open in TikTok")</label>
-            <input type="url" id="newTikTok" placeholder="https://www.tiktok.com/@username/video/123456789">
-            <button class="btn green" onclick="addProduct()">Save Order Package</button>
         </div>
-    </div>
 
-    <div id="config" class="panel">
-        <div class="card">
-            <label>Store Logo Name</label>
-            <input type="text" id="cfgLogo">
-            <label>Telegram Username (without @)</label>
-            <input type="text" id="cfgTg">
-            <label>WhatsApp Channel URL</label>
-            <input type="url" id="cfgWaChan">
-            <label>Telegram Channel URL</label>
-            <input type="url" id="cfgTgChan">
-            <label>Fallback Default TikTok URL (used only if an order has no link set)</label>
-            <input type="url" id="cfgDefaultTikTok" placeholder="https://www.tiktok.com/@...">
-            <button class="btn green" onclick="saveConfig()">Save Store Config</button>
+        <!-- TAB 3: CPM SERVICES -->
+        <div id="panel-services" style="display:none;">
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-title">CPM Custom Unlocks & Services</div>
+                </div>
+                <div id="servicesEditor"></div>
+            </div>
         </div>
-    </div>
 
-    <div id="export" class="panel">
-        <div class="card">
-            <button class="btn purple" onclick="buildCode()">Build Clean index.html Source</button>
-            <button class="btn green" onclick="copyCode()">Copy Source</button>
-            <button class="btn" onclick="downloadHtml()">Download index.html</button>
-            <textarea id="codeBox" class="code-out" readonly></textarea>
-        </div>
-    </div>
-</div>
+        <!-- TAB 4: GENERATE CLEAN SOURCE CODE -->
+        <div id="panel-export" style="display:none;">
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-title">🚀 Generate Updated `index.html`</div>
+                </div>
+                <div class="status-banner" id="validationBanner">
+                    ✅ Ready! Every edit is safely encoded so zero syntax errors or broken lines can happen.
+                </div>
+                <p style="font-size:12px; color:var(--text-secondary); margin-bottom:14px;">
+                    1. Click <b>Generate New Source Code</b> below.<br>
+                    2. Tap <b>Copy Code</b> (or <b>Download index.html</b>).<br>
+                    3. Open your GitHub repo <b>Merlinstore &rarr; index.html &rarr; Edit</b>, paste the new code, and commit!
+                </p>
 
-<div class="status" id="toast"></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+                    <button class="btn btn-cyan" style="padding:14px;" onclick="generateSourceCode()">⚡ Generate Code</button>
+                    <button class="btn btn-violet" style="padding:14px;" onclick="copyGeneratedCode()">📋 Copy Code</button>
+                </div>
+                <button class="btn btn-amber" style="width:100%; padding:13px;" onclick="downloadIndexHtml()">⬇️ Download index.html File</button>
 
-<script id="storefrontTemplate" type="text/plain">
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MERLIN MARKET — Official Storefront</title>
-    <style>
-        body { background:#050508; color:#f8fafc; font-family:system-ui,sans-serif; padding:16px; }
-        .wrap { max-width:680px; margin:0 auto; }
-        .top { display:flex; justify-content:space-between; align-items:center; background:#12141f; padding:14px 16px; border-radius:16px; margin-bottom:14px; }
-        .tabs { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
-        .tbtn { padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:#12141f; color:#fff; font-weight:700; cursor:pointer; }
-        .tbtn.active { border-color:#8b5cf6; background:rgba(139,92,246,0.22); }
-        .search { width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.12); background:#0d0e15; color:#fff; margin-bottom:14px; }
-        .card { background:#12141f; border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:14px; margin-bottom:12px; }
-        .card img { width:100%; max-height:240px; object-fit:cover; border-radius:12px; margin-bottom:10px; }
-        .price { font-size:1.15rem; font-weight:800; color:#34d399; margin:8px 0; }
-        .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-        .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:700; font-size:0.86rem; border:none; cursor:pointer; }
-        .buy { background:#7c3aed; color:#fff; }
-        .tt { background:#fe2c55; color:#fff; }
-        .chip { display:inline-block; padding:8px 10px; border-radius:10px; background:#181b29; color:#f8fafc; text-decoration:none; margin:4px; font-size:0.84rem; }
-        .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); align-items:center; justify-content:center; padding:16px; }
-        .mbox { background:#12141f; border:1px solid #8b5cf6; border-radius:18px; padding:18px; max-width:420px; width:100%; }
-    </style>
-</head>
-<body>
-<div class="wrap">
-    <div class="top">
-        <strong id="brandTitle">MERLIN STORE</strong>
-        <div>
-            <a id="waLink" class="chip" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a id="tgChanLink" class="chip" target="_blank" rel="noopener noreferrer">Telegram</a>
-        </div>
-    </div>
-    <div class="tabs">
-        <button class="tbtn active" id="tab-cpm" onclick="setTab('cpm')">Car Parking</button>
-        <button class="tbtn" id="tab-logs" onclick="setTab('logs')">Free Logs</button>
-        <button class="tbtn" id="tab-ff" onclick="setTab('ff')">Free Fire</button>
-        <button class="tbtn" id="tab-tiktok" onclick="setTab('tiktok')">TikTok Shop</button>
-    </div>
-    <input id="qInput" class="search" placeholder="Search packages..." oninput="renderStore()">
-    <div id="view"></div>
-</div>
-
-<div id="orderModal" class="modal" onclick="if(event.target.id==='orderModal')closeOrder()">
-    <div class="mbox">
-        <h3 id="omTitle"></h3>
-        <div class="price" id="omPrice"></div>
-        <p id="omMeta" style="color:#94a3b8;font-size:0.88rem;"></p>
-        <div class="row">
-            <a id="omTg" class="btn buy" target="_blank" rel="noopener noreferrer">Buy via Telegram</a>
-            <a id="omTikTok" class="btn tt" target="_blank" rel="noopener noreferrer" style="display:none;">Open in TikTok</a>
-            <button class="btn" style="background:#334155;color:#fff;" onclick="closeOrder()">Close</button>
+                <textarea id="generatedCodeBox" class="code-output" readonly placeholder="Click 'Generate Code' above to produce your clean, error-free index.html source code..."></textarea>
+            </div>
         </div>
     </div>
 </div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Safe Embedded Storefront Template (Prevents any syntax/line break issues) -->
+<script type="application/json" id="storeTemplateJson">"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>MERLIN MARKET \u2014 Official Storefront<\/title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n    <link href=\"https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap\" rel=\"stylesheet\">\n    <style>\n        :root {\n            --bg-void: #050508;\n            --bg-surface: #0c0d14;\n            --bg-card: #12141f;\n            --bg-card-hover: #181b2a;\n            --border-subtle: rgba(255, 255, 255, 0.08);\n            --border-glow: rgba(0, 245, 212, 0.35);\n            --accent-cyan: #00f5d4;\n            --accent-amber: #ffb703;\n            --accent-violet: #9b5de5;\n            --accent-crimson: #ff3366;\n            --text-primary: #f8fafc;\n            --text-secondary: #94a3b8;\n            --text-muted: #64748b;\n            --radius-xl: 24px;\n            --radius-lg: 18px;\n            --radius-md: 14px;\n        }\n\n        button, .cat-btn, .service-chip, .buy-btn, .tiktok-btn, .modal-btn, .faq-trigger {\n            touch-action: manipulation;\n            -webkit-appearance: none;\n            appearance: none;\n        }\n\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n            -webkit-tap-highlight-color: transparent;\n        }\n\n        body {\n            background-color: #020204;\n            background-image: \n                radial-gradient(circle at 15% 10%, rgba(0, 245, 212, 0.08) 0%, transparent 40%),\n                radial-gradient(circle at 85% 30%, rgba(155, 93, 229, 0.08) 0%, transparent 45%);\n            color: var(--text-primary);\n            font-family: 'Plus Jakarta Sans', sans-serif;\n            min-height: 100vh;\n            line-height: 1.5;\n        }\n\n        .app-shell {\n            max-width: 480px;\n            margin: 0 auto;\n            background: var(--bg-void);\n            min-height: 100vh;\n            border-left: 1px solid var(--border-subtle);\n            border-right: 1px solid var(--border-subtle);\n            padding-bottom: 60px;\n            position: relative;\n            overflow-x: hidden;\n        }\n\n        /* Top Glass Header */\n        .topbar {\n            position: sticky;\n            top: 0;\n            z-index: 50;\n            background: rgba(5, 5, 8, 0.82);\n            backdrop-filter: blur(20px);\n            -webkit-backdrop-filter: blur(20px);\n            border-bottom: 1px solid var(--border-subtle);\n            padding: 16px 20px;\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n        }\n\n        .brand-wrap {\n            display: flex;\n            align-items: center;\n            gap: 10px;\n            cursor: pointer;\n        }\n\n        .brand-mark {\n            width: 34px;\n            height: 34px;\n            border-radius: 10px;\n            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-family: 'Syne', sans-serif;\n            font-weight: 800;\n            font-size: 16px;\n            color: #050508;\n            box-shadow: 0 0 20px rgba(0, 245, 212, 0.3);\n        }\n\n        .brand-name {\n            font-family: 'Syne', sans-serif;\n            font-weight: 800;\n            font-size: 18px;\n            letter-spacing: 0.5px;\n            color: var(--text-primary);\n        }\n\n        .status-pill {\n            display: flex;\n            align-items: center;\n            gap: 6px;\n            background: rgba(0, 245, 212, 0.1);\n            border: 1px solid rgba(0, 245, 212, 0.25);\n            padding: 6px 12px;\n            border-radius: 999px;\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 10px;\n            font-weight: 700;\n            color: var(--accent-cyan);\n        }\n\n        .status-dot {\n            width: 6px;\n            height: 6px;\n            border-radius: 50%;\n            background: var(--accent-cyan);\n            box-shadow: 0 0 8px var(--accent-cyan);\n            animation: blink 1.8s infinite ease-in-out;\n        }\n\n        @keyframes blink {\n            0%, 100% { opacity: 1; transform: scale(1); }\n            50% { opacity: 0.4; transform: scale(0.8); }\n        }\n\n        /* Hero Showcase */\n        .hero-section {\n            padding: 28px 20px 20px;\n            position: relative;\n        }\n\n        .hero-kicker {\n            display: inline-flex;\n            align-items: center;\n            gap: 6px;\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 10px;\n            font-weight: 700;\n            text-transform: uppercase;\n            letter-spacing: 1.2px;\n            color: var(--accent-amber);\n            background: rgba(255, 183, 3, 0.1);\n            border: 1px solid rgba(255, 183, 3, 0.25);\n            padding: 5px 11px;\n            border-radius: 8px;\n            margin-bottom: 14px;\n        }\n\n        .hero-title {\n            font-family: 'Syne', sans-serif;\n            font-weight: 800;\n            font-size: 36px;\n            line-height: 1.02;\n            letter-spacing: -0.8px;\n            margin-bottom: 10px;\n        }\n\n        .hero-title .gradient-text {\n            background: linear-gradient(90deg, var(--accent-cyan) 0%, #72efdd 50%, var(--accent-violet) 100%);\n            -webkit-background-clip: text;\n            -webkit-text-fill-color: transparent;\n        }\n\n        .hero-sub {\n            font-size: 13px;\n            color: var(--text-secondary);\n            font-weight: 500;\n            margin-bottom: 20px;\n        }\n\n        /* Social Channels Row */\n        .community-bar {\n            display: grid;\n            grid-template-columns: 1fr 1fr;\n            gap: 10px;\n            margin-bottom: 20px;\n        }\n\n        .comm-btn {\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            gap: 8px;\n            padding: 12px 14px;\n            border-radius: var(--radius-md);\n            text-decoration: none;\n            font-size: 12px;\n            font-weight: 700;\n            transition: transform 0.2s ease, border-color 0.2s ease;\n        }\n\n        .comm-btn:active { transform: scale(0.97); }\n\n        .comm-btn.wa {\n            background: linear-gradient(145deg, rgba(37, 211, 102, 0.14), rgba(37, 211, 102, 0.04));\n            border: 1px solid rgba(37, 211, 102, 0.3);\n            color: #4ade80;\n        }\n\n        .comm-btn.tg {\n            background: linear-gradient(145deg, rgba(34, 158, 217, 0.16), rgba(34, 158, 217, 0.05));\n            border: 1px solid rgba(34, 158, 217, 0.35);\n            color: #38bdf8;\n        }\n\n        /* Payment Strip */\n        .payment-strip {\n            background: var(--bg-surface);\n            border: 1px solid var(--border-subtle);\n            border-radius: var(--radius-lg);\n            padding: 14px 16px;\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            gap: 12px;\n        }\n\n        .pay-left {\n            display: flex;\n            align-items: center;\n            gap: 12px;\n        }\n\n        .pay-icon-box {\n            width: 38px;\n            height: 38px;\n            border-radius: 11px;\n            background: rgba(0, 245, 212, 0.1);\n            border: 1px solid rgba(0, 245, 212, 0.2);\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-size: 18px;\n            flex-shrink: 0;\n        }\n\n        .pay-heading {\n            font-size: 12px;\n            font-weight: 800;\n            color: var(--text-primary);\n        }\n\n        .pay-sub {\n            font-size: 11px;\n            color: var(--text-secondary);\n            margin-top: 2px;\n        }\n\n        .verified-tag {\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 9px;\n            font-weight: 700;\n            color: var(--accent-cyan);\n            background: rgba(0, 245, 212, 0.08);\n            border: 1px solid rgba(0, 245, 212, 0.25);\n            padding: 5px 9px;\n            border-radius: 8px;\n            white-space: nowrap;\n        }\n\n        /* Category Navigation Hub */\n        .category-hub {\n            padding: 6px 20px 18px;\n        }\n\n        .hub-label {\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 10px;\n            font-weight: 700;\n            letter-spacing: 1px;\n            text-transform: uppercase;\n            color: var(--text-muted);\n            margin-bottom: 12px;\n        }\n\n        .cat-switcher {\n            display: grid;\n            grid-template-columns: repeat(2, 1fr);\n            gap: 10px;\n        }\n\n        .cat-btn {\n            background: var(--bg-surface);\n            border: 1px solid var(--border-subtle);\n            border-radius: var(--radius-lg);\n            padding: 14px 8px;\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            text-align: center;\n            gap: 9px;\n            cursor: pointer;\n            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);\n            position: relative;\n        }\n\n        .cat-btn:active { transform: scale(0.96); }\n\n        .cat-avatar {\n            width: 48px;\n            height: 48px;\n            border-radius: 14px;\n            overflow: hidden;\n            border: 2px solid rgba(255, 255, 255, 0.1);\n            background: #000;\n            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);\n            display: flex;\n            align-items: center;\n            justify-content: center;\n        }\n\n        .cat-avatar img {\n            width: 100%;\n            height: 100%;\n            object-fit: cover;\n            display: block;\n        }\n\n        .cat-avatar.mystery-avatar {\n            background: linear-gradient(135deg, rgba(255, 183, 3, 0.22), rgba(155, 93, 229, 0.25));\n            border-color: rgba(255, 183, 3, 0.4);\n            font-size: 24px;\n        }\n\n        .cat-title {\n            font-size: 11px;\n            font-weight: 800;\n            color: var(--text-secondary);\n            line-height: 1.2;\n        }\n\n        .cat-badge-mini {\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 9px;\n            color: var(--text-muted);\n        }\n\n        .cat-btn.active {\n            background: linear-gradient(180deg, rgba(0, 245, 212, 0.14) 0%, rgba(18, 20, 31, 0.95) 100%);\n            border-color: var(--accent-cyan);\n            box-shadow: 0 10px 25px -8px rgba(0, 245, 212, 0.35);\n        }\n\n        .cat-btn.active .cat-avatar {\n            border-color: var(--accent-cyan);\n        }\n\n        .cat-btn.active .cat-title {\n            color: var(--text-primary);\n        }\n\n        .cat-btn.active .cat-badge-mini {\n            color: var(--accent-cyan);\n        }\n\n        /* Search Bar */\n        .search-wrap {\n            padding: 0 20px 20px;\n        }\n\n        .search-field {\n            position: relative;\n            display: flex;\n            align-items: center;\n        }\n\n        .search-icon {\n            position: absolute;\n            left: 16px;\n            font-size: 14px;\n            opacity: 0.6;\n            pointer-events: none;\n        }\n\n        .search-input {\n            width: 100%;\n            background: var(--bg-surface);\n            border: 1px solid var(--border-subtle);\n            border-radius: var(--radius-md);\n            padding: 14px 16px 14px 42px;\n            color: var(--text-primary);\n            font-family: 'Plus Jakarta Sans', sans-serif;\n            font-size: 13px;\n            font-weight: 600;\n            outline: none;\n            transition: border-color 0.2s ease, box-shadow 0.2s ease;\n        }\n\n        .search-input::placeholder { color: var(--text-muted); }\n\n        .search-input:focus {\n            border-color: var(--accent-cyan);\n            box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.12);\n        }\n\n        /* Section Containers */\n        .view-panel {\n            padding: 0 20px;\n            animation: fadeSlide 0.3s ease;\n        }\n\n        @keyframes fadeSlide {\n            from { opacity: 0; transform: translateY(8px); }\n            to { opacity: 1; transform: translateY(0); }\n        }\n\n        .panel-header {\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            margin-bottom: 16px;\n            padding-bottom: 12px;\n            border-bottom: 1px solid var(--border-subtle);\n        }\n\n        .panel-header-left {\n            display: flex;\n            align-items: center;\n            gap: 12px;\n        }\n\n        .panel-logo {\n            width: 42px;\n            height: 42px;\n            border-radius: 12px;\n            object-fit: cover;\n            border: 1px solid var(--border-glow);\n        }\n\n        .panel-logo-emoji {\n            width: 42px;\n            height: 42px;\n            border-radius: 12px;\n            background: linear-gradient(135deg, rgba(255, 183, 3, 0.2), rgba(155, 93, 229, 0.25));\n            border: 1px solid rgba(255, 183, 3, 0.45);\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-size: 20px;\n            flex-shrink: 0;\n        }\n\n        .panel-title {\n            font-family: 'Syne', sans-serif;\n            font-size: 17px;\n            font-weight: 800;\n            color: var(--text-primary);\n        }\n\n        .panel-desc {\n            font-size: 11px;\n            color: var(--text-secondary);\n        }\n\n        /* Restock Banner */\n        .restock-banner {\n            background: linear-gradient(135deg, rgba(0, 245, 212, 0.14), rgba(18, 20, 31, 0.92));\n            border: 1px solid rgba(0, 245, 212, 0.32);\n            border-radius: var(--radius-lg);\n            padding: 16px;\n            margin-bottom: 20px;\n            display: flex;\n            align-items: flex-start;\n            gap: 12px;\n        }\n\n        .restock-banner.mystery-banner {\n            background: linear-gradient(135deg, rgba(255, 183, 3, 0.14), rgba(155, 93, 229, 0.14));\n            border: 1px solid rgba(255, 183, 3, 0.35);\n        }\n\n        .restock-icon {\n            font-size: 20px;\n            line-height: 1;\n            margin-top: 2px;\n        }\n\n        .restock-title {\n            font-size: 12px;\n            font-weight: 800;\n            color: var(--accent-cyan);\n            margin-bottom: 4px;\n        }\n\n        .restock-banner.mystery-banner .restock-title {\n            color: var(--accent-amber);\n        }\n\n        .restock-text {\n            font-size: 11.5px;\n            color: var(--text-secondary);\n            line-height: 1.45;\n        }\n\n        /* Sub-section Heading inside CPM */\n        .sub-section-head {\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            margin: 22px 0 14px;\n        }\n\n        .sub-section-title {\n            font-family: 'Syne', sans-serif;\n            font-size: 14px;\n            font-weight: 800;\n            color: var(--text-primary);\n            letter-spacing: 0.3px;\n        }\n\n        .sub-section-pill {\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 9px;\n            font-weight: 700;\n            color: var(--accent-cyan);\n            background: rgba(0, 245, 212, 0.1);\n            border: 1px solid rgba(0, 245, 212, 0.25);\n            padding: 4px 9px;\n            border-radius: 7px;\n        }\n\n        /* CPM Service Groups */\n        .service-group {\n            background: var(--bg-surface);\n            border: 1px solid var(--border-subtle);\n            border-radius: var(--radius-xl);\n            padding: 18px;\n            margin-bottom: 18px;\n        }\n\n        .group-head {\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            margin-bottom: 14px;\n        }\n\n        .group-title {\n            font-family: 'Syne', sans-serif;\n            font-size: 14px;\n            font-weight: 800;\n            color: var(--accent-cyan);\n            letter-spacing: 0.3px;\n        }\n\n        .group-tag {\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 9px;\n            font-weight: 700;\n            color: var(--text-muted);\n            background: rgba(255, 255, 255, 0.04);\n            padding: 4px 8px;\n            border-radius: 6px;\n        }\n\n        .service-chips {\n            display: grid;\n            grid-template-columns: 1fr 1fr;\n            gap: 10px;\n        }\n\n        .service-chip {\n            background: var(--bg-card);\n            border: 1px solid var(--border-subtle);\n            border-radius: var(--radius-md);\n            padding: 13px 12px;\n            display: flex;\n            align-items: center;\n            gap: 10px;\n            text-decoration: none;\n            color: var(--text-primary);\n            transition: all 0.2s ease;\n        }\n\n        .service-chip.full-span {\n            grid-column: span 2;\n            justify-content: center;\n        }\n\n        .service-chip:hover, .service-chip:active {\n            background: var(--bg-card-hover);\n            border-color: var(--accent-cyan);\n            transform: translateY(-2px);\n        }\n\n        .chip-emoji {\n            font-size: 18px;\n            flex-shrink: 0;\n        }\n\n        .chip-text {\n            font-size: 12px;\n            font-weight: 700;\n            line-height: 1.25;\n        }\n\n        .cpm-dm-cta {\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            gap: 10px;\n            width: 100%;\n            padding: 16px;\n            margin-top: 8px;\n            border-radius: var(--radius-lg);\n            background: linear-gradient(135deg, #229ED9, #0077b6);\n            color: #fff;\n            font-size: 13px;\n            font-weight: 800;\n            text-decoration: none;\n            box-shadow: 0 10px 24px -6px rgba(34, 158, 217, 0.45);\n            transition: transform 0.2s ease;\n        }\n\n        .cpm-dm-cta:active { transform: scale(0.98); }\n\n        /* Account Cards Grid */\n        .accounts-stack {\n            display: flex;\n            flex-direction: column;\n            gap: 18px;\n        }\n\n        .acc-card {\n            background: var(--bg-surface);\n            border: 1px solid var(--border-subtle);\n            border-radius: var(--radius-xl);\n            overflow: hidden;\n            transition: transform 0.25s ease, border-color 0.25s ease;\n        }\n\n        .acc-card:not(.sold-out):hover {\n            border-color: var(--border-glow);\n            transform: translateY(-2px);\n        }\n\n        .acc-media {\n            position: relative;\n            height: 210px;\n            background: #08090e;\n            overflow: hidden;\n        }\n\n        .acc-media img {\n            width: 100%;\n            height: 100%;\n            object-fit: cover;\n            transition: transform 0.4s ease;\n        }\n\n        .acc-media.mystery-cover {\n            background: radial-gradient(circle at 20% 20%, rgba(255, 183, 3, 0.28), transparent 55%),\n                        radial-gradient(circle at 80% 80%, rgba(155, 93, 229, 0.35), transparent 55%),\n                        linear-gradient(135deg, #0c0d18 0%, #19122c 100%);\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            justify-content: center;\n            text-align: center;\n            padding: 20px;\n        }\n\n        .mystery-center-icon {\n            font-size: 46px;\n            margin-bottom: 6px;\n            filter: drop-shadow(0 0 16px rgba(255, 183, 3, 0.55));\n        }\n\n        .mystery-center-title {\n            font-family: 'Syne', sans-serif;\n            font-size: 18px;\n            font-weight: 800;\n            letter-spacing: 0.6px;\n            color: var(--accent-amber);\n        }\n\n        .mystery-center-sub {\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 10px;\n            color: var(--text-secondary);\n            margin-top: 3px;\n        }\n\n        .acc-card.sold-out .acc-media img {\n            filter: grayscale(85%) brightness(0.45);\n        }\n\n        .acc-pill-left {\n            position: absolute;\n            top: 14px;\n            left: 14px;\n            background: rgba(5, 5, 8, 0.85);\n            backdrop-filter: blur(10px);\n            border: 1px solid rgba(255, 255, 255, 0.14);\n            padding: 6px 11px;\n            border-radius: 10px;\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 10px;\n            font-weight: 700;\n            color: var(--text-primary);\n        }\n\n        .acc-pill-right {\n            position: absolute;\n            top: 14px;\n            right: 14px;\n            padding: 6px 11px;\n            border-radius: 10px;\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 10px;\n            font-weight: 700;\n        }\n\n        .acc-pill-right.in-stock {\n            background: var(--accent-cyan);\n            color: #050508;\n        }\n\n        .acc-pill-right.low-stock {\n            background: var(--accent-amber);\n            color: #050508;\n        }\n\n        .acc-pill-right.sold-badge {\n            background: var(--accent-crimson);\n            color: #fff;\n            box-shadow: 0 4px 14px rgba(255, 51, 102, 0.45);\n        }\n\n        .sold-ribbon {\n            position: absolute;\n            inset: 0;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            background: rgba(5, 5, 8, 0.35);\n            pointer-events: none;\n        }\n\n        .sold-ribbon span {\n            font-family: 'Syne', sans-serif;\n            font-weight: 800;\n            font-size: 18px;\n            letter-spacing: 2px;\n            color: #fff;\n            background: rgba(255, 51, 102, 0.92);\n            padding: 8px 20px;\n            border-radius: 12px;\n            border: 1px solid rgba(255, 255, 255, 0.25);\n            transform: rotate(-4deg);\n            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);\n        }\n\n        .acc-body {\n            padding: 18px;\n        }\n\n        .acc-title {\n            font-family: 'Syne', sans-serif;\n            font-size: 16px;\n            font-weight: 800;\n            color: var(--text-primary);\n            margin-bottom: 6px;\n        }\n\n        .acc-meta {\n            font-size: 12.5px;\n            color: var(--text-secondary);\n            line-height: 1.45;\n            margin-bottom: 12px;\n        }\n\n        .acc-tags-row {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 6px;\n            margin-bottom: 14px;\n        }\n\n        .spec-chip {\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 9.5px;\n            font-weight: 700;\n            color: var(--text-primary);\n            background: rgba(255, 255, 255, 0.05);\n            border: 1px solid rgba(255, 255, 255, 0.1);\n            padding: 4px 8px;\n            border-radius: 7px;\n        }\n\n        .acc-stock-note {\n            display: inline-block;\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 10px;\n            font-weight: 700;\n            color: var(--accent-cyan);\n            background: rgba(0, 245, 212, 0.08);\n            border: 1px solid rgba(0, 245, 212, 0.2);\n            padding: 4px 10px;\n            border-radius: 8px;\n            margin-bottom: 14px;\n        }\n\n        /* View on TikTok Box */\n        .tiktok-box-wrap {\n            margin-bottom: 14px;\n        }\n\n        .tiktok-btn {\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            width: 100%;\n            padding: 11px 14px;\n            border-radius: 12px;\n            background: linear-gradient(135deg, rgba(255, 0, 80, 0.14), rgba(0, 242, 234, 0.12));\n            border: 1px solid rgba(0, 242, 234, 0.32);\n            color: var(--text-primary);\n            text-decoration: none;\n            font-size: 12px;\n            font-weight: 800;\n            cursor: pointer;\n            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;\n        }\n\n        .tiktok-btn:hover, .tiktok-btn:active {\n            border-color: #00f2ea;\n            background: linear-gradient(135deg, rgba(255, 0, 80, 0.22), rgba(0, 242, 234, 0.2));\n            transform: translateY(-1px);\n        }\n\n        .tiktok-btn.no-video {\n            background: rgba(255, 255, 255, 0.03);\n            border: 1px dashed rgba(255, 255, 255, 0.15);\n            color: var(--text-secondary);\n        }\n\n        .tiktok-btn-left {\n            display: flex;\n            align-items: center;\n            gap: 8px;\n        }\n\n        .tiktok-badge {\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 9.5px;\n            font-weight: 700;\n            padding: 3px 8px;\n            border-radius: 6px;\n            background: rgba(0, 242, 234, 0.15);\n            color: #00f2ea;\n            border: 1px solid rgba(0, 242, 234, 0.3);\n        }\n\n        .tiktok-btn.no-video .tiktok-badge {\n            background: rgba(255, 255, 255, 0.06);\n            color: var(--text-muted);\n            border-color: rgba(255, 255, 255, 0.1);\n        }\n\n        .acc-footer {\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            padding-top: 14px;\n            border-top: 1px solid var(--border-subtle);\n        }\n\n        .acc-price-label {\n            font-size: 10px;\n            color: var(--text-muted);\n            text-transform: uppercase;\n            letter-spacing: 0.6px;\n            font-weight: 700;\n        }\n\n        .acc-price {\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 20px;\n            font-weight: 700;\n            color: var(--accent-cyan);\n        }\n\n        .acc-card.sold-out .acc-price {\n            color: var(--text-muted);\n            text-decoration: line-through;\n        }\n\n        .buy-btn {\n            background: var(--accent-cyan);\n            color: #050508;\n            border: none;\n            border-radius: 12px;\n            padding: 12px 22px;\n            font-family: 'Plus Jakarta Sans', sans-serif;\n            font-size: 12px;\n            font-weight: 800;\n            cursor: pointer;\n            transition: transform 0.18s ease, box-shadow 0.18s ease;\n        }\n\n        .buy-btn:active { transform: scale(0.95); }\n\n        .buy-btn.mystery-btn {\n            background: linear-gradient(135deg, var(--accent-amber), #fb8500);\n            color: #050508;\n        }\n\n        .buy-btn.disabled {\n            background: rgba(255, 255, 255, 0.06);\n            color: var(--text-muted);\n            border: 1px solid var(--border-subtle);\n            cursor: not-allowed;\n        }\n\n        /* Sell Your Account Banner */\n        .sell-banner {\n            margin-top: 22px;\n            background: linear-gradient(135deg, rgba(155, 93, 229, 0.16), rgba(18, 20, 31, 0.95));\n            border: 1px solid rgba(155, 93, 229, 0.35);\n            border-radius: var(--radius-xl);\n            padding: 20px;\n        }\n\n        .sell-banner h3 {\n            font-family: 'Syne', sans-serif;\n            font-size: 15px;\n            font-weight: 800;\n            color: #d8b4fe;\n            margin-bottom: 6px;\n        }\n\n        .sell-banner p {\n            font-size: 12px;\n            color: var(--text-secondary);\n            margin-bottom: 14px;\n        }\n\n        /* Vendor Hub Section */\n        .section-block {\n            padding: 28px 20px 0;\n        }\n\n        .vendor-card {\n            background: linear-gradient(145deg, #131126 0%, #0d0f18 100%);\n            border: 1px solid rgba(155, 93, 229, 0.35);\n            border-radius: var(--radius-xl);\n            padding: 22px;\n            position: relative;\n            overflow: hidden;\n        }\n\n        .vendor-card h3 {\n            font-family: 'Syne', sans-serif;\n            font-size: 17px;\n            font-weight: 800;\n            color: var(--text-primary);\n            margin-bottom: 6px;\n        }\n\n        .vendor-card p {\n            font-size: 12.5px;\n            color: var(--text-secondary);\n            margin-bottom: 16px;\n        }\n\n        .action-pill-btn {\n            display: inline-flex;\n            align-items: center;\n            justify-content: center;\n            gap: 8px;\n            width: 100%;\n            padding: 14px 18px;\n            border-radius: var(--radius-md);\n            background: rgba(155, 93, 229, 0.2);\n            border: 1px solid rgba(155, 93, 229, 0.45);\n            color: #e9d5ff;\n            font-size: 12.5px;\n            font-weight: 800;\n            text-decoration: none;\n            transition: background 0.2s ease;\n        }\n\n        .action-pill-btn:hover { background: rgba(155, 93, 229, 0.3); }\n\n        /* Reviews & FAQ */\n        .block-heading {\n            font-family: 'Syne', sans-serif;\n            font-size: 16px;\n            font-weight: 800;\n            color: var(--text-primary);\n            margin-bottom: 14px;\n            display: flex;\n            align-items: center;\n            gap: 8px;\n        }\n\n        .reviews-list {\n            display: flex;\n            flex-direction: column;\n            gap: 12px;\n        }\n\n        .rev-item {\n            background: var(--bg-surface);\n            border: 1px solid var(--border-subtle);\n            border-radius: var(--radius-lg);\n            padding: 16px;\n        }\n\n        .rev-top {\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            margin-bottom: 8px;\n        }\n\n        .rev-user {\n            font-size: 13px;\n            font-weight: 800;\n            color: var(--text-primary);\n        }\n\n        .rev-stars {\n            color: var(--accent-amber);\n            font-size: 12px;\n            letter-spacing: 1px;\n        }\n\n        .rev-quote {\n            font-size: 12px;\n            color: var(--text-secondary);\n            line-height: 1.5;\n        }\n\n        .faq-list {\n            display: flex;\n            flex-direction: column;\n            gap: 10px;\n        }\n\n        .faq-box {\n            background: var(--bg-surface);\n            border: 1px solid var(--border-subtle);\n            border-radius: var(--radius-lg);\n            overflow: hidden;\n        }\n\n        .faq-trigger {\n            padding: 16px;\n            font-size: 12.5px;\n            font-weight: 700;\n            color: var(--text-primary);\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            gap: 12px;\n            cursor: pointer;\n        }\n\n        .faq-chevron {\n            color: var(--accent-cyan);\n            font-size: 11px;\n            transition: transform 0.25s ease;\n        }\n\n        .faq-content {\n            display: none;\n            padding: 0 16px 16px;\n            font-size: 12px;\n            color: var(--text-secondary);\n            line-height: 1.55;\n            border-top: 1px solid var(--border-subtle);\n            padding-top: 12px;\n        }\n\n        @media (max-width: 360px) {\n            .hero-title { font-size: 30px; }\n            .cat-switcher { gap: 8px; }\n            .cat-btn { padding: 11px 6px; }\n            .cat-avatar { width: 42px; height: 42px; }\n            .service-chips { grid-template-columns: 1fr; }\n            .service-chip.full-span { grid-column: span 1; }\n        }\n\n        @media (min-width: 640px) {\n            body { padding: 24px 16px; }\n            .app-shell {\n                max-width: 540px;\n                min-height: auto;\n                border-radius: 28px;\n                border: 1px solid var(--border-subtle);\n                box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);\n            }\n            .topbar { border-top-left-radius: 28px; border-top-right-radius: 28px; }\n        }\n\n        /* Checkout Modal */\n        .modal-backdrop {\n            position: fixed;\n            inset: 0;\n            background: rgba(2, 2, 5, 0.88);\n            backdrop-filter: blur(12px);\n            display: none;\n            align-items: center;\n            justify-content: center;\n            z-index: 200;\n            padding: 20px;\n        }\n\n        .modal-card {\n            background: var(--bg-card);\n            border: 1px solid rgba(255, 255, 255, 0.12);\n            border-radius: var(--radius-xl);\n            padding: 26px 22px;\n            width: 100%;\n            max-width: 380px;\n            text-align: center;\n            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);\n        }\n\n        .modal-title {\n            font-family: 'Syne', sans-serif;\n            font-size: 18px;\n            font-weight: 800;\n            color: var(--text-primary);\n            margin-bottom: 8px;\n        }\n\n        .modal-price {\n            font-family: 'JetBrains Mono', monospace;\n            font-size: 28px;\n            font-weight: 700;\n            color: var(--accent-cyan);\n            margin: 12px 0;\n        }\n\n        .modal-meta {\n            font-size: 12px;\n            color: var(--text-secondary);\n            margin-bottom: 16px;\n            line-height: 1.45;\n        }\n\n        .modal-tip {\n            background: rgba(0, 245, 212, 0.08);\n            border: 1px solid rgba(0, 245, 212, 0.25);\n            border-radius: 12px;\n            padding: 10px 12px;\n            font-size: 11px;\n            font-weight: 700;\n            color: var(--accent-cyan);\n            margin-bottom: 16px;\n        }\n\n        .modal-btn {\n            display: block;\n            width: 100%;\n            padding: 15px;\n            border-radius: 14px;\n            font-size: 13px;\n            font-weight: 800;\n            text-decoration: none;\n            border: none;\n            cursor: pointer;\n            margin-top: 10px;\n        }\n\n        .modal-btn.tg {\n            background: #229ED9;\n            color: #fff;\n        }\n\n        .modal-btn.tiktok {\n            background: linear-gradient(135deg, #ff0050, #00f2ea);\n            color: #050508;\n        }\n\n        .modal-btn.close {\n            background: rgba(255, 255, 255, 0.06);\n            color: var(--text-secondary);\n        }\n\n        .empty-state {\n            text-align: center;\n            padding: 36px 20px;\n            background: var(--bg-surface);\n            border: 1px solid var(--border-subtle);\n            border-radius: var(--radius-xl);\n            color: var(--text-secondary);\n            font-size: 13px;\n        }\n\n        /* Toast notification */\n        .toast-msg {\n            position: fixed;\n            bottom: 24px;\n            left: 50%;\n            transform: translateX(-50%) translateY(20px);\n            background: var(--bg-card);\n            border: 1px solid var(--accent-cyan);\n            color: var(--text-primary);\n            padding: 12px 18px;\n            border-radius: 12px;\n            font-size: 12px;\n            font-weight: 700;\n            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);\n            opacity: 0;\n            pointer-events: none;\n            transition: all 0.25s ease;\n            z-index: 300;\n            text-align: center;\n            max-width: 90%;\n        }\n\n        .toast-msg.show {\n            opacity: 1;\n            transform: translateX(-50%) translateY(0);\n        }\n    <\/style>\n<\/head>\n<body>\n\n<div class=\"app-shell\">\n    <!-- Top Header -->\n    <header class=\"topbar\">\n        <div class=\"brand-wrap\" onclick=\"switchTab('cpm')\">\n            <div class=\"brand-mark\">M<\/div>\n            <div class=\"brand-name\" id=\"siteLogo\">MERLIN STORE<\/div>\n        <\/div>\n        <div class=\"status-pill\">\n            <span class=\"status-dot\"><\/span>\n            <span>LIVE STORE<\/span>\n        <\/div>\n    <\/header>\n\n    <!-- Hero Section -->\n    <section class=\"hero-section\">\n        <div class=\"hero-kicker\">\u26a1 Verified Digital Marketplace<\/div>\n        <h1 class=\"hero-title\">MERLIN<br><span class=\"gradient-text\">MARKET<\/span><\/h1>\n        <p class=\"hero-sub\">Buy & Sell \u2022 CPM Accounts, Free Logs, Free Fire & TikTok \u2022 Trusted & Instant<\/p>\n\n        <div class=\"community-bar\">\n            <a class=\"comm-btn wa\" id=\"waChannelBtn\" href=\"https://whatsapp.com/channel/0029Vb93h7H7T8bZmcyaXB0U\" target=\"_blank\" rel=\"noopener noreferrer\">\n                <span>\ud83d\udcac<\/span> WhatsApp Channel\n            <\/a>\n            <a class=\"comm-btn tg\" id=\"tgChannelBtn\" href=\"https://t.me/merlin16098\" target=\"_blank\" rel=\"noopener noreferrer\">\n                <span>\u2708\ufe0f<\/span> Telegram Channel\n            <\/a>\n        <\/div>\n\n        <div class=\"payment-strip\">\n            <div class=\"pay-left\">\n                <div class=\"pay-icon-box\">\ud83d\udcb3<\/div>\n                <div>\n                    <div class=\"pay-heading\">Instant Payment Accepted<\/div>\n                    <div class=\"pay-sub\">Moniepoint Bank \u2022 PalmPay \u2022 Direct Transfer<\/div>\n                <\/div>\n            <\/div>\n            <div class=\"verified-tag\">SECURE<\/div>\n        <\/div>\n    <\/section>\n\n    <!-- Dedicated Category Navigation -->\n    <section class=\"category-hub\">\n        <div class=\"hub-label\">Select a Package / Category<\/div>\n        <div class=\"cat-switcher\">\n            <button class=\"cat-btn active\" id=\"cpmTab\" onclick=\"switchTab('cpm')\">\n                <div class=\"cat-avatar\">\n                    <img src=\"https://i.postimg.cc/xc3J94Ln/cpm-logo.png\" onerror=\"this.src='https://postimg.cc/xc3J94Ln'\" alt=\"CPM Logo\">\n                <\/div>\n                <div class=\"cat-title\">Car Parking Multiplayer<\/div>\n                <div class=\"cat-badge-mini\">Accounts & Mods<\/div>\n            <\/button>\n\n            <button class=\"cat-btn\" id=\"logsTab\" onclick=\"switchTab('logs')\">\n                <div class=\"cat-avatar mystery-avatar\">\ud83c\udfb2<\/div>\n                <div class=\"cat-title\">Free Logs<\/div>\n                <div class=\"cat-badge-mini\">\u20a61k Lucky CPM<\/div>\n            <\/button>\n\n            <button class=\"cat-btn\" id=\"ffTab\" onclick=\"switchTab('ff')\">\n                <div class=\"cat-avatar\">\n                    <img src=\"https://i.postimg.cc/0jzw7Zqx/IMG-0068.jpg\" alt=\"Free Fire Logo\">\n                <\/div>\n                <div class=\"cat-title\">Free Fire<\/div>\n                <div class=\"cat-badge-mini\">Accounts<\/div>\n            <\/button>\n\n            <button class=\"cat-btn\" id=\"tiktokTab\" onclick=\"switchTab('tiktok')\">\n                <div class=\"cat-avatar\">\n                    <img src=\"https://i.postimg.cc/wBzLnhDR/IMG-1317.jpg\" alt=\"TikTok Logo\">\n                <\/div>\n                <div class=\"cat-title\">TikTok Shop<\/div>\n                <div class=\"cat-badge-mini\">Accounts<\/div>\n            <\/button>\n        <\/div>\n    <\/section>\n\n    <!-- Search Bar -->\n    <div class=\"search-wrap\" id=\"searchWrap\">\n        <div class=\"search-field\">\n            <span class=\"search-icon\">\ud83d\udd0d<\/span>\n            <input type=\"text\" id=\"searchInput\" class=\"search-input\" placeholder=\"Search accounts, packages, or features...\" oninput=\"render()\">\n        <\/div>\n    <\/div>\n\n    <!-- Dynamic Category View Container -->\n    <main class=\"view-panel\" id=\"mainView\"><\/main>\n\n    <!-- Vendor Application Section -->\n    <section class=\"section-block\">\n        <div class=\"vendor-card\">\n            <h3>\ud83d\ude80 Want to Be a Vendor?<\/h3>\n            <p>Apply to sell your accounts & logs with Merlin. Fast approval & instant payouts!<\/p>\n            <a id=\"vendorTg\" class=\"action-pill-btn\" href=\"https://t.me/merlin162010?text=Hello%20Merlin,%20I%20want%20to%20apply%20as%20a%20vendor\" target=\"_blank\" rel=\"noopener noreferrer\">\n                \u2708\ufe0f Apply via Telegram\n            <\/a>\n        <\/div>\n    <\/section>\n\n    <!-- Buyer Reviews / Testimonials -->\n    <section class=\"section-block\">\n        <h2 class=\"block-heading\">\ud83d\udcac Buyer Reviews & Testimonials<\/h2>\n        <div class=\"reviews-list\">\n            <div class=\"rev-item\">\n                <div class=\"rev-top\">\n                    <span class=\"rev-user\">Tunde M.<\/span>\n                    <span class=\"rev-stars\">\u2605\u2605\u2605\u2605\u2605<\/span>\n                <\/div>\n                <p class=\"rev-quote\">\"Bought a Free Fire account and got details instantly after paying via Moniepoint. Super trusted plug!\"<\/p>\n            <\/div>\n            <div class=\"rev-item\">\n                <div class=\"rev-top\">\n                    <span class=\"rev-user\">Emeka F.<\/span>\n                    <span class=\"rev-stars\">\u2605\u2605\u2605\u2605\u2605<\/span>\n                <\/div>\n                <p class=\"rev-quote\">\"The TikTok fresh accounts work perfectly. Fast delivery and zero issues. Recommended!\"<\/p>\n            <\/div>\n            <div class=\"rev-item\">\n                <div class=\"rev-top\">\n                    <span class=\"rev-user\">David O.<\/span>\n                    <span class=\"rev-stars\">\u2605\u2605\u2605\u2605\u2605<\/span>\n                <\/div>\n                <p class=\"rev-quote\">\"Smooth transaction for my CPM account. Merlin is 100% legit.\"<\/p>\n            <\/div>\n        <\/div>\n    <\/section>\n\n    <!-- FAQ Section -->\n    <section class=\"section-block\">\n        <h2 class=\"block-heading\">\u2753 Frequently Asked Questions<\/h2>\n        <div class=\"faq-list\">\n            <div class=\"faq-box\">\n                <div class=\"faq-trigger\" onclick=\"toggleFaq(this)\">\n                    <span>How do I receive my account or unlock after payment?<\/span>\n                    <span class=\"faq-chevron\">\u25bc<\/span>\n                <\/div>\n                <div class=\"faq-content\">\n                    Once you click 'BUY NOW' or tap any CPM service, you'll be redirected to Telegram with your order message. Send proof of payment (Moniepoint/PalmPay), and you'll receive your login credentials or unlock service instantly!\n                <\/div>\n            <\/div>\n            <div class=\"faq-box\">\n                <div class=\"faq-trigger\" onclick=\"toggleFaq(this)\">\n                    <span>What is inside the \u20a61,000 Free Logs / Lucky CPM section?<\/span>\n                    <span class=\"faq-chevron\">\u25bc<\/span>\n                <\/div>\n                <div class=\"faq-content\">\n                    Free Logs are 5 random Car Parking Multiplayer accounts priced at just \u20a61,000 each! Every account is a surprise \u2014 lucky buyers can pull rare cars, high coins, W16 unlocks, or stacked cash.\n                <\/div>\n            <\/div>\n            <div class=\"faq-box\">\n                <div class=\"faq-trigger\" onclick=\"toggleFaq(this)\">\n                    <span>Are these accounts and services 100% safe and secure?<\/span>\n                    <span class=\"faq-chevron\">\u25bc<\/span>\n                <\/div>\n                <div class=\"faq-content\">\n                    Yes! All accounts and CPM unlocks on Merlin Market are verified, clean, and secure with full access transfer upon purchase.\n                <\/div>\n            <\/div>\n            <div class=\"faq-box\">\n                <div class=\"faq-trigger\" onclick=\"toggleFaq(this)\">\n                    <span>Can I sell my own gaming or social accounts here?<\/span>\n                    <span class=\"faq-chevron\">\u25bc<\/span>\n                <\/div>\n                <div class=\"faq-content\">\n                    Absolutely! Click the Telegram DM button in the 'Want to Sell' box or apply via Telegram as a vendor to get started with fast payouts.\n                <\/div>\n            <\/div>\n        <\/div>\n    <\/section>\n<\/div>\n\n<!-- Purchase Modal -->\n<div class=\"modal-backdrop\" id=\"modal\" onclick=\"if(event.target.id==='modal')closeM()\">\n    <div class=\"modal-card\">\n        <div class=\"modal-title\" id=\"mTitle\"><\/div>\n        <div class=\"modal-price\" id=\"mPrice\"><\/div>\n        <div class=\"modal-meta\" id=\"mMeta\"><\/div>\n        <div class=\"modal-tip\">\ud83d\udca1 Pay via Moniepoint Bank or PalmPay for instant delivery!<\/div>\n        <a id=\"mTiktokLink\" class=\"modal-btn tiktok\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:none;\">\ud83c\udfb5 View on TikTok<\/a>\n        <a id=\"tgLink\" class=\"modal-btn tg\" target=\"_blank\" rel=\"noopener noreferrer\">Buy via Telegram<\/a>\n        <button class=\"modal-btn close\" onclick=\"closeM()\">Cancel<\/button>\n    <\/div>\n<\/div>\n\n<!-- Toast Notification -->\n<div class=\"toast-msg\" id=\"toastMsg\"><\/div>\n\n<script>\n/* === MERLIN_DATA_START === */\nconst SITE_CONFIG = {\n    logo: \"MERLIN STORE\",\n    tgUser: \"merlin162010\",\n    waChan: \"https://whatsapp.com/channel/0029Vb93h7H7T8bZmcyaXB0U\",\n    tgChan: \"https://t.me/merlin16098\",\n    cpmBannerTitle: \"Bulk CPM Accounts Now In Stock!\",\n    cpmBannerText: \"46 cloned & stacked CPM accounts are live and ready for instant handover. Want to test your luck for \u20a61,000? Check the Free Logs tab!\",\n    logsBannerTitle: \"Mystery Box Rules \u2022 Anything Can Drop!\",\n    logsBannerText: \"Only 5 random Car Parking Multiplayer logs available at \u20a61,000 each. Every log is picked at random \u2014 lucky buyers can hit rare cars, huge coins, W16 engines, or stacked cash!\",\n    logos: {\n        cpm: \"https://i.postimg.cc/xc3J94Ln/cpm-logo.png\",\n        cpmFallback: \"https://postimg.cc/xc3J94Ln\",\n        ff: \"https://i.postimg.cc/0jzw7Zqx/IMG-0068.jpg\",\n        tiktok: \"https://i.postimg.cc/wBzLnhDR/IMG-1317.jpg\"\n    }\n};\n\nconst CPM_SERVICES = [\n    {\n        group: \"Car & Performance Unlocks\",\n        tag: \"IN-GAME MODS\",\n        items: [\n            { icon: \"\ud83d\udcef\", name: \"All horns\" },\n            { icon: \"\ud83d\ude80\", name: \"W16 engine\" },\n            { icon: \"\ud83d\udca8\", name: \"All smoke\" },\n            { icon: \"\ud83d\udee1\ufe0f\", name: \"No damage\" },\n            { icon: \"\u26fd\", name: \"Infinite fuel\" },\n            { icon: \"\ud83d\ude0e\", name: \"All emotes\" }\n        ]\n    },\n    {\n        group: \"Account Management & Repairs\",\n        tag: \"ACCOUNT SERVICES\",\n        items: [\n            { icon: \"\ud83d\udce7\", name: \"Changing of email\" },\n            { icon: \"\ud83d\udd12\", name: \"Changing of passwords\" },\n            { icon: \"\u270f\ufe0f\", name: \"Changing of name\" },\n            { icon: \"\ud83c\udd94\", name: \"Changing of ID\" },\n            { icon: \"\ud83d\udee0\ufe0f\", name: \"Fixing of bug accounts\" },\n            { icon: \"\ud83d\udc64\", name: \"Creating of new account\" }\n        ]\n    },\n    {\n        group: \"Currency, Levels & Ranks\",\n        tag: \"BOOST PACKAGES\",\n        items: [\n            { icon: \"\ud83d\udcb5\", name: \"50M\" },\n            { icon: \"\ud83d\udc8e\", name: \"500K\" },\n            { icon: \"\ud83d\udcb5\", name: \"Custom money\" },\n            { icon: \"\ud83d\udc8e\", name: \"Custom coins\" },\n            { icon: \"\ud83d\udc8e\", name: \"100 coins\", full: true },\n            { icon: \"\ud83d\ude97\", name: \"Unlock levels\" },\n            { icon: \"\ud83d\ude97\", name: \"Reset levels\" },\n            { icon: \"\ud83d\udc51\", name: \"King rank\" },\n            { icon: \"\ud83d\udc51\", name: \"Max rank\" }\n        ]\n    }\n];\n\nconst PRODUCTS = [\n    {\n        t: \"cpm\",\n        title: \"CPM Package 1 \u2022 185+ Premium Cars\",\n        meta: \"$50,000,000 Cash \u2022 500,000 Coins \u2022 W16 Engine \u2022 No Dmg \u2022 Custom Smoke & Wheels \u2022 Horns \u2022 Unlimited Fuel \u2022 All Houses & Rank\",\n        tags: [\"185+ Cars\", \"$50M Cash\", \"500K Coins\", \"W16 & All Houses\", \"Instant Delivery\"],\n        price: 2000,\n        stock: 20,\n        soldOut: false,\n        img: \"https://i.postimg.cc/0Q2z9QbC/IMG-1350.jpg\",\n        badge: \"CPM PACKAGE 1\",\n        tiktokUrl: \"\"\n    },\n    {\n        t: \"cpm\",\n        title: \"CPM Package 2 \u2022 238+ Premium Cars\",\n        meta: \"$50,000,000 Cash \u2022 27,545 Coins \u2022 109 Levels Done \u2022 149 Wheels \u2022 301 Animations \u2022 W16 \u2022 No Dmg \u2022 Fuel \u2022 Houses & Rank\",\n        tags: [\"238+ Cars\", \"$50M Cash\", \"149 Wheels\", \"301 Anims\", \"109 Levels\"],\n        price: 5000,\n        stock: 6,\n        soldOut: false,\n        img: \"https://i.postimg.cc/RVfKsWfn/IMG-1352.jpg\",\n        badge: \"CPM PACKAGE 2\",\n        tiktokUrl: \"\"\n    },\n    {\n        t: \"cpm\",\n        title: \"CPM Package 3 \u2022 236+ Premium Cars\",\n        meta: \"$50,000,000 Cash \u2022 500,000 Coins \u2022 109 Levels Done \u2022 112 Wheels \u2022 63 Animations \u2022 W16 \u2022 No Dmg \u2022 Fuel \u2022 Houses & Rank\",\n        tags: [\"236+ Cars\", \"$50M Cash\", \"500K Coins\", \"112 Wheels\", \"109 Levels\"],\n        price: 4000,\n        stock: 20,\n        soldOut: false,\n        img: \"https://i.postimg.cc/63yGdqtQ/IMG-1354.jpg\",\n        badge: \"CPM PACKAGE 3\",\n        tiktokUrl: \"\"\n    },\n    {\n        t: \"logs\",\n        title: \"Random CPM Mystery Log (Lucky Drop)\",\n        meta: \"1x Random Car Parking Multiplayer Account \u2022 Could contain rare cars, high coins, W16, or stacked cash for the lucky ones!\",\n        tags: [\"Random Stats\", \"Mystery Cars & Coins\", \"5 Logs Only\", \"Instant Handover\"],\n        price: 1000,\n        stock: 5,\n        soldOut: false,\n        isMystery: true,\n        badge: \"FREE LOGS \u2022 \u20a61K\",\n        tiktokUrl: \"\"\n    },\n    {\n        t: \"ff\",\n        title: \"Almost Prime 3 Free Fire Account\",\n        meta: \"Almost Prime 3 \u2022 1 Evo Weapon \u2022 Clean & Ready\",\n        tags: [],\n        price: 3000,\n        stock: 1,\n        soldOut: false,\n        img: \"https://i.postimg.cc/ncVtpdn7/IMG-1046.jpg\",\n        badge: \"FREE FIRE\",\n        tiktokUrl: \"\"\n    },\n    {\n        t: \"ff\",\n        title: \"Prime 2 Free Fire Account\",\n        meta: \"Prime 2 (Dropped to Prime 1) \u2022 Sharp Gun Skins & Emotes\",\n        tags: [],\n        price: 2000,\n        stock: 0,\n        soldOut: true,\n        img: \"https://i.postimg.cc/2SVRBVbb/IMG-1043.jpg\",\n        badge: \"FREE FIRE\",\n        tiktokUrl: \"\"\n    },\n    {\n        t: \"ff\",\n        title: \"Old 2 Years Badge Account\",\n        meta: \"No evo guns \u2022 1 entrance emote \u2022 Old gun skins \u2022 Prime 3 (Top up once)\",\n        tags: [],\n        price: 2000,\n        stock: 0,\n        soldOut: true,\n        img: \"https://i.postimg.cc/DZKFqNjd/IMG-0806.jpg\",\n        badge: \"FREE FIRE\",\n        tiktokUrl: \"\"\n    },\n    {\n        t: \"ff\",\n        title: \"Dope Prime 4 Account\",\n        meta: \"1 Evo AK47 Lvl 4 \u2022 Sharp Vaults \u2022 Sharp Gun Skins \u2022 \u20a615-10k Neg\",\n        tags: [],\n        price: 15000,\n        stock: 1,\n        soldOut: false,\n        img: \"https://i.postimg.cc/RhSBYHzK/IMG-0736.jpg\",\n        badge: \"FREE FIRE\",\n        tiktokUrl: \"\"\n    },\n    {\n        t: \"tiktok\",\n        title: \"Fresh TikTok Account (Any Country)\",\n        meta: \"0 Followers \u2022 0 Likes \u2022 0 Following \u2022 Cloned & Bulk Available\",\n        tags: [],\n        price: 1000,\n        stock: 25,\n        soldOut: false,\n        img: \"https://i.postimg.cc/wBzLnhDR/IMG-1317.jpg\",\n        badge: \"TIKTOK\",\n        tiktokUrl: \"\"\n    },\n    {\n        t: \"tiktok\",\n        title: \"Foreign TikTok Account\",\n        meta: \"Foreign acct \u2022 No outstanding issues \u2022 Benefits unlocked\",\n        tags: [],\n        price: 15000,\n        stock: 0,\n        soldOut: true,\n        img: \"https://i.postimg.cc/15zScwHk/IMG-0742.jpg\",\n        badge: \"TIKTOK\",\n        tiktokUrl: \"\"\n    },\n    {\n        t: \"tiktok\",\n        title: \"Nigerian Gaming TikTok Account\",\n        meta: \"High quality gaming acct \u2022 All benefits unlocked \u2022 Live access unlocked\",\n        tags: [],\n        price: 10000,\n        stock: 0,\n        soldOut: true,\n        img: \"https://i.postimg.cc/zGs1rM12/IMG-0747.jpg\",\n        badge: \"TIKTOK\",\n        tiktokUrl: \"\"\n    }\n];\n/* === MERLIN_DATA_END === */\n\nlet current = \"cpm\";\n\nfunction escHtml(str) {\n    return String(str == null ? \"\" : str)\n        .replace(/&/g, \"&amp;\")\n        .replace(/<\/g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&#39;\");\n}\n\nfunction showToast(text) {\n    const el = document.getElementById('toastMsg');\n    el.innerText = text;\n    el.classList.add('show');\n    clearTimeout(window._toastTimer);\n    window._toastTimer = setTimeout(() => {\n        el.classList.remove('show');\n    }, 2800);\n}\n\nfunction normalizeUrl(url) {\n    const raw = String(url || \"\").trim();\n    if (!raw) return \"\";\n    if (/^https?:\\/\\//i.test(raw)) return raw;\n    return \"https://\" + raw;\n}\n\nfunction applyConfig() {\n    document.getElementById('siteLogo').innerText = SITE_CONFIG.logo || \"MERLIN STORE\";\n    document.getElementById('waChannelBtn').href = SITE_CONFIG.waChan || \"#\";\n    document.getElementById('tgChannelBtn').href = SITE_CONFIG.tgChan || \"https://t.me/merlin16098\";\n    document.getElementById('vendorTg').href = `https://t.me/${SITE_CONFIG.tgUser}?text=${encodeURIComponent(\"Hello Merlin, I want to apply as a vendor\")}`;\n}\n\nfunction switchTab(tab) {\n    current = tab;\n    document.getElementById('cpmTab').className = tab === 'cpm' ? 'cat-btn active' : 'cat-btn';\n    document.getElementById('logsTab').className = tab === 'logs' ? 'cat-btn active' : 'cat-btn';\n    document.getElementById('ffTab').className = tab === 'ff' ? 'cat-btn active' : 'cat-btn';\n    document.getElementById('tiktokTab').className = tab === 'tiktok' ? 'cat-btn active' : 'cat-btn';\n    document.getElementById('searchInput').value = '';\n    render();\n}\n\nfunction getTgServiceLink(serviceName) {\n    const msg = `Hello Merlin, I want to unlock/request CPM service: ${serviceName}`;\n    return `https://t.me/${SITE_CONFIG.tgUser}?text=${encodeURIComponent(msg)}`;\n}\n\nfunction buildProductCardHtml(p) {\n    const realIndex = PRODUCTS.indexOf(p);\n    const isSold = p.soldOut === true || Number(p.stock) <= 0;\n    const stockNum = Number(p.stock) || 0;\n    const priceNum = Number(p.price) || 0;\n\n    const stockBadge = isSold\n        ? `<div class=\"acc-pill-right sold-badge\">SOLD OUT<\/div>`\n        : `<div class=\"acc-pill-right ${stockNum <= 6 ? 'low-stock' : 'in-stock'}\">\ud83d\udce6 ${stockNum} PCS<\/div>`;\n\n    const stockNote = (!isSold && stockNum > 1)\n        ? `<div class=\"acc-stock-note\">Bulk Stock \u2022 ${stockNum} accounts ready<\/div>`\n        : '';\n\n    const tagsHtml = (Array.isArray(p.tags) && p.tags.length)\n        ? `<div class=\"acc-tags-row\">${p.tags.map(tag => `<span class=\"spec-chip\">${escHtml(tag)}<\/span>`).join('')}<\/div>`\n        : '';\n\n    const cleanTiktok = normalizeUrl(p.tiktokUrl);\n    const tiktokBoxHtml = cleanTiktok\n        ? `<div class=\"tiktok-box-wrap\">\n                <a class=\"tiktok-btn\" href=\"${escHtml(cleanTiktok)}\" target=\"_blank\" rel=\"noopener noreferrer\">\n                    <span class=\"tiktok-btn-left\"><span>\ud83c\udfb5<\/span> <span>View on TikTok<\/span><\/span>\n                    <span class=\"tiktok-badge\">OPEN VIDEO \u2197<\/span>\n                <\/a>\n           <\/div>`\n        : `<div class=\"tiktok-box-wrap\">\n                <button type=\"button\" class=\"tiktok-btn no-video\" onclick=\"showToast('TikTok showcase video for this package will be uploaded soon!')\">\n                    <span class=\"tiktok-btn-left\"><span>\ud83c\udfb5<\/span> <span>View on TikTok<\/span><\/span>\n                    <span class=\"tiktok-badge\">VIDEO SOON<\/span>\n                <\/button>\n           <\/div>`;\n\n    const actionBtn = isSold\n        ? `<button class=\"buy-btn disabled\" disabled>SOLD OUT<\/button>`\n        : `<button class=\"buy-btn ${p.isMystery ? 'mystery-btn' : ''}\" onclick=\"openBuy(${realIndex})\">${p.isMystery ? 'TRY LUCK \u2022 BUY' : 'BUY NOW'}<\/button>`;\n\n    const mediaContent = p.isMystery\n        ? `<div class=\"acc-media mystery-cover\">\n                <div class=\"mystery-center-icon\">\ud83c\udfb2<\/div>\n                <div class=\"mystery-center-title\">LUCKY CPM DROP<\/div>\n                <div class=\"mystery-center-sub\">RANDOM CARS \u2022 COINS \u2022 CASH \u2022 W16<\/div>\n                <div class=\"acc-pill-left\">${escHtml(p.badge || 'FREE LOGS')}<\/div>\n                ${stockBadge}\n           <\/div>`\n        : `<div class=\"acc-media\">\n                <img src=\"${escHtml(p.img)}\" onerror=\"this.src='https://via.placeholder.com/500x300?text=MERLIN+MARKET'\" alt=\"${escHtml(p.title)}\">\n                <div class=\"acc-pill-left\">${escHtml(p.badge || p.t.toUpperCase())}<\/div>\n                ${stockBadge}\n                ${isSold ? `<div class=\"sold-ribbon\"><span>SOLD OUT<\/span><\/div>` : ''}\n           <\/div>`;\n\n    return `\n        <article class=\"acc-card ${isSold ? 'sold-out' : ''}\">\n            ${mediaContent}\n            <div class=\"acc-body\">\n                <h3 class=\"acc-title\">${escHtml(p.title)}<\/h3>\n                <p class=\"acc-meta\">${escHtml(p.meta)}<\/p>\n                ${tagsHtml}\n                ${stockNote}\n                ${tiktokBoxHtml}\n                <div class=\"acc-footer\">\n                    <div>\n                        <div class=\"acc-price-label\">Price<\/div>\n                        <div class=\"acc-price\">\u20a6${priceNum.toLocaleString()}<\/div>\n                    <\/div>\n                    ${actionBtn}\n                <\/div>\n            <\/div>\n        <\/article>\n    `;\n}\n\nfunction renderCPM(query) {\n    const cpmAccounts = PRODUCTS.filter(p => {\n        if (p.t !== 'cpm') return false;\n        if (!query) return true;\n        return (p.title || \"\").toLowerCase().includes(query) || (p.meta || \"\").toLowerCase().includes(query);\n    });\n\n    const accountsHtml = cpmAccounts.length\n        ? `<div class=\"accounts-stack\">${cpmAccounts.map(p => buildProductCardHtml(p)).join('')}<\/div>`\n        : '';\n\n    const filteredGroups = CPM_SERVICES.map(g => {\n        const items = query\n            ? g.items.filter(it => it.name.toLowerCase().includes(query) || g.group.toLowerCase().includes(query))\n            : g.items;\n        return { ...g, items };\n    }).filter(g => g.items.length > 0);\n\n    const groupsHtml = filteredGroups.length\n        ? filteredGroups.map(g => `\n            <div class=\"service-group\">\n                <div class=\"group-head\">\n                    <div class=\"group-title\">${escHtml(g.group)}<\/div>\n                    <div class=\"group-tag\">${escHtml(g.tag)}<\/div>\n                <\/div>\n                <div class=\"service-chips\">\n                    ${g.items.map(item => `\n                        <a class=\"service-chip ${item.full ? 'full-span' : ''}\" href=\"${getTgServiceLink(item.name)}\" target=\"_blank\" rel=\"noopener noreferrer\">\n                            <span class=\"chip-emoji\">${escHtml(item.icon)}<\/span>\n                            <span class=\"chip-text\">${escHtml(item.name)}<\/span>\n                        <\/a>\n                    `).join('')}\n                <\/div>\n            <\/div>\n        `).join('')\n        : '';\n\n    const noResults = (!accountsHtml && !groupsHtml)\n        ? `<div class=\"empty-state\">No CPM package or unlock service matched \"${escHtml(query)}\".<\/div>`\n        : '';\n\n    const directDm = `https://t.me/${SITE_CONFIG.tgUser}?text=${encodeURIComponent(\"Hello Merlin, I want to unlock something on my Car Parking Multiplayer account\")}`;\n\n    return `\n        <div class=\"panel-header\">\n            <div class=\"panel-header-left\">\n                <img class=\"panel-logo\" src=\"${escHtml(SITE_CONFIG.logos.cpm)}\" onerror=\"this.src='${escHtml(SITE_CONFIG.logos.cpmFallback)}'\" alt=\"CPM\">\n                <div>\n                    <div class=\"panel-title\">Car Parking Multiplayer<\/div>\n                    <div class=\"panel-desc\">Bulk Ready Accounts & Custom Unlocks<\/div>\n                <\/div>\n            <\/div>\n        <\/div>\n\n        <div class=\"restock-banner\">\n            <div class=\"restock-icon\">\ud83d\udd25<\/div>\n            <div>\n                <div class=\"restock-title\">${escHtml(SITE_CONFIG.cpmBannerTitle || 'Bulk CPM Accounts Now In Stock!')}<\/div>\n                <div class=\"restock-text\">${escHtml(SITE_CONFIG.cpmBannerText || '')}<\/div>\n            <\/div>\n        <\/div>\n\n        ${accountsHtml ? `\n            <div class=\"sub-section-head\">\n                <div class=\"sub-section-title\">\ud83c\udfce\ufe0f Ready-Made CPM Packages<\/div>\n                <div class=\"sub-section-pill\">INSTANT DELIVERY<\/div>\n            <\/div>\n            ${accountsHtml}\n        ` : ''}\n\n        ${groupsHtml ? `\n            <div class=\"sub-section-head\">\n                <div class=\"sub-section-title\">\ud83d\udee0\ufe0f Custom Account Unlocks & Mods<\/div>\n                <div class=\"sub-section-pill\">TAP TO ORDER<\/div>\n            <\/div>\n            ${groupsHtml}\n        ` : ''}\n\n        ${noResults}\n\n        <a class=\"cpm-dm-cta\" href=\"${directDm}\" target=\"_blank\" rel=\"noopener noreferrer\">\n            <span>\u2708\ufe0f<\/span> Message Merlin Privately on Telegram\n        <\/a>\n    `;\n}\n\nfunction renderLogs(query) {\n    const list = PRODUCTS.filter(p => {\n        if (p.t !== 'logs') return false;\n        if (!query) return true;\n        return (p.title || \"\").toLowerCase().includes(query) || (p.meta || \"\").toLowerCase().includes(query);\n    });\n\n    const cardsHtml = list.length\n        ? `<div class=\"accounts-stack\">${list.map(p => buildProductCardHtml(p)).join('')}<\/div>`\n        : `<div class=\"empty-state\">No Free Logs matched \"${escHtml(query)}\".<\/div>`;\n\n    return `\n        <div class=\"panel-header\">\n            <div class=\"panel-header-left\">\n                <div class=\"panel-logo-emoji\">\ud83c\udfb2<\/div>\n                <div>\n                    <div class=\"panel-title\">Free Logs \u2022 Lucky CPM Drops<\/div>\n                    <div class=\"panel-desc\">5 Random CPM Accounts \u2022 Just \u20a61,000 Each<\/div>\n                <\/div>\n            <\/div>\n        <\/div>\n\n        <div class=\"restock-banner mystery-banner\">\n            <div class=\"restock-icon\">\ud83c\udf40<\/div>\n            <div>\n                <div class=\"restock-title\">${escHtml(SITE_CONFIG.logsBannerTitle || 'Mystery Box Rules \u2022 Anything Can Drop!')}<\/div>\n                <div class=\"restock-text\">${escHtml(SITE_CONFIG.logsBannerText || '')}<\/div>\n            <\/div>\n        <\/div>\n\n        ${cardsHtml}\n    `;\n}\n\nfunction renderProducts(tab, query) {\n    const isFF = tab === 'ff';\n    const title = isFF ? 'Free Fire Accounts' : 'TikTok Shop Accounts';\n    const desc = isFF ? 'Verified Free Fire IDs with instant handover' : 'Fresh, Foreign & Gaming TikTok accounts';\n    const logo = isFF ? SITE_CONFIG.logos.ff : SITE_CONFIG.logos.tiktok;\n\n    const list = PRODUCTS.filter(p => {\n        if (p.t !== tab) return false;\n        if (!query) return true;\n        return (p.title || \"\").toLowerCase().includes(query) || (p.meta || \"\").toLowerCase().includes(query);\n    });\n\n    const cardsHtml = list.length\n        ? `<div class=\"accounts-stack\">${list.map(p => buildProductCardHtml(p)).join('')}<\/div>`\n        : `<div class=\"empty-state\">No accounts matched \"${escHtml(query)}\" in ${title}.<\/div>`;\n\n    const sellMsg = encodeURIComponent(`Hello Merlin, I want to sell my ${isFF ? 'Free Fire' : 'TikTok'} account`);\n\n    return `\n        <div class=\"panel-header\">\n            <div class=\"panel-header-left\">\n                <img class=\"panel-logo\" src=\"${escHtml(logo)}\" alt=\"${title}\">\n                <div>\n                    <div class=\"panel-title\">${title}<\/div>\n                    <div class=\"panel-desc\">${desc}<\/div>\n                <\/div>\n            <\/div>\n        <\/div>\n\n        ${cardsHtml}\n\n        <div class=\"sell-banner\">\n            <h3>\ud83d\udcb0 Want to Sell Your Account?<\/h3>\n            <p>Have accounts to sell? DM Merlin now, fast payment! We buy at high prices.<\/p>\n            <a class=\"action-pill-btn\" href=\"https://t.me/${SITE_CONFIG.tgUser}?text=${sellMsg}\" target=\"_blank\" rel=\"noopener noreferrer\">\n                \u2708\ufe0f Telegram DM to Sell\n            <\/a>\n        <\/div>\n    `;\n}\n\nfunction render() {\n    const query = document.getElementById('searchInput').value.trim().toLowerCase();\n    const view = document.getElementById('mainView');\n    if (current === 'cpm') {\n        view.innerHTML = renderCPM(query);\n    } else if (current === 'logs') {\n        view.innerHTML = renderLogs(query);\n    } else {\n        view.innerHTML = renderProducts(current, query);\n    }\n}\n\nfunction toggleFaq(el) {\n    const ans = el.nextElementSibling;\n    const arrow = el.querySelector('.faq-chevron');\n    const isOpen = ans.style.display === 'block';\n    ans.style.display = isOpen ? 'none' : 'block';\n    arrow.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';\n}\n\nfunction openBuy(i) {\n    const p = PRODUCTS[i];\n    if (!p || p.soldOut) return;\n    const priceNum = Number(p.price) || 0;\n    const stockNum = Number(p.stock) || 0;\n    document.getElementById('mTitle').innerText = p.title;\n    document.getElementById('mPrice').innerText = \"\u20a6\" + priceNum.toLocaleString();\n    document.getElementById('mMeta').innerText = p.meta + (stockNum > 1 ? \" \u2022 Stock: \" + stockNum + \" pcs\" : \"\");\n\n    const cleanTiktok = normalizeUrl(p.tiktokUrl);\n    const mTiktokBtn = document.getElementById('mTiktokLink');\n    if (cleanTiktok) {\n        mTiktokBtn.href = cleanTiktok;\n        mTiktokBtn.style.display = 'block';\n    } else {\n        mTiktokBtn.style.display = 'none';\n    }\n\n    const msg = encodeURIComponent(\"Hello Merlin, I want to buy:\n\" + p.title + \"\nPrice: \u20a6\" + priceNum.toLocaleString() + \"\n\" + p.meta + \"\n(Payment via Moniepoint/PalmPay)\");\n    document.getElementById('tgLink').href = `https://t.me/${SITE_CONFIG.tgUser}?text=${msg}`;\n    document.getElementById('modal').style.display = 'flex';\n}\n\nfunction closeM() {\n    document.getElementById('modal').style.display = 'none';\n}\n\nwindow.switchTab = switchTab;\nwindow.toggleFaq = toggleFaq;\nwindow.openBuy = openBuy;\nwindow.closeM = closeM;\nwindow.render = render;\nwindow.showToast = showToast;\n\nif (document.readyState === 'loading') {\n    document.addEventListener('DOMContentLoaded', () => {\n        applyConfig();\n        render();\n    });\n} else {\n    applyConfig();\n    render();\n}\n<\/script>\n\n<\/body>\n<\/html>"</script>
 
 <script>
-/*__DATA_START__*/
-const STORE_DATA = {
-  "config": {
-    "logo": "MERLIN STORE",
-    "tgUser": "merlin162010",
-    "waChan": "https://whatsapp.com/channel/0029Vb93h7H7T8bZmcyaXB0U",
-    "tgChan": "https://t.me/merlinroom",
-    "defaultTikTokUrl": ""
-  },
-  "products": [],
-  "services": [
-    { "group": "Car & Performance Unlocks", "items": ["All horns", "W16 engine", "All smoke", "No damage", "Infinite fuel", "All emotes"] },
-    { "group": "Account Management", "items": ["Changing of email", "Changing of passwords", "Changing of name", "Changing of ID", "Fixing of bug accounts", "Creating of new account"] },
-    { "group": "Currency, Levels & Ranks", "items": ["50M", "500K", "Custom money", "Custom coins", "100 coins", "Unlock levels", "Reset levels", "King rank", "Max rank"] }
-  ]
-};
-/*__DATA_END__*/
+const STORAGE_KEY = "merlin_store_admin_state_v2";
+const PASS_KEY = "merlin_store_admin_pass_v2";
+const DEFAULT_PASS = "merlin16098";
 
-let activeTab = "cpm";
+const STORE_TEMPLATE = JSON.parse(document.getElementById("storeTemplateJson").textContent);
 
-function esc(s) {
-    return String(s == null ? "" : s)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-}
-
-function normalizeTikTok(url) {
-    const raw = String(url || "").trim() || String(STORE_DATA.config.defaultTikTokUrl || "").trim();
-    if (!raw) return "";
-    return /^https?:\/\//i.test(raw) ? raw : ("https://" + raw.replace(/^\/+/, ""));
-}
-
-function setTab(tab) {
-    activeTab = tab;
-    ["cpm", "logs", "ff", "tiktok"].forEach(t => {
-        document.getElementById("tab-" + t).className = (t === tab) ? "tbtn active" : "tbtn";
-    });
-    renderStore();
-}
-
-function renderStore() {
-    const cfg = STORE_DATA.config;
-    document.getElementById("brandTitle").textContent = cfg.logo || "MERLIN STORE";
-    document.getElementById("waLink").href = cfg.waChan || "#";
-    document.getElementById("tgChanLink").href = cfg.tgChan || "#";
-
-    const q = document.getElementById("qInput").value.trim().toLowerCase();
-    const list = (STORE_DATA.products || []).map((p, idx) => ({ p, idx })).filter(({ p }) => {
-        if (p.t !== activeTab) return false;
-        if (!q) return true;
-        return (p.title || "").toLowerCase().includes(q) || (p.meta || "").toLowerCase().includes(q);
-    });
-
-    let html = list.map(({ p, idx }) => {
-        const sold = p.soldOut === true || Number(p.stock) <= 0;
-        const tt = normalizeTikTok(p.tiktokUrl);
-        return `
-            <div class="card">
-                ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}">` : ""}
-                <div><strong>${esc(p.title)}</strong></div>
-                <div style="color:#94a3b8;font-size:0.86rem;margin-top:4px;">${esc(p.meta)}</div>
-                <div class="price">₦${Number(p.price || 0).toLocaleString()} • ${sold ? "SOLD OUT" : (Number(p.stock) + " in stock")}</div>
-                <div class="row">
-                    ${sold ? `<button class="btn" disabled>SOLD OUT</button>` : `<button class="btn buy" onclick="openOrder(${idx})">BUY NOW</button>`}
-                    ${tt ? `<a class="btn tt" href="${esc(tt)}" target="_blank" rel="noopener noreferrer">Open in TikTok</a>` : ""}
-                </div>
-            </div>
-        `;
-    }).join("");
-
-    if (activeTab === "cpm") {
-        html += (STORE_DATA.services || []).map(g => `
-            <div class="card">
-                <strong>${esc(g.group)}</strong>
-                <div style="margin-top:8px;">
-                    ${(g.items || []).map(name => {
-                        const msg = encodeURIComponent("Hello Merlin, I want CPM service: " + name);
-                        return `<a class="chip" href="https://t.me/${encodeURIComponent(cfg.tgUser || "merlin162010")}?text=${msg}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`;
-                    }).join("")}
-                </div>
-            </div>
-        `).join("");
+function extractDataFromHtml(htmlText) {
+    const startMarker = "/* === MERLIN_DATA_START === */";
+    const endMarker = "/* === MERLIN_DATA_END === */";
+    const sIdx = htmlText.indexOf(startMarker);
+    const eIdx = htmlText.indexOf(endMarker);
+    if (sIdx === -1 || eIdx === -1 || eIdx <= sIdx) {
+        throw new Error("Data markers not found");
     }
-
-    if (!html) html = `<div class="card">No items found.</div>`;
-    document.getElementById("view").innerHTML = html;
+    const block = htmlText.slice(sIdx + startMarker.length, eIdx);
+    const extractor = new Function(block + "\nreturn { SITE_CONFIG, CPM_SERVICES, PRODUCTS };");
+    return extractor();
 }
 
-function openOrder(idx) {
-    const p = STORE_DATA.products[idx];
-    if (!p) return;
-    const cfg = STORE_DATA.config;
-    document.getElementById("omTitle").textContent = p.title || "";
-    document.getElementById("omPrice").textContent = "₦" + Number(p.price || 0).toLocaleString();
-    document.getElementById("omMeta").textContent = p.meta || "";
-    const msg = encodeURIComponent("Hello Merlin, I want to buy: " + (p.title || "") + " (₦" + Number(p.price || 0).toLocaleString() + ")");
-    document.getElementById("omTg").href = "https://t.me/" + encodeURIComponent(cfg.tgUser || "merlin162010") + "?text=" + msg;
+const DEFAULT_DATA = extractDataFromHtml(STORE_TEMPLATE);
 
-    const ttBtn = document.getElementById("omTikTok");
-    const tt = normalizeTikTok(p.tiktokUrl);
-    if (tt) {
-        ttBtn.href = tt;
-        ttBtn.style.display = "inline-flex";
-    } else {
-        ttBtn.removeAttribute("href");
-        ttBtn.style.display = "none";
-    }
-    document.getElementById("orderModal").style.display = "flex";
-}
-
-function closeOrder() {
-    document.getElementById("orderModal").style.display = "none";
-}
-
-renderStore();
-<\/script>
-</body>
-</html>
-</script>
-
-<script>
-const KEY = "merlin_safe_admin_v1";
-const INITIAL = JSON.parse(document.getElementById("storefrontTemplate").textContent.match(/\/\*__DATA_START__\*\/([\s\S]*?)\/\*__DATA_END__\*\//)[1]);
-let state = loadState();
-
-function loadState() {
-    try {
-        const saved = localStorage.getItem(KEY);
-        if (saved) return JSON.parse(saved);
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(INITIAL));
-}
-
-function persist() {
-    localStorage.setItem(KEY, JSON.stringify(state));
-}
+let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+let currentCatFilter = "all";
 
 function toast(msg) {
     const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.style.display = "block";
-    clearTimeout(window._t);
-    window._t = setTimeout(() => { el.style.display = "none"; }, 2200);
+    el.innerText = msg;
+    el.classList.add("show");
+    clearTimeout(window._admToast);
+    window._admToast = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
-function showTab(id, btn) {
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.getElementById(id).classList.add("active");
-    if (btn) btn.classList.add("active");
-    if (id === "export") buildCode();
+function saveStateLocal() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        document.getElementById("syncStatus").innerText = "SAVED • " + state.PRODUCTS.length + " PACKAGES";
+    } catch (e) {
+        console.warn("Local save skipped:", e);
+    }
 }
 
-function renderOrders() {
-    const container = document.getElementById("orders");
-    if (!state.products.length) {
-        container.innerHTML = `<div class="card">No orders yet. Click "+ Add Order / Package" to create one.</div>`;
+function loadStateLocal() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.SITE_CONFIG && Array.isArray(parsed.PRODUCTS)) {
+                state = parsed;
+                // Ensure Telegram channel defaults to updated link if old
+                if (!state.SITE_CONFIG.tgChan || state.SITE_CONFIG.tgChan === "https://t.me/merlinroom") {
+                    state.SITE_CONFIG.tgChan = "https://t.me/merlin16098";
+                }
+                return true;
+            }
+        }
+    } catch (e) {
+        console.warn("Corrupt local state ignored:", e);
+    }
+    return false;
+}
+
+async function syncFromLiveSite(silent = false) {
+    try {
+        const res = await fetch("index.html?nocache=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+        const liveData = extractDataFromHtml(text);
+        if (liveData && liveData.SITE_CONFIG && Array.isArray(liveData.PRODUCTS)) {
+            state = liveData;
+            saveStateLocal();
+            renderAllAdmin();
+            if (!silent) toast("✅ Synced latest data from live index.html!");
+        }
+    } catch (err) {
+        if (!silent) toast("ℹ️ Using saved local draft (live index.html not fetched).");
+    }
+}
+
+function unlockAdmin() {
+    const entered = document.getElementById("passInput").value.trim();
+    const savedPass = localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
+    if (entered === savedPass || entered === DEFAULT_PASS) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("adminApp").style.display = "block";
+        const hadLocal = loadStateLocal();
+        renderAllAdmin();
+        if (!hadLocal) {
+            syncFromLiveSite(true);
+        }
+    } else {
+        toast("❌ Wrong passcode! Default is merlin16098");
+    }
+}
+
+function saveNewPasscode() {
+    const val = document.getElementById("newPassInput").value.trim();
+    if (val.length < 4) {
+        toast("⚠️ Passcode must be at least 4 characters.");
         return;
     }
-    container.innerHTML = state.products.map((p, i) => `
-        <div class="card">
-            <div class="grid-2">
-                <div>
-                    <label>Title</label>
-                    <input type="text" value="${escVal(p.title)}" onchange="updateProd(${i}, 'title', this.value)">
-                </div>
-                <div>
-                    <label>Price (₦)</label>
-                    <input type="number" value="${Number(p.price || 0)}" onchange="updateProd(${i}, 'price', Number(this.value || 0))">
+    localStorage.setItem(PASS_KEY, val);
+    document.getElementById("newPassInput").value = "";
+    toast("✅ Admin passcode updated!");
+}
+
+function switchAdminTab(tabName) {
+    ["products", "settings", "services", "export"].forEach(t => {
+        document.getElementById("panel-" + t).style.display = (t === tabName) ? "block" : "none";
+        document.getElementById("tabBtn-" + t).className = (t === tabName) ? "tab-pill active" : "tab-pill";
+    });
+    if (tabName === "export") {
+        generateSourceCode(true);
+    }
+}
+
+function setCatFilter(cat, btn) {
+    currentCatFilter = cat;
+    document.querySelectorAll("#catFilterRow .filter-chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    renderProductsEditor();
+}
+
+function escAttr(str) {
+    return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
+function renderSettingsForm() {
+    const c = state.SITE_CONFIG;
+    document.getElementById("cfg-logo").value = c.logo || "";
+    document.getElementById("cfg-tgUser").value = c.tgUser || "";
+    document.getElementById("cfg-tgChan").value = c.tgChan || "https://t.me/merlin16098";
+    document.getElementById("cfg-waChan").value = c.waChan || "";
+    document.getElementById("cfg-cpmBannerTitle").value = c.cpmBannerTitle || "";
+    document.getElementById("cfg-cpmBannerText").value = c.cpmBannerText || "";
+    document.getElementById("cfg-logsBannerTitle").value = c.logsBannerTitle || "";
+    document.getElementById("cfg-logsBannerText").value = c.logsBannerText || "";
+    document.getElementById("cfg-logo-cpm").value = (c.logos && c.logos.cpm) || "";
+    document.getElementById("cfg-logo-ff").value = (c.logos && c.logos.ff) || "";
+    document.getElementById("cfg-logo-tiktok").value = (c.logos && c.logos.tiktok) || "";
+}
+
+function updateConfig(key, val) {
+    state.SITE_CONFIG[key] = val;
+    saveStateLocal();
+}
+
+function updateLogo(key, val) {
+    if (!state.SITE_CONFIG.logos) state.SITE_CONFIG.logos = {};
+    state.SITE_CONFIG.logos[key] = val;
+    saveStateLocal();
+}
+
+function renderProductsEditor() {
+    const listEl = document.getElementById("productsList");
+    const all = state.PRODUCTS;
+
+    document.getElementById("cnt-all").innerText = all.length;
+    document.getElementById("cnt-cpm").innerText = all.filter(p => p.t === "cpm").length;
+    document.getElementById("cnt-logs").innerText = all.filter(p => p.t === "logs").length;
+    document.getElementById("cnt-ff").innerText = all.filter(p => p.t === "ff").length;
+    document.getElementById("cnt-tiktok").innerText = all.filter(p => p.t === "tiktok").length;
+
+    const filtered = all
+        .map((p, idx) => ({ p, idx }))
+        .filter(item => currentCatFilter === "all" || item.p.t === currentCatFilter);
+
+    if (!filtered.length) {
+        listEl.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-secondary); font-size:13px;">No packages in this category yet. Click <b>+ Add Package</b> above!</div>`;
+        return;
+    }
+
+    listEl.innerHTML = filtered.map(({ p, idx }) => `
+        <div class="prod-card">
+            <div class="prod-top">
+                <span class="prod-num">#${idx + 1} • ${(p.t || "cpm").toUpperCase()}</span>
+                <div class="prod-controls">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="moveProduct(${idx}, -1)" title="Move Up">↑</button>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="moveProduct(${idx}, 1)" title="Move Down">↓</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct(${idx})">🗑 Delete</button>
                 </div>
             </div>
-            <div class="grid-2">
-                <div>
-                    <label>Category</label>
-                    <select onchange="updateProd(${i}, 't', this.value)">
-                        <option value="cpm" ${p.t === "cpm" ? "selected" : ""}>Car Parking (cpm)</option>
-                        <option value="logs" ${p.t === "logs" ? "selected" : ""}>Free Logs (logs)</option>
-                        <option value="ff" ${p.t === "ff" ? "selected" : ""}>Free Fire (ff)</option>
-                        <option value="tiktok" ${p.t === "tiktok" ? "selected" : ""}>TikTok Shop (tiktok)</option>
-                    </select>
+
+            <div class="field-grid">
+                <div class="field">
+                    <label>Package / Account Title</label>
+                    <input type="text" class="input" value="${escAttr(p.title)}" oninput="editProd(${idx}, 'title', this.value)">
                 </div>
-                <div>
-                    <label>Stock</label>
-                    <input type="number" value="${Number(p.stock || 0)}" onchange="updateProd(${i}, 'stock', Number(this.value || 0))">
+
+                <div class="field-row-2">
+                    <div class="field">
+                        <label>Category</label>
+                        <select class="select" onchange="editProd(${idx}, 't', this.value)">
+                            <option value="cpm" ${p.t === 'cpm' ? 'selected' : ''}>Car Parking Multiplayer (CPM)</option>
+                            <option value="logs" ${p.t === 'logs' ? 'selected' : ''}>Free Logs (Lucky CPM)</option>
+                            <option value="ff" ${p.t === 'ff' ? 'selected' : ''}>Free Fire</option>
+                            <option value="tiktok" ${p.t === 'tiktok' ? 'selected' : ''}>TikTok Shop</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Badge Label (Top Left)</label>
+                        <input type="text" class="input" value="${escAttr(p.badge || '')}" oninput="editProd(${idx}, 'badge', this.value)">
+                    </div>
+                </div>
+
+                <div class="field-row-2">
+                    <div class="field">
+                        <label>Price (₦ Naira)</label>
+                        <input type="number" class="input" value="${Number(p.price) || 0}" oninput="editProd(${idx}, 'price', Number(this.value) || 0)">
+                    </div>
+                    <div class="field">
+                        <label>Stock Quantity (PCS)</label>
+                        <input type="number" class="input" value="${Number(p.stock) || 0}" oninput="editProd(${idx}, 'stock', Number(this.value) || 0)">
+                    </div>
+                </div>
+
+                <div class="tiktok-field-box">
+                    <label>🎵 TikTok Video Link (Opens when buyer taps "View on TikTok")</label>
+                    <div class="tiktok-input-row">
+                        <input type="url" class="input" placeholder="https://vm.tiktok.com/... or https://www.tiktok.com/@..." value="${escAttr(p.tiktokUrl || '')}" oninput="editProd(${idx}, 'tiktokUrl', this.value)">
+                        ${p.tiktokUrl ? `<a class="btn btn-cyan btn-sm" href="${escAttr(p.tiktokUrl)}" target="_blank" rel="noopener noreferrer">Test ↗</a>` : ''}
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Image URL (Cover Photo)</label>
+                    <input type="url" class="input" placeholder="https://i.postimg.cc/..." value="${escAttr(p.img || '')}" oninput="editProd(${idx}, 'img', this.value)">
+                </div>
+
+                <div class="field">
+                    <label>Description / Account Specs</label>
+                    <textarea class="textarea" oninput="editProd(${idx}, 'meta', this.value)">${escAttr(p.meta || '')}</textarea>
+                </div>
+
+                <div class="field">
+                    <label>Feature Tags (comma-separated, e.g. 185+ Cars, $50M Cash, W16)</label>
+                    <input type="text" class="input" value="${escAttr((p.tags || []).join(', '))}" oninput="editProdTags(${idx}, this.value)">
+                </div>
+
+                <div class="field-row-2">
+                    <label class="toggle-wrap">
+                        <input type="checkbox" ${p.soldOut ? 'checked' : ''} onchange="editProd(${idx}, 'soldOut', this.checked)">
+                        <span>Mark as SOLD OUT</span>
+                    </label>
+                    <label class="toggle-wrap">
+                        <input type="checkbox" ${p.isMystery ? 'checked' : ''} onchange="editProd(${idx}, 'isMystery', this.checked)">
+                        <span>Mystery Dice Cover (Free Logs)</span>
+                    </label>
                 </div>
             </div>
-            <label>Specs / Description</label>
-            <input type="text" value="${escVal(p.meta)}" onchange="updateProd(${i}, 'meta', this.value)">
-            <label>Image URL</label>
-            <input type="url" value="${escVal(p.img)}" onchange="updateProd(${i}, 'img', this.value)">
-            <label>TikTok Link for This Order ("Open in TikTok" button)</label>
-            <input type="url" placeholder="https://www.tiktok.com/@merlin/video/..." value="${escVal(p.tiktokUrl)}" onchange="updateProd(${i}, 'tiktokUrl', this.value)">
-            <label style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;">
-                <input type="checkbox" style="width:auto;margin:0;" ${p.soldOut ? "checked" : ""} onchange="updateProd(${i}, 'soldOut', this.checked)"> Sold Out
-            </label>
-            <button class="btn red" onclick="deleteProd(${i})">Delete</button>
         </div>
     `).join("");
 }
 
-function escVal(v) {
-    return String(v == null ? "" : v).replace(/"/g, "&quot;");
+function editProd(idx, key, val) {
+    state.PRODUCTS[idx][key] = val;
+    if (key === "stock" && val > 0 && state.PRODUCTS[idx].soldOut) {
+        // Keep manual soldOut toggle respected unless user unchecks it
+    }
+    saveStateLocal();
+    if (key === "t" || key === "tiktokUrl") {
+        renderProductsEditor();
+    }
 }
 
-function updateProd(i, field, val) {
-    state.products[i][field] = val;
-    persist();
-    toast("Saved order change");
+function editProdTags(idx, rawStr) {
+    state.PRODUCTS[idx].tags = rawStr
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+    saveStateLocal();
 }
 
-function deleteProd(i) {
-    state.products.splice(i, 1);
-    persist();
-    renderOrders();
-    toast("Order removed");
-}
-
-function addProduct() {
-    const title = document.getElementById("newTitle").value.trim();
-    if (!title) return toast("Enter an order title first");
-    state.products.push({
-        t: document.getElementById("newCat").value,
-        title,
-        meta: document.getElementById("newMeta").value.trim(),
-        price: Number(document.getElementById("newPrice").value || 0),
-        stock: Number(document.getElementById("newStock").value || 0),
-        badge: document.getElementById("newBadge").value.trim() || "PACKAGE",
-        img: document.getElementById("newImg").value.trim(),
-        tiktokUrl: document.getElementById("newTikTok").value.trim(),
-        soldOut: false
+function addNewProduct() {
+    const defaultCat = currentCatFilter === "all" ? "cpm" : currentCatFilter;
+    const badgeMap = {
+        cpm: "CPM PACKAGE",
+        logs: "FREE LOGS • ₦1K",
+        ff: "FREE FIRE",
+        tiktok: "TIKTOK"
+    };
+    state.PRODUCTS.unshift({
+        t: defaultCat,
+        title: "New Account / Package",
+        meta: "Full access • Verified & ready for instant handover",
+        tags: ["Instant Delivery", "Verified"],
+        price: 2000,
+        stock: 1,
+        soldOut: false,
+        isMystery: defaultCat === "logs",
+        img: "https://i.postimg.cc/0Q2z9QbC/IMG-1350.jpg",
+        badge: badgeMap[defaultCat] || "MERLIN STORE",
+        tiktokUrl: ""
     });
-    persist();
-    renderOrders();
-    document.getElementById("newTitle").value = "";
-    document.getElementById("newTikTok").value = "";
-    toast("Order added!");
+    saveStateLocal();
+    renderProductsEditor();
+    toast("✅ New package added at the top!");
 }
 
-function fillConfig() {
-    document.getElementById("cfgLogo").value = state.config.logo || "";
-    document.getElementById("cfgTg").value = state.config.tgUser || "";
-    document.getElementById("cfgWaChan").value = state.config.waChan || "";
-    document.getElementById("cfgTgChan").value = state.config.tgChan || "";
-    document.getElementById("cfgDefaultTikTok").value = state.config.defaultTikTokUrl || "";
+function deleteProduct(idx) {
+    if (!confirm("Delete '" + state.PRODUCTS[idx].title + "'?")) return;
+    state.PRODUCTS.splice(idx, 1);
+    saveStateLocal();
+    renderProductsEditor();
+    toast("🗑 Package removed.");
 }
 
-function saveConfig() {
-    state.config.logo = document.getElementById("cfgLogo").value.trim();
-    state.config.tgUser = document.getElementById("cfgTg").value.trim();
-    state.config.waChan = document.getElementById("cfgWaChan").value.trim();
-    state.config.tgChan = document.getElementById("cfgTgChan").value.trim();
-    state.config.defaultTikTokUrl = document.getElementById("cfgDefaultTikTok").value.trim();
-    persist();
-    toast("Store config saved!");
+function moveProduct(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= state.PRODUCTS.length) return;
+    const temp = state.PRODUCTS[idx];
+    state.PRODUCTS[idx] = state.PRODUCTS[target];
+    state.PRODUCTS[target] = temp;
+    saveStateLocal();
+    renderProductsEditor();
 }
 
-function buildCode() {
-    // Fix the escaped closing tag inside the template string before parsing
-    const rawTpl = document.getElementById("storefrontTemplate").textContent.replace(/<\\\/script>/gi, "</script>");
-    const startMarker = "/*__DATA_START__*/";
-    const endMarker = "/*__DATA_END__*/";
-    const sIdx = rawTpl.indexOf(startMarker);
-    const eIdx = rawTpl.indexOf(endMarker);
+function renderServicesEditor() {
+    const container = document.getElementById("servicesEditor");
+    container.innerHTML = state.CPM_SERVICES.map((grp, gIdx) => `
+        <div class="prod-card">
+            <div class="field-row-2" style="margin-bottom:10px;">
+                <div class="field">
+                    <label>Group Name</label>
+                    <input type="text" class="input" value="${escAttr(grp.group)}" oninput="state.CPM_SERVICES[${gIdx}].group=this.value; saveStateLocal();">
+                </div>
+                <div class="field">
+                    <label>Tag</label>
+                    <input type="text" class="input" value="${escAttr(grp.tag)}" oninput="state.CPM_SERVICES[${gIdx}].tag=this.value; saveStateLocal();">
+                </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                ${grp.items.map((it, iIdx) => `
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <input type="text" class="input" style="width:54px; text-align:center;" value="${escAttr(it.icon)}" oninput="state.CPM_SERVICES[${gIdx}].items[${iIdx}].icon=this.value; saveStateLocal();">
+                        <input type="text" class="input" value="${escAttr(it.name)}" oninput="state.CPM_SERVICES[${gIdx}].items[${iIdx}].name=this.value; saveStateLocal();">
+                        <button type="button" class="btn btn-danger btn-sm" onclick="removeServiceItem(${gIdx}, ${iIdx})">✕</button>
+                    </div>
+                `).join("")}
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" style="margin-top:10px;" onclick="addServiceItem(${gIdx})">+ Add Service Item</button>
+        </div>
+    `).join("");
+}
 
-    const safeJson = JSON.stringify(state, null, 2).replace(/<\//g, "<\\/");
-    const before = rawTpl.slice(0, sIdx + startMarker.length);
-    const after = rawTpl.slice(eIdx);
+function addServiceItem(gIdx) {
+    state.CPM_SERVICES[gIdx].items.push({ icon: "⚡", name: "New CPM Unlock" });
+    saveStateLocal();
+    renderServicesEditor();
+}
 
-    // Avoid String.replace() dollar-sign backreference bugs by concatenating parts directly
-    const finalHtml = before + "\nconst STORE_DATA = " + safeJson + ";\n" + after;
-    document.getElementById("codeBox").value = finalHtml;
+function removeServiceItem(gIdx, iIdx) {
+    state.CPM_SERVICES[gIdx].items.splice(iIdx, 1);
+    saveStateLocal();
+    renderServicesEditor();
+}
+
+function safeSerialize(obj) {
+    // Prevents any </script> breakouts and guarantees valid JS syntax with zero broken lines
+    return JSON.stringify(obj, null, 4).replace(/<\/script>/gi, "<\\/script>");
+}
+
+function generateSourceCode(silent = false) {
+    const startMarker = "/* === MERLIN_DATA_START === */";
+    const endMarker = "/* === MERLIN_DATA_END === */";
+    const sIdx = STORE_TEMPLATE.indexOf(startMarker);
+    const eIdx = STORE_TEMPLATE.indexOf(endMarker);
+
+    if (sIdx === -1 || eIdx === -1) {
+        toast("❌ Template error!");
+        return "";
+    }
+
+    // Clean & sanitize products array so every field has proper types
+    const cleanProducts = state.PRODUCTS.map(p => ({
+        t: String(p.t || "cpm").trim(),
+        title: String(p.title || "Untitled Package").trim(),
+        meta: String(p.meta || "").trim(),
+        tags: Array.isArray(p.tags) ? p.tags.map(t => String(t).trim()).filter(Boolean) : [],
+        price: Number(p.price) || 0,
+        stock: Number(p.stock) || 0,
+        soldOut: Boolean(p.soldOut),
+        isMystery: Boolean(p.isMystery),
+        img: String(p.img || "").trim(),
+        badge: String(p.badge || "").trim(),
+        tiktokUrl: String(p.tiktokUrl || "").trim()
+    }));
+
+    const dataBlock = `${startMarker}
+const SITE_CONFIG = ${safeSerialize(state.SITE_CONFIG)};
+
+const CPM_SERVICES = ${safeSerialize(state.CPM_SERVICES)};
+
+const PRODUCTS = ${safeSerialize(cleanProducts)};
+${endMarker}`;
+
+    // Verify JS syntax validity before outputting!
+    try {
+        new Function(dataBlock);
+    } catch (syntaxErr) {
+        const banner = document.getElementById("validationBanner");
+        banner.className = "status-banner warn";
+        banner.innerText = "⚠️ Validation warning: " + syntaxErr.message;
+        toast("⚠️ Check inputs: " + syntaxErr.message);
+        return "";
+    }
+
+    let finalHtml = STORE_TEMPLATE.slice(0, sIdx) + dataBlock + STORE_TEMPLATE.slice(eIdx + endMarker.length);
+
+    // Also update static fallback Telegram channel link in HTML body
+    const safeTgChan = escAttr(state.SITE_CONFIG.tgChan || "https://t.me/merlin16098");
+    finalHtml = finalHtml.replace(
+        /(<a class="comm-btn tg" id="tgChannelBtn" href=")[^"]*(")/,
+        `$1${safeTgChan}$2`
+    );
+
+    document.getElementById("generatedCodeBox").value = finalHtml;
+    const banner = document.getElementById("validationBanner");
+    banner.className = "status-banner";
+    banner.innerText = `✅ Verified & Ready! (${cleanProducts.length} packages • 0 syntax errors • Safe for GitHub Pages)`;
+
+    if (!silent) {
+        toast("✅ Clean index.html code generated & verified!");
+    }
     return finalHtml;
 }
 
-function copyCode() {
-    const code = buildCode();
-    navigator.clipboard.writeText(code).then(() => toast("Copied clean index.html!"));
+async function copyGeneratedCode() {
+    const code = generateSourceCode(true);
+    if (!code) return;
+    const box = document.getElementById("generatedCodeBox");
+    box.focus();
+    box.select();
+    try {
+        await navigator.clipboard.writeText(code);
+        toast("📋 Full index.html source code copied!");
+    } catch (e) {
+        document.execCommand("copy");
+        toast("📋 Code selected & copied!");
+    }
 }
 
-function downloadHtml() {
-    const code = buildCode();
+function downloadIndexHtml() {
+    const code = generateSourceCode(true);
+    if (!code) return;
     const blob = new Blob([code], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -517,12 +1093,23 @@ function downloadHtml() {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    toast("Downloaded index.html!");
+    toast("⬇️ Downloaded index.html!");
 }
 
-fillConfig();
-renderOrders();
-buildCode();
+function resetToDefault() {
+    if (!confirm("Reset all admin edits back to the original store defaults?")) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    renderAllAdmin();
+    toast("🔄 Reset to default store data.");
+}
+
+function renderAllAdmin() {
+    renderSettingsForm();
+    renderProductsEditor();
+    renderServicesEditor();
+    document.getElementById("syncStatus").innerText = "READY • " + state.PRODUCTS.length + " PACKAGES";
+}
 </script>
 </body>
 </html>
